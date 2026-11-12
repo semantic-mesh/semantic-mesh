@@ -1,0 +1,16 @@
+---
+import '../styles/global.css';
+const { title = 'Meaning at the boundaries', description = 'Autonomous domains. Explicit meaning. Modular contracts. Explore SEMANTIC MESH.', source = 'README.md' } = Astro.props;
+const path = Astro.url.pathname;
+const repo = 'https://github.com/semantic-mesh/semantic-mesh';
+const nav = [['/principles/', 'Principles'], ['/architecture/', 'Architecture'], ['/contracts/', 'Contracts'], ['/participate/', 'Participate']];
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content={description}/><meta name="color-scheme" content="dark"/><title>{title} — SEMANTIC MESH</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"/></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header wrap"><a class="wordmark" href="/" aria-label="SEMANTIC MESH home">SEMANTIC MESH<span class="brand-dot" aria-hidden="true">*</span></a><nav aria-label="Main navigation">{nav.map(([href,label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}</nav><a class="github" href={repo}>GitHub ↗</a></header>
+<main id="main"><slot/></main>
+<footer class="wrap footer"><div><a class="wordmark" href="/">SEMANTIC MESH</a><p>Autonomy within. Meaning between.</p></div><div class="footer-links"><a href={`${repo}/edit/main/${source}`}>Edit on GitHub ↗</a><a href={`${repo}/issues/new?title=${encodeURIComponent('Feedback: ' + title)}`}>Discuss this page ↗</a><a href={`${repo}/blob/main/LICENSING.md`}>Licensing status ↗</a></div><small>Open initiative · Concept draft · No specification release yet</small></footer>
+</body></html>

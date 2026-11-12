@@ -11,35 +11,29 @@ without imposing a single enterprise-wide domain model or technology stack.
 This initiative is in its founding stage. The reference model is a draft; a
 released contract specification and conformance implementation do not yet exist.
 
-## Start here
+## Explore Semantic Mesh
 
-- [Concept overview](docs/overview.md)
-- [Semantic Mesh principles](docs/principles/README.md)
-- [Whitepaper publication status](docs/whitepaper/README.md)
-- [Roadmap and launch criteria](ROADMAP.md)
-- [Contributing](CONTRIBUTING.md) and [governance](GOVERNANCE.md)
-- [RFC process](rfcs/README.md)
-- [Licensing status](LICENSING.md)
+- [Architecture](architecture/README.md): the idea, domain boundaries and a first useful scenario.
+- [Principles](principles/README.md): seven principles guiding Semantic Mesh.
+- [Contracts](contracts/README.md): the current model and publication status.
 
-## Repository map
-
-| Location | Purpose |
-| --- | --- |
-| `docs/` | Reference model, principles and reviewed whitepaper sources |
-| `rfcs/` | Proposals and recorded design decisions |
-| `website/` | Website requirements; implementation follows content review |
-| `spec/` | Scope and open questions for the future Domain Contract specification |
-| `scripts/` | Maintainer tooling |
-| `semantic-mesh/.github` | Organization profile and shared community guidance |
-
-The intended public website is semanticmesh.io. This repository does not yet
-deploy a website. GitHub documents and pull requests are the initial review surface.
+Read these sources directly on GitHub or through semanticmesh.io. Both views use
+the same Markdown content. Contract definitions and examples will be published
+as separate YAML files when reviewed; none have been released yet.
 
 ## Participate
 
-Open an [issue](https://github.com/semantic-mesh/semantic-mesh/issues) with a use
-case, counterexample or concrete improvement. To propose an edit, fork this
-repository, create a branch in your fork and open a pull request against `main`.
-Repository write access is not needed to propose a contribution.
-English is the language for all repository content and project contributions.
-Check the licensing status before submitting material for redistribution.
+Bring a use case, counterexample or concrete improvement through a
+[GitHub issue](https://github.com/semantic-mesh/semantic-mesh/issues).
+To propose an edit, fork this repository and open a focused pull request against
+`main`. English is the language for all contributions.
+
+See [contributing](CONTRIBUTING.md), [governance](GOVERNANCE.md) and the
+[RFC process](rfcs/README.md). Check the [licensing status](LICENSING.md) before
+submitting material for redistribution. No project license has been adopted yet.
+
+## Further information
+
+- [Whitepaper publication status](architecture/whitepaper.md)
+- [Roadmap](ROADMAP.md)
+- [Website development](website/README.md)

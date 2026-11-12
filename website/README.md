@@ -1,13 +1,50 @@
-# Website
+# Website development
 
-Implementation follows the initial content review. Keep canonical content in
-`docs/` and render it without manually maintained duplicate editions.
+The static Astro website uses a dark design, English content and no client-side
+JavaScript. System fonts and inline SVG avoid external font and icon requests.
+All website tooling lives in this directory. Publication sources live outside it:
 
-The first site needs a landing page, whitepaper, principles, project status and
-participation guide. Each content page should offer a GitHub source/edit link and
-a feedback issue link. Distinguish drafts from releases and show revision dates.
+- `../README.md`: homepage.
+- `../architecture/README.md`: architecture.
+- `../principles/README.md`: principles.
+- `../contracts/README.md`: contracts and links to definitions and examples.
+- `../CONTRIBUTING.md`: participation.
 
-The proposed domain is semanticmesh.io; ownership, DNS, hosting and deployment
-have not been checked by this foundation change. No automatic deployment is
-configured. A later implementation PR will include local preview instructions,
-a production build and a concrete hosting proposal.
+Astro renders these Markdown files directly. Relative source links remain useful
+on GitHub; the build resolves published pages to local routes and other files to
+GitHub. The legacy `/whitepaper/` route redirects to `/architecture/`.
+No approved contract YAML exists yet; no definitions or examples are fabricated.
+
+## Local development
+
+Use Node 24 (see `.nvmrc`) and pnpm 11.25.0 (pinned in `package.json`).
+From the repository root:
+
+```sh
+cd website
+nvm install
+nvm use
+npm install --global pnpm@11.25.0
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open http://127.0.0.1:4321. Source edits update the preview automatically.
+For production verification:
+
+```sh
+pnpm check
+pnpm preview
+```
+
+## CI and publication
+
+Pull requests and pushes to `main` run a frozen-lockfile installation, production
+build and static output checks from `website/`. Checks cover local links, English
+metadata, headings and the absence of client scripts. CI has read-only repository
+permissions and uploads the static output for review.
+
+Review content and desktop/mobile presentation before merging. Production
+deployment must use a successful build from `main`. Hosting, DNS and deployment
+credentials are not configured. Licensing and content approval remain required
+before public launch. Repository branch protection has not been changed.
