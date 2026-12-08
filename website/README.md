@@ -60,8 +60,10 @@ The license and DCO texts are served directly from their canonical files under
 
 `cloudflare.config.ts` prepares an assets-only Cloudflare Worker named
 `semantic-mesh-website`. It serves the checked `dist/` output, including the
-custom error page, without adding application code. The Cloudflare CLI is pinned
-in the website dependencies. From this directory, validate the deployment locally:
+custom error page, without adding application code. The Custom Domain is
+`semanticmesh.io`; the alternate `workers.dev` hostname is disabled. The Cloudflare
+CLI is pinned in the website dependencies. From this directory, validate the
+deployment locally:
 
 ```sh
 pnpm check
@@ -90,6 +92,13 @@ and update the notice to describe the verified configuration and publication sta
 The presence check does not assess legal adequacy or verify the hosting account.
 The manual workflow confirmation includes review of the actual privacy settings.
 
+Before the first deployment, inspect the apex domain's existing A, AAAA and CNAME
+records and any existing Worker domain binding. The pinned CLI can override
+existing DNS records and origins in non-interactive deployments. Do not rely on
+an interactive conflict prompt in GitHub Actions. Review any intended replacement
+before confirming publication, and preserve unrelated mail and verification
+records. The domain must be active in the intended Cloudflare account.
+
 The site provides no tracking, analytics, client-side scripts, cookies, browser
 storage, forms or third-party embeds. Ordinary GitHub links lead to the separate
 collaboration service. `public/_headers` prepares same-origin resource policies,
@@ -100,6 +109,10 @@ the privacy information. Assess security features individually; do not disable
 necessary protection merely to maintain a cookie-free claim. A consent banner is
 not included for the prepared site; revisit that choice if the actual features
 introduce consent-requiring storage or access.
+
+`public/robots.txt` allows crawling. Crawler preferences are maintained with the
+website source; keep Cloudflare Bot Preference Sync off to avoid adding managed
+directives. Crawling permission does not replace the content's license terms.
 
 Before starting the workflow:
 
@@ -114,10 +127,17 @@ Before starting the workflow:
 4. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as environment secrets.
    Scope the token to the intended account and the Worker deployment permissions
    required by the [Cloudflare CI guidance](https://developers.cloudflare.com/cf/ci/).
-   Secrets are supplied only to the final publishing step.
+   For initial Worker creation, use Workers Admin at the product scope, or the
+   applicable legacy Workers Scripts permission. Custom Domain management also
+   requires Zone Read and Workers Routes Write for `semanticmesh.io`. Limit account
+   access to the intended account and zone access to this domain. Do not grant
+   billing, storage or unrelated-zone permissions. Secrets are supplied only to
+   the final publishing step.
 5. Deliberately configure the intended Cloudflare account, domain, DNS, TLS and
-   hosting privacy settings. The committed configuration does not create custom
-   domains or DNS records.
+   hosting privacy settings. On publication, the committed Custom Domain setting
+   requests the domain connection and Cloudflare-managed DNS record and certificate.
+   Registering the domain, delegating its nameservers and making the zone active
+   remain separate setup steps.
 
 After publication, verify the homepage, direct navigation to subpages, the error
 page, redirects, source links and social preview on the live domain. Record the
