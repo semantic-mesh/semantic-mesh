@@ -97,6 +97,9 @@ existing DNS records and origins in non-interactive deployments. Do not rely on
 an interactive conflict prompt in GitHub Actions. Review any intended replacement
 before confirming publication, and preserve unrelated mail and verification
 records. The domain must be active in the intended Cloudflare account.
+Externally managed hostname records can also block the connection with Cloudflare
+error `100117`; remove only the obsolete records approved for replacement, then
+rerun the publication workflow.
 
 The site provides no tracking, analytics, client-side scripts, cookies, browser
 storage, forms or third-party embeds. Ordinary GitHub links lead to the separate
@@ -147,6 +150,10 @@ Before starting the workflow:
 
 After publication, verify the homepage, direct navigation to subpages, the error
 page, redirects, source links and social preview on the live domain. Record the
-deployed commit and the observed result. The pipeline has not been run against a
-Cloudflare account, and no deployment, domain configuration or repository
-protection has been performed by adding these files.
+deployed commit and the observed result.
+
+The first production deployment completed on 8 December 2026 from
+[`6d0fb9b`](https://github.com/semantic-mesh/semantic-mesh/commit/6d0fb9b68008ebe0b7c47ca78ee27a6c8ab2bb49).
+The [successful publication run](https://github.com/semantic-mesh/semantic-mesh/actions/runs/48102340370/attempts/2)
+connected `semanticmesh.io` to `semantic-mesh-website`. The GitHub `production`
+environment permits deployments from `main` only. Publication remains manual.
