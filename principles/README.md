@@ -1,23 +1,20 @@
 # Seven principles of Semantic Mesh
 
-Source: Azmir Abdi, *Semantic Mesh*, Whitepaper v0.3, dated 2026-08-25,
-chapter 10. Source status: concept draft for semanticmesh.io.
-The following is an English translation of the seven principles in that chapter,
-preserving their order and meaning.
-
-## Principle 1: Business responsibility belongs to the domain
+## Principle 1: Domain Ownership
 
 **Definition**
 
-The domain that understands and changes a business service is also responsible
-for its contract. Central teams can provide standards, a platform and guidance,
-but cannot sustainably maintain the meaning of another domain's business concepts.
+Each domain is accountable for its business outcomes, the services it offers,
+and the meaning and commitments expressed in its contracts.
 
 **Explanation**
 
 Ownership means more than a name in a catalog. The domain must be reachable,
 manage changes, stand behind its quality commitments and respond to consumer
 feedback.
+
+Central teams can provide standards, a platform and guidance, but cannot
+sustainably maintain the meaning of another domain's business concepts.
 
 ## Principle 2: What a domain offers is published through contracts
 
@@ -31,6 +28,11 @@ events, process handoffs and AI agents receive their own contracts.
 
 Not everything internal needs to be published. The boundary is what matters:
 once others are expected to rely on a service, it needs a contract.
+
+The domain maintains an authoritative source for its published boundary
+description. Multiple tools can reuse it for discovery, registration and
+integration, reducing repeated entry of the same information. The contract evolves
+with the domain; reuse does not remove the responsibility to keep it current.
 
 ## Principle 3: The Domain Contract is modular and extensible
 
@@ -70,17 +72,27 @@ quality rules and lifecycle information.
 The more closely a contract is integrated with development, testing and operations,
 the lower the risk that its description diverges from reality.
 
-## Principle 6: Shared standards are enforced through federated governance and automation wherever possible
+## Principle 6: Contracts drive automated integration and governance
 
 **Definition**
 
-Enterprise-wide rules focus on interoperability, security, ownership and the
-ability to accommodate change. They are built into the platform as templates,
-profiles and automated checks.
+Shared requirements are agreed through federated governance. Existing platform
+capabilities use Domain Contracts to automate the application of shared
+requirements and repeatable integration and provisioning tasks wherever possible.
 
 **Explanation**
 
-Manual governance is reserved for substantive business conflicts and high risks.
+Shared requirements focus on interoperability, security, ownership and the ability
+to accommodate change. Templates, profiles and automated checks make these
+requirements reusable across existing tools, without requiring a separate
+Semantic Mesh platform.
+
+For a supported AI-agent declaration, this can include validation, deployment,
+registration and connection to permitted services, given the required
+implementation, runtime integration and authorization. The contract describes
+the intended behavior and constraints; platform capabilities carry out the
+supported operations. Manual governance is reserved for substantive business
+conflicts and high risks.
 
 ## Principle 7: The mesh grows through measurable value
 
