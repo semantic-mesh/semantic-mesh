@@ -1,9 +1,10 @@
 ---
 import '../styles/global.css';
-const { title = 'Meaning at the boundaries', description = 'Autonomous domains. Explicit meaning. Modular contracts. Explore SEMANTIC MESH.', source = 'README.md' } = Astro.props;
+import { githubSourceUrl } from '../../scripts/github-source.mjs';
+const { title = 'Meaning at the boundaries', description = 'Semantic Mesh: a domain-driven approach to semantically federated enterprise architecture, connecting autonomous domains, data and AI through Domain Contracts.', source = 'README.md' } = Astro.props;
 const path = Astro.url.pathname;
 const repo = 'https://github.com/semantic-mesh/semantic-mesh';
-const nav = [['/principles/', 'Principles'], ['/architecture/', 'Architecture'], ['/contracts/', 'Contracts'], ['/participate/', 'Participate']];
+const nav = [['/architecture/', 'Architecture'], ['/principles/', 'Principles'], ['/contracts/', 'Contracts'], ['/participate/', 'Participate']];
 ---
 <!doctype html>
 <html lang="en">
@@ -12,5 +13,5 @@ const nav = [['/principles/', 'Principles'], ['/architecture/', 'Architecture'],
 <a class="skip" href="#main">Skip to content</a>
 <header class="header wrap"><a class="wordmark" href="/" aria-label="SEMANTIC MESH home">SEMANTIC MESH<span class="brand-dot" aria-hidden="true">*</span></a><nav aria-label="Main navigation">{nav.map(([href,label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}</nav><a class="github" href={repo}>GitHub ↗</a></header>
 <main id="main"><slot/></main>
-<footer class="wrap footer"><div><a class="wordmark" href="/">SEMANTIC MESH</a><p>Autonomy within. Meaning between.</p></div><div class="footer-links"><a href={`${repo}/edit/main/${source}`}>Edit on GitHub ↗</a><a href={`${repo}/issues/new?title=${encodeURIComponent('Feedback: ' + title)}`}>Discuss this page ↗</a><a href={`${repo}/blob/main/LICENSING.md`}>Licensing status ↗</a></div><small>Open initiative · Concept draft · No specification release yet</small></footer>
+<footer class="wrap footer"><div><a class="wordmark" href="/">SEMANTIC MESH</a><p>Autonomy within. Meaning between.</p></div><div class="footer-links"><a href={githubSourceUrl(source, 'edit')}>Edit on GitHub ↗</a><a href={`${repo}/issues/new?title=${encodeURIComponent('Feedback: ' + title)}`}>Discuss this page ↗</a><a href={githubSourceUrl('LICENSING.md')}>Licensing status ↗</a></div><small>Open initiative · Concept draft · No specification release yet</small></footer>
 </body></html>

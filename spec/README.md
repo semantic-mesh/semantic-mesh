@@ -2,9 +2,11 @@
 
 No normative specification or supported serialization exists yet.
 
-Start with one fictional consumer/provider scenario. Explore the smallest useful
-description of domain identity, bounded context, owner, contract version, offered
-capability, interface reference and a contextual semantic mapping.
+Use the [fictional household insurance claims scenario](../architecture/README.md#example-household-insurance-claims)
+as the starting point for exploration. Assess the smallest useful description of
+domain purpose, intended outcome, bounded context, ownership, contract version,
+offered capability, dependency and contextual semantic mapping. These are review
+questions, not adopted fields or requirements.
 
 Decide through RFCs which fields are required, how identifiers and versions work,
 what compatibility means, how access-sensitive metadata is handled and which

@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { githubSourceUrl } from './github-source.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const pages = new Map(Object.entries({
@@ -20,7 +21,7 @@ export default function publicationLinks({ fileURL }) {
     const target = path.relative(root, fileURLToPath(new URL(pathname, fileURL)));
     const route = pages.get(target);
     return { ...node, url: route ? route + suffix :
-      `https://github.com/semantic-mesh/semantic-mesh/blob/main/${target.split(path.sep).map(encodeURIComponent).join('/')}${suffix}` };
+      `${githubSourceUrl(target)}${suffix}` };
   }
   return { name: 'publication-links', link: rewrite, definition: rewrite };
 }

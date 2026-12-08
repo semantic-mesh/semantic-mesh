@@ -23,8 +23,11 @@ checks pass. Domain/DNS changes and deployment are separate visible steps.
 
 ## 4. Domain Contract exploration
 
-Develop a minimal core around one fictional cross-domain use case. Compare reuse
-of existing interface and data-contract formats before inventing new syntax.
+Develop a minimal core around the
+[fictional household insurance claims scenario](architecture/README.md#example-household-insurance-claims),
+connecting domain purpose and measurable outcomes to capabilities and dependencies
+within a business value stream. Compare reuse of existing interface and
+data-contract formats before inventing new syntax.
 Done when examples, versioning and semantic mapping rules can be validated.
 Create a separate `domain-contract` repository when this work has concrete content.
 

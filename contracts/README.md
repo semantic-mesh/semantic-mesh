@@ -1,7 +1,13 @@
 # Domain Contracts
 
-One manifest connects independent contracts. Adopt only the modules that solve
-a real problem.
+Domain Contracts connect the business context of autonomous domains: what they
+mean, own, offer, require and guarantee. They relate capabilities, data and
+interactions to the business value streams in which people, software and AI
+participate. One manifest connects independent contracts; adopt only the modules
+that solve a real problem.
+
+The following modules describe the current conceptual structure. Their YAML
+definitions have not yet been agreed or released.
 
 ## Domain Manifest
 
@@ -44,4 +50,9 @@ compatibility rules and conformance checks remain future work.
 ## Reuse what already works
 
 Reference existing API, event and data contracts. Add the context that connects
-them. [Bring a use case](https://github.com/semantic-mesh/semantic-mesh/issues).
+them, without requiring domains to replace their internal models or technology.
+The [household insurance claims example](../architecture/README.md#example-household-insurance-claims)
+illustrates how domain capabilities and dependencies form a business value stream.
+Its contract YAML remains to be reviewed and published.
+
+[Bring a use case](https://github.com/semantic-mesh/semantic-mesh/issues).

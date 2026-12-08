@@ -15,6 +15,11 @@ on GitHub; the build resolves published pages to local routes and other files to
 GitHub. The legacy `/whitepaper/` route redirects to `/architecture/`.
 No approved contract YAML exists yet; no definitions or examples are fabricated.
 
+GitHub source links use `GITHUB_SOURCE_REF` when provided, otherwise the checked-out
+branch or the current commit in a detached checkout. Source archives without Git
+fall back to `main`. This selects navigation targets only; it does not configure
+deployment or define publication or contract compatibility versions.
+
 ## Local development
 
 Use Node 24 (see `.nvmrc`) and pnpm 11.25.0 (pinned in `package.json`).
