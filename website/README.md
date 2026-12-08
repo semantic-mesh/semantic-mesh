@@ -10,6 +10,8 @@ All website tooling lives in this directory. Publication sources live outside it
 - `../contracts/README.md`: contracts and links to definitions and examples.
 - `../CONTRIBUTING.md`: participation.
 - `../LEGAL.md`: operator and contact information.
+- `../PRIVACY.md`: privacy information and the planned hosting configuration.
+- `../LICENSING.md`: licenses and their material scope.
 
 Astro renders these Markdown files directly. Relative source links remain useful
 on GitHub; the build resolves published pages to local routes and other files to
@@ -48,9 +50,13 @@ pnpm preview
 
 Pull requests and pushes to `main` run a frozen-lockfile installation, production
 build and static output checks from `website/`. Checks cover local links and
-anchors, English and social metadata, headings, image descriptions and the absence
-of client scripts. CI has read-only repository permissions and uploads the static
-output for review. Review content and desktop/mobile presentation before merging.
+anchors, English and social metadata, headings, image descriptions, the absence
+of client scripts and externally loaded resources. CI has read-only repository
+permissions and uploads the static output for review. Review content and
+desktop/mobile presentation before merging.
+
+The license and DCO texts are served directly from their canonical files under
+`../LICENSES/` and `../DCO`; no separate editorial copies are maintained.
 
 `cloudflare.config.ts` prepares an assets-only Cloudflare Worker named
 `semantic-mesh-website`. It serves the checked `dist/` output, including the
@@ -75,20 +81,33 @@ the checks and dry run again before deploying the same static output. Pushes,
 pull requests and merging into `main` do not deploy the site automatically.
 Changes to publication content outside `website/` are included in each build.
 
-The publication job also requires the rendered `/legal/` and `/privacy/` pages.
-Privacy information for the actual Cloudflare hosting configuration remains to
-be completed; its absence currently prevents publication through this workflow.
-The check verifies that pages exist, not their legal adequacy. A maintainer must
-review both before confirming publication. Local builds and deployment dry runs
-remain available while these publication requirements are being completed.
+The publication job requires the rendered `/legal/` and `/privacy/` pages. These
+notices are included, but the privacy notice describes a pre-deployment state.
+Before first publication, verify the actual Cloudflare contracting entity and
+processing agreement, enabled features, retention and transfer arrangements.
+Check requests, cookies and injected scripts in the intended hosting environment,
+and update the notice to describe the verified configuration and publication state.
+The presence check does not assess legal adequacy or verify the hosting account.
+The manual workflow confirmation includes review of the actual privacy settings.
+
+The site provides no tracking, analytics, client-side scripts, cookies, browser
+storage, forms or third-party embeds. Ordinary GitHub links lead to the separate
+collaboration service. `public/_headers` prepares same-origin resource policies,
+blocks page scripts and connections, and suppresses outgoing referrer information.
+These headers do not prevent Cloudflare from setting response cookies. Do not
+enable analytics or cookie-using features without reviewing their necessity and
+the privacy information. Assess security features individually; do not disable
+necessary protection merely to maintain a cookie-free claim. A consent banner is
+not included for the prepared site; revisit that choice if the actual features
+introduce consent-requiring storage or access.
 
 Before starting the workflow:
 
 1. Review the public content, links and desktop/mobile presentation. Publish the
    actual operator's legal notice and privacy information for the hosting setup.
-2. Keep the pending license status explicit for a concept and feedback launch.
-   Adopt reviewed license texts and contribution terms before an open-source
-   release or an invitation to contribute reusable artifacts.
+2. Verify the [license scope](../LICENSING.md), attribution and DCO sign-offs for
+   contributions. Open licensing does not establish a released contract
+   specification or compatibility promise.
 3. Configure the GitHub `production` environment, with deployment access limited
    to `main` and any required reviewers. No environment protection is claimed by
    the workflow file itself.

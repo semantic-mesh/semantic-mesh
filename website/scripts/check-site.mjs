@@ -39,6 +39,14 @@ for (const [file, text] of pages) {
   if (!text.includes('lang="en"')) errors.push(`${file}: missing English language`);
   if (!/<h1[ >]/.test(text)) errors.push(`${file}: missing heading`);
   if (/<script(?:\s|>)/.test(text)) errors.push(`${file}: unexpected client JavaScript`);
+  if (/<(?:iframe|form|object|embed)(?:\s|>)/.test(text)) errors.push(`${file}: unexpected interactive or embedded content`);
+
+  for (const match of text.matchAll(/\bsrc="([^"]+)"|<link\b[^>]*\bhref="([^"]+)"/g)) {
+    const resource = new URL(match[1] ?? match[2], origin);
+    if (resource.origin !== origin && resource.protocol !== 'data:') {
+      errors.push(`${file}: externally loaded resource ${resource.href}`);
+    }
+  }
 
   for (const match of text.matchAll(/(?:href|src)="([^"]+)"/g)) await checkLink(file, match[1]);
   for (const match of text.matchAll(/<img\b([^>]*)>/g)) {
@@ -62,5 +70,10 @@ if (preview.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a'
   errors.push('Social preview must be a 1200 × 630 PNG.');
 }
 
+for (const file of (await walk(root)).filter(file => file.endsWith('.css'))) {
+  const css = await readFile(file, 'utf8');
+  if (/(?:@import|url\()[^;)]*(?:https?:)?\/\//i.test(css)) errors.push(`${file}: external CSS resource`);
+}
+
 if (errors.length) throw new Error(errors.join('\n'));
-console.log(`Checked ${html.length} pages: local links and anchors, image alt text, social metadata, headings and zero client scripts.`);
+console.log(`Checked ${html.length} pages: local links and anchors, image alt text, social metadata, headings, zero client scripts and no external page resources.`);

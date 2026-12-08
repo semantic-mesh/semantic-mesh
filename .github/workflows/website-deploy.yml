@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_publication:
-        description: Publish the reviewed main branch to Cloudflare
+        description: Confirm content, legal notices and actual Cloudflare privacy settings are reviewed
         required: true
         type: boolean
         default: false

@@ -10,5 +10,5 @@ Weildestädter Str. 10
 
 Email: [azmir.abdi@gmx.de](mailto:azmir.abdi@gmx.de)
 
-The licensing status of the project's content and software is described
-separately in [Licensing status](LICENSING.md).
+The licenses of the project's content and software are described separately in
+[Licensing](LICENSING.md).

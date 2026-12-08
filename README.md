@@ -61,8 +61,10 @@ To propose an edit, fork this repository and open a focused pull request against
 English is the language for all contributions.
 
 See [contributing](CONTRIBUTING.md), [governance](GOVERNANCE.md) and the
-[RFC process](rfcs/README.md). Check the [licensing status](LICENSING.md) before
-submitting material for redistribution. No project license has been adopted yet.
+[RFC process](rfcs/README.md). Original texts and graphics use
+[CC BY 4.0; code and YAML use Apache-2.0](LICENSING.md). Contributions follow the
+[DCO process](CONTRIBUTING.md#developer-certificate-of-origin); contributors retain
+their copyright.
 
 ## Further information
 

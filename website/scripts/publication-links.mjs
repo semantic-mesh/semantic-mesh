@@ -10,6 +10,11 @@ const pages = new Map(Object.entries({
   'contracts/README.md': '/contracts/',
   'CONTRIBUTING.md': '/participate/',
   'LEGAL.md': '/legal/',
+  'LICENSING.md': '/licensing/',
+  'PRIVACY.md': '/privacy/',
+  'LICENSES/Apache-2.0.txt': '/licenses/Apache-2.0.txt',
+  'LICENSES/CC-BY-4.0.txt': '/licenses/CC-BY-4.0.txt',
+  'DCO': '/licenses/DCO.txt',
 }));
 
 // Keep source links useful on GitHub while resolving them for the static site.

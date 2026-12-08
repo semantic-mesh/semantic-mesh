@@ -17,4 +17,4 @@ Remaining publication steps:
 - Publish a reviewed English translation in Markdown while preserving the author's meaning.
 - Align summaries and terminology with the whitepaper; check references and mark
   illustrative contract examples as non-normative.
-- Review the diff, adopt the applicable license and prepare web/PDF outputs.
+- Confirm the applicable license scope and attribution, review the diff and prepare web/PDF outputs.

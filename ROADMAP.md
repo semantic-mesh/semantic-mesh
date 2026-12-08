@@ -5,7 +5,8 @@
 Publish the idea, reviewed principles and the
 [fictional household insurance claims example](architecture/README.md#example-household-insurance-claims).
 Invite feedback through the [first discussion questions](CONTRIBUTING.md#first-discussion).
-This is a public discussion draft, not a specification or open-source release.
+This is a public concept draft, not a released contract specification or a
+conformance implementation.
 
 Before launch:
 
@@ -21,14 +22,15 @@ prerequisites for this concept-and-feedback milestone.
 
 ## 2. Open-source contribution foundation
 
-Before an open-source release or inviting reusable contributions, adopt explicit
-licenses, their file scope and contribution terms through the existing review
-process. Commit the applicable license texts and attribution rules. Public
-visibility alone is not a license grant.
+The [license scope and complete texts](LICENSING.md) provide CC BY 4.0 for original
+prose and graphics, and Apache-2.0 for code, YAML and technical artifacts.
+Contributions follow the [DCO process](CONTRIBUTING.md#developer-certificate-of-origin).
+Review incoming material for provenance, applicable license and attribution.
 
 Keep governance, the RFC process and maintainer responsibilities understandable.
-Feedback and requirements discussions can begin while license adoption is still
-open; redistribution permissions must not be implied.
+Public visibility alone is not a license grant; retain the explicit license
+notices as the project grows. Licensing does not establish a released contract
+specification or compatibility promise.
 
 ## 3. First Domain Contract example
 
