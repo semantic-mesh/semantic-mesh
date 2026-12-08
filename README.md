@@ -39,7 +39,7 @@ and responsibilities at these boundaries explicit.
 - [Principles](principles/README.md): seven principles guiding Semantic Mesh.
 - [Contracts](contracts/README.md): the current model and publication status.
 
-The public website is being prepared for [semanticmesh.io](https://semanticmesh.io).
+The public website is published at [semanticmesh.io](https://semanticmesh.io).
 The [semantic-mesh organization](https://github.com/semantic-mesh) maintains the
 content and website source in [this repository](https://github.com/semantic-mesh/semantic-mesh).
 GitHub readers and the website share the same canonical content. Reviewed contract
