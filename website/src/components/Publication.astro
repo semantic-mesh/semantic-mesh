@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+const { title, source, home = false } = Astro.props;
+---
+<Base title={title} source={source}>
+  <article class:list={['wrap', 'prose', 'publication', { 'publication-home': home }]}>
+    <slot />
+  </article>
+</Base>

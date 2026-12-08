@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="780" viewBox="0 0 720 780" role="img" aria-labelledby="title description">
+  <title id="title">Domain Contracts in household insurance</title>
+  <desc id="description">Household Claims owns the settlement decision. It requests coverage information from Policy and a payout from Payments. Each domain publishes its own contract. People, software and AI use the explicit context at these boundaries. The arrows show requests between domains, not a complete process.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#b5f36c"/></marker>
+  </defs>
+  <rect width="720" height="780" rx="14" fill="#101211"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="48" y="42" fill="#b5f36c" font-size="20" letter-spacing="2">HOUSEHOLD INSURANCE</text>
+    <text x="48" y="78" fill="#f0f3e9" font-size="28">Contracts at domain boundaries</text>
+    <g fill="#181c19" stroke="#414a42" stroke-width="2">
+      <rect x="48" y="112" width="624" height="140" rx="12"/>
+      <rect x="48" y="332" width="624" height="140" rx="12" stroke="#b5f36c"/>
+      <rect x="48" y="552" width="624" height="140" rx="12"/>
+    </g>
+    <g fill="#f0f3e9" font-size="32" font-weight="700">
+      <text x="74" y="155">Policy</text>
+      <text x="74" y="375">Household Claims</text>
+      <text x="74" y="595">Payments</text>
+    </g>
+    <g fill="#afb7ac" font-size="24">
+      <text x="74" y="191">Provides coverage information</text>
+      <text x="74" y="411">Owns the settlement decision</text>
+      <text x="74" y="631">Executes an approved payout</text>
+    </g>
+    <g fill="#b5f36c" font-size="22">
+      <text x="74" y="228">Contract: meaning · owner · API</text>
+      <text x="74" y="448">Contract: purpose · outcomes · dependencies</text>
+      <text x="74" y="668">Contract: meaning · owner · interface</text>
+    </g>
+    <g stroke="#b5f36c" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M 100 320 L 100 266"/>
+      <path d="M 100 484 L 100 538"/>
+    </g>
+    <g fill="#f0f3e9" font-size="23">
+      <text x="136" y="301">Coverage check</text>
+      <text x="136" y="520">Payout request</text>
+    </g>
+    <text x="48" y="736" fill="#f0f3e9" font-size="22">People, software and AI use this explicit context.</text>
+    <text x="48" y="764" fill="#afb7ac" font-size="17">Illustrative domain relationships; not a process specification.</text>
+  </g>
+</svg>

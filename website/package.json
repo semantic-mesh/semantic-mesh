@@ -1,0 +1,25 @@
+{
+  "name": "semantic-mesh-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "check": "pnpm run build && node scripts/check-site.mjs",
+    "deploy:check": "cf deploy ./dist --dry-run",
+    "deploy": "cf deploy ./dist"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "0.4.2",
+    "astro": "7.3.5"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "devDependencies": {
+    "cf": "1.0.0-rc.9"
+  }
+}
