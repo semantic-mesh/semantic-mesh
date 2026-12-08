@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_publication:
-        description: Confirm content, legal notices and actual Cloudflare privacy settings are reviewed
+        description: Confirm domain records, content, legal notices and Cloudflare privacy settings are reviewed
         required: true
         type: boolean
         default: false
