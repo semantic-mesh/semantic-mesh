@@ -1,21 +1,17 @@
 # Privacy / Datenschutz
 
-## Controller and publication status
+## Controller
 
 Azmir Abdi is responsible for personal data processed in connection with this
 website. Postal and email contact details are available in the
 [legal notice](LEGAL.md).
 
-This notice describes the prepared static website and its planned hosting on
-Cloudflare. The Cloudflare deployment has not yet been activated. The hosting
-configuration and this notice must be checked together before public deployment.
-
 ## Website delivery through Cloudflare
 
-Hosting is planned on Cloudflare Workers Static Assets, provided by Cloudflare,
-Inc., United States. The website is built from reviewed source content maintained
-on GitHub. Cloudflare serves the resulting HTML, styles and graphics; visitors do
-not need to load the source files from GitHub to read a page.
+This website is hosted on Cloudflare Workers Static Assets, provided by
+Cloudflare, Inc., United States. The website is built from reviewed source content
+maintained on GitHub. Cloudflare serves the resulting HTML, styles and graphics;
+visitors do not need to load the source files from GitHub to read a page.
 
 Delivering and protecting the website involves processing technical request
 information, including IP addresses, requested resources, request times and
@@ -26,33 +22,35 @@ secure and reliable public website.
 
 Technical request information is retained for as long as needed for delivery,
 security, troubleshooting and the handling of related incidents. The applicable
-retention depends on the Cloudflare services and configuration used. Those
-settings and the applicable processing agreement must be verified before launch;
-no fixed retention period or exclusively European processing is claimed here.
+retention depends on those purposes, applicable legal obligations and the
+Cloudflare services and configuration used.
 
 Cloudflare operates an international network. Processing is not limited to
-Germany or the European Economic Area. Its published
-[Data Processing Addendum](https://www.cloudflare.com/cloudflare-customer-dpa/)
-describes processing terms and international-transfer mechanisms, including
+Germany or the European Economic Area. Cloudflare's
+[Self-Serve Subscription Agreement](https://www.cloudflare.com/terms/)
+incorporates its
+[Data Processing Addendum](https://www.cloudflare.com/cloudflare-customer-dpa/),
+which describes processing terms and international-transfer mechanisms, including
 the EU–US Data Privacy Framework where applicable and the EU Standard Contractual
-Clauses for restricted transfers. The mechanisms applicable to the actual
-hosting agreement must be confirmed before deployment. See also
+Clauses for restricted transfers. See also
 [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 ## No tracking or website-provided cookies
 
-The prepared website has no analytics, advertising, profiling, login, contact
+The website content has no analytics, advertising, profiling, login, contact
 forms or embedded third-party media. It provides no client-side scripts, cookies
 or local-storage features. Fonts and graphics are served with the website.
 It does not include a cookie-consent banner because it introduces no
 consent-requiring storage or access on visitors' devices.
 
-Cloudflare can add cookies or scripts through optional security and other
-features. Cookie-free delivery is the intended configuration, not an assertion
-that the future hosting settings have already been audited. Before deployment,
-the actual requests, scripts and cookies must be checked and this notice updated
-if necessary. Necessary protection must be assessed rather than disabled merely
-to preserve a cookie-free claim. Cloudflare documents its
+Cloudflare Web Analytics, including Real User Monitoring (RUM), is disabled.
+Its optional email-address obfuscation and Rocket Loader features are also
+disabled to avoid injecting page scripts.
+
+Cloudflare's security measures can use protection cookies when required, for
+example to remember that a visitor has passed a security challenge. The absence
+of website-provided cookies does not guarantee that Cloudflare will never issue
+a security cookie. Cloudflare documents these
 [service-related cookies](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/).
 
 ## GitHub links and participation

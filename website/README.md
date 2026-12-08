@@ -10,7 +10,7 @@ All website tooling lives in this directory. Publication sources live outside it
 - `../contracts/README.md`: contracts and links to definitions and examples.
 - `../CONTRIBUTING.md`: participation.
 - `../LEGAL.md`: operator and contact information.
-- `../PRIVACY.md`: privacy information and the planned hosting configuration.
+- `../PRIVACY.md`: privacy information for the hosting configuration.
 - `../LICENSING.md`: licenses and their material scope.
 
 Astro renders these Markdown files directly. Relative source links remain useful
@@ -83,12 +83,11 @@ the checks and dry run again before deploying the same static output. Pushes,
 pull requests and merging into `main` do not deploy the site automatically.
 Changes to publication content outside `website/` are included in each build.
 
-The publication job requires the rendered `/legal/` and `/privacy/` pages. These
-notices are included, but the privacy notice describes a pre-deployment state.
-Before first publication, verify the actual Cloudflare contracting entity and
-processing agreement, enabled features, retention and transfer arrangements.
-Check requests, cookies and injected scripts in the intended hosting environment,
-and update the notice to describe the verified configuration and publication state.
+The publication job requires the rendered `/legal/` and `/privacy/` pages. Keep
+these notices consistent with the actual Cloudflare agreement, enabled features,
+retention and transfer arrangements. Cloudflare's standard self-serve agreement
+incorporates its Data Processing Addendum. Check requests, cookies and injected
+scripts in the hosting environment, and update the notice when that setup changes.
 The presence check does not assess legal adequacy or verify the hosting account.
 The manual workflow confirmation includes review of the actual privacy settings.
 
@@ -109,6 +108,13 @@ the privacy information. Assess security features individually; do not disable
 necessary protection merely to maintain a cookie-free claim. A consent banner is
 not included for the prepared site; revisit that choice if the actual features
 introduce consent-requiring storage or access.
+
+Cloudflare Web Analytics/RUM is disabled for this zone. Email Address Obfuscation
+is disabled so its decoding script cannot hide the public contact address behind
+the site's script-blocking policy. Rocket Loader, Speed Brain, Page Shield and
+Bot Fight Mode are off; Bot Preference Sync is off. HTTP requests redirect to
+HTTPS through the zone's Always Use HTTPS setting. These dashboard settings are
+separate from the Worker configuration; recheck them when changing the hosting.
 
 `public/robots.txt` allows crawling. Crawler preferences are maintained with the
 website source; keep Cloudflare Bot Preference Sync off to avoid adding managed
