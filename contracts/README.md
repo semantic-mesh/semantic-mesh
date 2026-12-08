@@ -51,6 +51,17 @@ compatibility rules and conformance checks remain future work.
 
 Reference existing API, event and data contracts. Add the context that connects
 them, without requiring domains to replace their internal models or technology.
+The intent is to build on existing standards and specifications where they fit:
+
+- [OpenAPI](https://spec.openapis.org/oas/latest.html) for describing HTTP APIs.
+- [AsyncAPI](https://www.asyncapi.com/docs/reference/specification/latest) for describing message-driven interfaces.
+- [Apache Ossie (incubating)](https://ossie.apache.org/), formerly Open Semantic Interchange (OSI), for exchanging semantic models across data, analytics and AI tools.
+- [DPROD](https://ekgf.github.io/dprod/) for describing data products and their metadata.
+
+The first example should evaluate how to reference these descriptions and which
+additional domain context is needed. No Semantic Mesh mappings, integration or
+conformance to these specifications have been defined yet.
+
 The [household insurance claims example](../architecture/README.md#example-household-insurance-claims)
 illustrates how domain capabilities and dependencies form a business value stream.
 Its contract YAML remains to be reviewed and published.

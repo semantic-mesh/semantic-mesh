@@ -1,41 +1,56 @@
 # Roadmap
 
-## 1. Reviewable project foundation — this proposal
+## 1. Public concept and invitation
 
-Repository navigation, contribution guidance, founding governance, RFC process,
-concept overview and explicit publication status. Review licensing separately.
+Publish the idea, reviewed principles and the
+[fictional household insurance claims example](architecture/README.md#example-household-insurance-claims).
+Invite feedback through the [first discussion questions](CONTRIBUTING.md#first-discussion).
+This is a public discussion draft, not a specification or open-source release.
 
-## 2. Whitepaper and principles
+Before launch:
 
-The author has identified Whitepaper v0.3 (2026-08-25) as the working source.
-Its seven Semantic Mesh principles in chapter 10 are translated into English in `principles/`.
-These are distinct from the twelve DCA principles; adopting or reconciling DCA
-principles is not a publication prerequisite. Review the complete whitepaper for
-publication in English and confirm references and license scope before a formal release.
+- Review the displayed content and the meaning of the principles.
+- State the draft, licensing and contribution status clearly.
+- Provide working issue links and a way to report community concerns.
+- Complete applicable operator and privacy information for the website.
+- Verify build, navigation, mobile presentation and accessibility.
+- Review repository protections and deliberately configure hosting, DNS and deployment.
 
-## 3. Website
+A complete whitepaper, agreed YAML schema and conformance implementation are not
+prerequisites for this concept-and-feedback milestone.
 
-Review the existing website and its canonical Markdown content before publication. Provide a concise
-landing page, whitepaper, principles and visible GitHub feedback/edit links.
-A static Astro implementation is available under `website/`, using pnpm.
-Done when local production build, mobile layout, navigation and accessibility
-checks pass. Domain/DNS changes and deployment are separate visible steps.
+## 2. Open-source contribution foundation
 
-## 4. Domain Contract exploration
+Before an open-source release or inviting reusable contributions, adopt explicit
+licenses, their file scope and contribution terms through the existing review
+process. Commit the applicable license texts and attribution rules. Public
+visibility alone is not a license grant.
 
-Develop a minimal core around the
-[fictional household insurance claims scenario](architecture/README.md#example-household-insurance-claims),
-connecting domain purpose and measurable outcomes to capabilities and dependencies
-within a business value stream. Compare reuse of existing interface and
-data-contract formats before inventing new syntax.
-Done when examples, versioning and semantic mapping rules can be validated.
-Create a separate `domain-contract` repository when this work has concrete content.
+Keep governance, the RFC process and maintainer responsibilities understandable.
+Feedback and requirements discussions can begin while license adoption is still
+open; redistribution permissions must not be implied.
 
-## Public launch checklist
+## 3. First Domain Contract example
 
-- Approved whitepaper and principles with source references.
-- Explicit license texts, scope and attribution.
-- Working issue/PR paths and confirmed conduct-reporting route.
-- Verified repository settings and suitable protection for `main`.
-- Reviewed website build and deliberate deployment/domain configuration.
-- Honest distinction between vision, draft specification and running software.
+Develop the smallest useful description around the household insurance claims
+scenario, connecting domain purpose and measurable outcomes to capabilities and
+dependencies within a business value stream. Evaluate reuse of existing
+specifications before inventing new syntax. Review fields and meanings before
+publishing contract YAML.
+
+Use the example to explore versioning, semantic differences and compatibility.
+Those questions remain open until reviewed outcomes are recorded through the
+RFC process. A dedicated contract repository can be considered when this work has
+concrete content.
+
+## 4. Specification and further publication
+
+A specification release requires reviewed scope, versioning and compatibility
+rules, examples and executable conformance checks. It is a later milestone than
+the public concept invitation.
+
+The working whitepaper source is version 0.3 (2026-08-25). Its seven Semantic Mesh
+principles are translated in [principles](principles/README.md). Review rights,
+references and an English translation before publishing the complete whitepaper.
+Whitepaper revisions, publication versions and contract compatibility versions
+remain distinct; no relationship between them has been adopted.

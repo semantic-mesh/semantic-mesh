@@ -13,6 +13,16 @@ domain model or technology stack.
 This initiative is in its founding stage. The reference model is a draft; a
 released contract specification and conformance implementation do not yet exist.
 
+[Help shape the first Domain Contract example](CONTRIBUTING.md#first-discussion).
+
+## Why now
+
+As AI becomes part of business workflows, explicit business meaning,
+responsibilities and dependencies become increasingly important. Semantic Mesh
+explores how autonomous domains can provide that context through reusable
+contracts, helping people, software and AI work across an increasingly fragmented
+IT landscape.
+
 ## Example: household insurance claims
 
 Consider a fictional Household Claims domain. It aims to settle covered claims
@@ -20,6 +30,8 @@ correctly and promptly, measures settlement time, and relies on Policy for cover
 information and Payments for payouts. Domain Contracts make the business meaning
 and responsibilities at these boundaries explicit.
 [Follow the example](architecture/README.md#example-household-insurance-claims).
+
+![Household Claims, Policy and Payments collaborate across domain boundaries through contracts.](architecture/household-claims.svg)
 
 ## Explore Semantic Mesh
 
@@ -35,8 +47,13 @@ definitions and examples will be published as separate YAML files.
 
 ## Participate
 
-Bring a use case, counterexample or concrete improvement through a
-[GitHub issue](https://github.com/semantic-mesh/semantic-mesh/issues).
+Help shape the first minimal Domain Contract example around household insurance
+claims: which business context is needed at the boundaries, and which existing
+formats can provide it? Start with the
+[first discussion questions](CONTRIBUTING.md#first-discussion).
+The longer-term goal is a collaboratively developed open specification; Semantic
+Mesh is not an adopted standard.
+
 You do not need to join the organization or be accepted as a contributor to
 start a discussion. Sign in to GitHub to open an issue or comment.
 To propose an edit, fork this repository and open a focused pull request against
@@ -49,6 +66,6 @@ submitting material for redistribution. No project license has been adopted yet.
 
 ## Further information
 
-- [Whitepaper publication status](architecture/whitepaper.md)
 - [Roadmap](ROADMAP.md)
+- [Legal notice / Impressum](LEGAL.md)
 - [Website development](website/README.md)

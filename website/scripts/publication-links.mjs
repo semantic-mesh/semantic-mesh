@@ -9,6 +9,7 @@ const pages = new Map(Object.entries({
   'principles/README.md': '/principles/',
   'contracts/README.md': '/contracts/',
   'CONTRIBUTING.md': '/participate/',
+  'LEGAL.md': '/legal/',
 }));
 
 // Keep source links useful on GitHub while resolving them for the static site.

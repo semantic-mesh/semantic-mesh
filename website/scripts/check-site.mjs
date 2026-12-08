@@ -1,9 +1,66 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
+
 const root = path.resolve('dist');
-async function walk(dir) { const entries = await readdir(dir, {withFileTypes:true}); return (await Promise.all(entries.map(e => e.isDirectory() ? walk(path.join(dir,e.name)) : path.join(dir,e.name)))).flat(); }
-const files = await walk(root); const html = files.filter(f=>f.endsWith('.html')); const errors=[];
-for(const file of html){const text=await readFile(file,'utf8'); if(!text.includes('lang="en"')) errors.push(`${file}: missing English language`); if(!/<h1[ >]/.test(text)) errors.push(`${file}: missing heading`); if(/<script(?:\s|>)/.test(text)) errors.push(`${file}: unexpected client JavaScript`);
-for(const match of text.matchAll(/(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)){if(match[1].startsWith('//')) continue;const target=path.join(root,decodeURIComponent(match[1]));try{const info=await stat(target); if(info.isDirectory()) await stat(path.join(target,'index.html'));}catch{errors.push(`${file}: broken link ${match[1]}`);}}}
-if(errors.length) throw new Error(errors.join('\n'));
-console.log(`Checked ${html.length} pages: local links, English metadata, headings and zero client scripts.`);
+const origin = 'https://semanticmesh.io';
+const errors = [];
+
+async function walk(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  return (await Promise.all(entries.map(entry => {
+    const file = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(file) : file;
+  }))).flat();
+}
+
+const html = (await walk(root)).filter(file => file.endsWith('.html'));
+const pages = new Map(await Promise.all(html.map(async file => [file, await readFile(file, 'utf8')])));
+
+async function checkLink(file, href) {
+  if (!href.startsWith('/') && !href.startsWith('#')) return;
+  if (href.startsWith('//')) return;
+  const url = new URL(href, `${origin}/${path.relative(root, file)}`);
+  let target = path.join(root, decodeURIComponent(url.pathname));
+  try {
+    if ((await stat(target)).isDirectory()) target = path.join(target, 'index.html');
+    await stat(target);
+    if (url.hash && pages.has(target)) {
+      const ids = [...pages.get(target).matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+      if (!ids.includes(decodeURIComponent(url.hash.slice(1)))) {
+        errors.push(`${file}: broken anchor ${href}`);
+      }
+    }
+  } catch {
+    errors.push(`${file}: broken link ${href}`);
+  }
+}
+
+for (const [file, text] of pages) {
+  if (!text.includes('lang="en"')) errors.push(`${file}: missing English language`);
+  if (!/<h1[ >]/.test(text)) errors.push(`${file}: missing heading`);
+  if (/<script(?:\s|>)/.test(text)) errors.push(`${file}: unexpected client JavaScript`);
+
+  for (const match of text.matchAll(/(?:href|src)="([^"]+)"/g)) await checkLink(file, match[1]);
+  for (const match of text.matchAll(/<img\b([^>]*)>/g)) {
+    if (!/\balt="[^"]+"/.test(match[1])) errors.push(`${file}: image without descriptive alt text`);
+  }
+
+  // The legacy HTML redirect is a fallback for hosts without _redirects support.
+  if (text.includes('http-equiv="refresh"')) continue;
+  for (const property of ['og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt']) {
+    if (!text.includes(`property="${property}"`)) errors.push(`${file}: missing ${property}`);
+  }
+  if (!text.includes(`content="${origin}/social-preview.png"`)) {
+    errors.push(`${file}: missing absolute social preview URL`);
+  }
+  if (!text.includes(`rel="canonical" href="${origin}/`)) errors.push(`${file}: missing absolute canonical URL`);
+}
+
+const preview = await readFile(path.join(root, 'social-preview.png'));
+if (preview.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a'
+    || preview.readUInt32BE(16) !== 1200 || preview.readUInt32BE(20) !== 630) {
+  errors.push('Social preview must be a 1200 × 630 PNG.');
+}
+
+if (errors.length) throw new Error(errors.join('\n'));
+console.log(`Checked ${html.length} pages: local links and anchors, image alt text, social metadata, headings and zero client scripts.`);

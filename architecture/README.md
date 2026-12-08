@@ -57,6 +57,8 @@ implementations and evidence.
 This fictional example illustrates the architecture, not an implemented service
 or an approved contract format.
 
+![Household Claims, Policy and Payments collaborate across domain boundaries through contracts.](household-claims.svg)
+
 The Household Claims domain aims to settle covered household insurance claims
 correctly and promptly. It measures progress, for example through settlement time.
 The KPI's meaning includes which events start and end that measurement.
@@ -65,6 +67,11 @@ Household Claims needs coverage information from Policy. Policy describes its
 coverage-check capability, the meaning of its result, its owner and API reference.
 Household Claims records its dependency and the version it consumes, including
 any differences in meaning between the two contexts.
+
+For this fictional scenario, "coverage confirmed" is a result supplied by Policy,
+while "payout approved" is a settlement decision owned by Household Claims. The
+former does not imply the latter. People, software and AI using these results
+need to preserve that distinction at the handoff.
 
 The illustrative value stream runs from claim submission through coverage
 assessment and a settlement decision to a payout by Payments when applicable.
@@ -77,3 +84,5 @@ also be visible to Household Claims, even if the API's data structure is unchang
 
 See [Domain Contracts](../contracts/README.md) for the current conceptual structure
 and the status of contract definitions and examples.
+
+Background: [whitepaper source and publication status](whitepaper.md).
