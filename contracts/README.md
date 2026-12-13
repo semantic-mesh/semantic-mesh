@@ -40,6 +40,8 @@ Purpose, knowledge, actions, permissions and human control points.
 
 ## Publication status
 
+Publication version 0.1.0.
+
 This is the existing conceptual structure, not a released schema. Serialization,
 compatibility rules and conformance checks remain future work.
 

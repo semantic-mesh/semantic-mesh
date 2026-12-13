@@ -66,6 +66,8 @@ for (const [file, text] of pages) {
 
 const home = pages.get(path.join(root, 'index.html'));
 const architecture = pages.get(path.join(root, 'architecture/index.html'));
+const principles = pages.get(path.join(root, 'principles/index.html'));
+const contracts = pages.get(path.join(root, 'contracts/index.html'));
 const exampleYaml = await readFile(path.resolve('..', 'contracts/examples/customer-accounts.yaml'), 'utf8');
 if (!home) {
   errors.push('Missing homepage');
@@ -76,8 +78,8 @@ if (!home) {
   if (!home.includes('bounded-context')) {
     errors.push('Homepage must include the bounded-context diagram');
   }
-  if (!home.includes('Publication version') || !home.includes('concept draft')) {
-    errors.push('Homepage must show publication version: concept draft');
+  if (!home.includes('Publication version 0.1.0')) {
+    errors.push('Homepage must show publication version 0.1.0');
   }
   if (/\bAccount Opening\b/.test(home)) {
     errors.push('Homepage must not name the domain Account Opening');
@@ -106,6 +108,14 @@ if (!home) {
 }
 if (architecture && !architecture.includes('household-claims')) {
   errors.push('Architecture page must keep the household-claims diagram');
+}
+for (const [name, page] of [['architecture', architecture], ['principles', principles], ['contracts', contracts]]) {
+  if (page && !page.includes('Publication version 0.1.0')) {
+    errors.push(`${name} page must show publication version 0.1.0`);
+  }
+}
+if (!exampleYaml.includes('Publication version: 0.1.0')) {
+  errors.push('Example YAML must show publication version 0.1.0');
 }
 
 const preview = await readFile(path.join(root, 'social-preview.png'));

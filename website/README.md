@@ -59,9 +59,8 @@ build and static output checks from `website/`. Checks cover local links and
 anchors, English and social metadata, headings, image descriptions, the absence
 of client scripts and externally loaded resources. CI has read-only repository
 permissions and uploads the static output for review. Review content and
-desktop/mobile presentation before merging. The homepage publication version is
-the concept-draft label in the Markdown; `GITHUB_SOURCE_REF` selects GitHub
-navigation targets only.
+desktop/mobile presentation before merging. The publication version is 0.1.0 in
+the Markdown sources; `GITHUB_SOURCE_REF` selects GitHub navigation targets only.
 
 The license and DCO texts are served directly from their canonical files under
 `../LICENSES/` and `../DCO`; no separate editorial copies are maintained.

@@ -1,5 +1,7 @@
 # Seven principles of Semantic Mesh
 
+Publication version 0.1.0.
+
 ## Principle 1: Domain Ownership
 
 **Definition**

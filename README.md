@@ -2,6 +2,8 @@
 
 **Autonomy within domains. Explicit meaning at their boundaries.**
 
+**Publication version 0.1.0**
+
 Semantic Mesh is a domain-driven approach to semantically federated
 enterprise architecture. Domains remain autonomous inside their bounded
 context. At the boundary, a Domain Contract makes meaning explicit so
@@ -11,9 +13,6 @@ enterprise-wide domain model or technology stack.
 This initiative is in its founding stage. The public concept is a draft;
 a released contract specification and conformance implementation do not
 yet exist.
-
-**Publication version:** concept draft. This labels the public concept. It
-is not a Git commit and not a contract compatibility version.
 
 ![A single bounded context as a rounded rectangle, with a dark purpose at the core and owner, contact, outcomes and KPIs, capabilities, and interactions as ports on the boundary.](architecture/bounded-context.svg)
 
