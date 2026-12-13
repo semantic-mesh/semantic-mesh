@@ -2,36 +2,59 @@
 
 **Autonomy within domains. Explicit meaning at their boundaries.**
 
-Semantic Mesh is an emerging, domain-driven approach to a semantically federated
-enterprise architecture. Versioned Domain Contracts describe what autonomous
-business domains mean, own, offer, require and guarantee. They provide the business
-context for people, software and AI to work across domain boundaries. The aim is
-to connect domain capabilities into business value streams and make data and AI
-integral to how the enterprise operates, without imposing a single enterprise-wide
-domain model or technology stack.
+**Publication version 0.1.0**
 
-This initiative is in its founding stage. The reference model is a draft; a
-released contract specification and conformance implementation do not yet exist.
+Semantic Mesh is a domain-driven approach to semantically federated
+enterprise architecture. Domains remain autonomous inside their bounded
+context. At the boundary, a Domain Contract makes meaning explicit so
+people, software and AI can work across domains without a single
+enterprise-wide domain model or technology stack.
 
-[Help shape the first Domain Contract example](CONTRIBUTING.md#first-discussion).
+This initiative is in its founding stage. The public concept is a draft;
+a released contract specification and conformance implementation do not
+yet exist.
 
-## Why now
+![A single bounded context as a rounded rectangle, with a dark purpose at the core and owner, contact, outcomes and KPIs, capabilities, and interactions as ports on the boundary.](architecture/bounded-context.svg)
 
-As AI becomes part of business workflows, explicit business meaning,
-responsibilities and dependencies become increasingly important. Semantic Mesh
-explores how autonomous domains can provide that context through reusable
-contracts, helping people, software and AI work across an increasingly fragmented
-IT landscape.
+## What contracts at the boundary enable
 
-## Example: household insurance claims
+A Domain Contract at the boundary gives people, software and AI the same
+explicit context: who owns the domain, how to reach it, what it aims to
+achieve, what it can do, and how others interact with it.
 
-Consider a fictional Household Claims domain. It aims to settle covered claims
-correctly and promptly, measures settlement time, and relies on Policy for coverage
-information and Payments for payouts. Domain Contracts make the business meaning
-and responsibilities at these boundaries explicit.
-[Follow the example](architecture/README.md#example-household-insurance-claims).
+Contract-first, Domain Contracts yield a contract-driven semantic layer
+for the whole enterprise. People, software and AI share that boundary
+meaning.
 
-![Household Claims, Policy and Payments collaborate across domain boundaries through contracts.](architecture/household-claims.svg)
+Contract events fire integration pipelines that register and govern data
+products, including KPIs, APIs as interactions, and capabilities in the
+tools the enterprise already runs: enterprise architecture management,
+data-product platforms and agent registries. The enterprise reacts to
+business events that are already semantically described and usable in AI
+use cases, instead of reconciling catalogues afterwards.
+
+The same contract supports in-house implementation in existing
+software-engineering processes, integration of standard software, or both.
+Existing systems stay inside the domain; an adapter at the boundary
+exposes the contracted meaning.
+
+An agent at the boundary is a published capability with a purpose, allowed
+actions and human control.
+
+Ownership is visible at the handoff. A domain can register a contract and
+complete its ports as meaning is agreed.
+
+## Example: Customer Accounts
+
+Customer Accounts publishes a Domain Contract for retail current accounts.
+`openRetailAccount` opens the account. Time to open is event-driven: it
+starts at `applicationSubmitted` and ends at `accountOpened`. Outcome
+metrics are exchanged with [Apache Ossie (incubating)](https://ossie.apache.org/).
+
+[Customer Accounts Domain Contract](contracts/examples/customer-accounts.yaml)
+
+The household insurance collaboration is on
+[architecture](architecture/README.md#example-household-insurance-claims).
 
 ## Explore Semantic Mesh
 
@@ -39,11 +62,11 @@ and responsibilities at these boundaries explicit.
 - [Principles](principles/README.md): seven principles guiding Semantic Mesh.
 - [Contracts](contracts/README.md): the current model and publication status.
 
-The public website is being prepared for [semanticmesh.io](https://semanticmesh.io).
+The public website is [semanticmesh.io](https://semanticmesh.io).
 The [semantic-mesh organization](https://github.com/semantic-mesh) maintains the
 content and website source in [this repository](https://github.com/semantic-mesh/semantic-mesh).
-GitHub readers and the website share the same canonical content. Reviewed contract
-definitions and examples will be published as separate YAML files.
+GitHub readers and the website share the same canonical content. Displayed
+example YAML is rendered from its source file.
 
 ## Participate
 

@@ -1,0 +1,22 @@
+# Publication version: 0.1.0
+
+domain: customer-accounts
+name: Customer Accounts
+purpose: >
+  Enable customers to hold and use a
+  retail current account.
+owner: user:aa.mueller
+contact: channel:customer-accounts-support
+capabilities:
+  - id: openRetailAccount
+    name: Open retail account
+    outcome: time-to-open
+outcomes:
+  - id: time-to-open
+    name: Time to open
+    measurement: event-driven
+    start: applicationSubmitted
+    end: accountOpened
+interactions:
+  - id: applicationSubmitted
+  - id: accountOpened

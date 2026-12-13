@@ -1,6 +1,6 @@
 # Architecture
 
-Status: concept draft. This overview is an editorial summary, not the complete
+Publication version 0.1.0. This overview is an editorial summary, not the complete
 whitepaper or a normative specification.
 
 ## Problem and proposal

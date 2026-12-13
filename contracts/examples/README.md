@@ -1,9 +1,10 @@
 # Contract examples
 
-No example YAML files have been published yet. Reviewed fictional examples will
-be stored here, separately from [definitions](../definitions/README.md) and
-[explanatory text](../README.md).
+Example YAML is stored here, separately from
+[definitions](../definitions/README.md) and [explanatory text](../README.md).
+
+- [Customer Accounts](customer-accounts.yaml): Domain Contract for the
+  Customer Accounts domain, including the `openRetailAccount` capability.
 
 The [household insurance claims scenario](../../architecture/README.md#example-household-insurance-claims)
-is the recurring prose example. It does not define contract fields or an approved
-serialization.
+is the recurring collaboration example.
