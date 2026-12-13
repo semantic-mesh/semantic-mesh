@@ -23,30 +23,39 @@ A Domain Contract at the boundary gives people, software and AI the same
 explicit context: who owns the domain, how to reach it, what it aims to
 achieve, what it can do, and how others interact with it.
 
-That context makes ownership visible, so handoffs need not reopen
-ownership debates. A domain can register an empty contract and fill the
-ports as meaning is agreed. Existing systems stay inside the domain; an
-adapter at the boundary exposes the contracted meaning without replacing
-the interior.
+Contract-first, Domain Contracts yield a contract-driven semantic layer
+for the whole enterprise. People, software and AI share that boundary
+meaning.
+
+Contract events fire integration pipelines that register and govern data
+products, including KPIs, APIs as interactions, and capabilities in the
+tools the enterprise already runs: enterprise architecture management,
+data-product platforms and agent registries. The enterprise reacts to
+business events that are already semantically described and usable in AI
+use cases, instead of reconciling catalogues afterwards.
+
+The same contract supports in-house implementation in existing
+software-engineering processes, integration of standard software, or both.
+Existing systems stay inside the domain; an adapter at the boundary
+exposes the contracted meaning.
+
+An agent at the boundary is a published capability with a purpose, allowed
+actions and human control.
+
+Ownership is visible at the handoff. A domain can register a contract and
+complete its ports as meaning is agreed.
 
 ## Example: Customer Accounts
 
-This fictional, unpublished sketch shows a lean Domain Contract for a
-Customer Accounts domain. Opening a retail account is a capability of that
-domain, not the domain's name. Owner and contact are identifiers only;
-this page does not include person, enterprise or channel YAML. Field names
-are not a released schema.
+Customer Accounts publishes a Domain Contract for retail current accounts.
+`openRetailAccount` opens the account. Time to open is event-driven: it
+starts at `applicationSubmitted` and ends at `accountOpened`. Outcome
+metrics are exchanged with [Apache Ossie (incubating)](https://ossie.apache.org/).
 
-The time-to-open outcome is event-driven: it starts at `applicationSubmitted`
-and ends at `accountOpened`. Its metric and data can be exchanged through
-[Apache Ossie (incubating)](https://ossie.apache.org/). Ossie is that
-exchange layer; it is not the Domain Contract.
+[Customer Accounts Domain Contract](contracts/examples/customer-accounts.yaml)
 
-[Fictional unpublished Customer Accounts example](contracts/examples/customer-accounts.yaml)
-
-A household insurance collaboration example remains on the
-[architecture](architecture/README.md#example-household-insurance-claims)
-page.
+The household insurance collaboration is on
+[architecture](architecture/README.md#example-household-insurance-claims).
 
 ## Explore Semantic Mesh
 
@@ -58,7 +67,7 @@ The public website is [semanticmesh.io](https://semanticmesh.io).
 The [semantic-mesh organization](https://github.com/semantic-mesh) maintains the
 content and website source in [this repository](https://github.com/semantic-mesh/semantic-mesh).
 GitHub readers and the website share the same canonical content. Displayed
-example YAML is rendered from its source file; it is not a released schema.
+example YAML is rendered from its source file.
 
 ## Participate
 

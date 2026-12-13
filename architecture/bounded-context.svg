@@ -25,6 +25,6 @@
       <text x="360" y="421">capabilities</text>
     </g>
     <text x="48" y="478" fill="#f0f3e9" font-size="20">The interior stays autonomous. Contracts describe the ports.</text>
-    <text x="48" y="508" fill="#afb7ac" font-size="16">Illustrative. Not a process or a released schema.</text>
+    <text x="48" y="508" fill="#afb7ac" font-size="16">Illustrative domain boundary.</text>
   </g>
 </svg>

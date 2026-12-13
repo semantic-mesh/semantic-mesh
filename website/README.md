@@ -12,7 +12,7 @@ All website tooling lives in this directory. Publication sources live outside it
 - `../architecture/household-claims.svg`: three-domain household insurance diagram.
 - `../principles/README.md`: principles.
 - `../contracts/README.md`: contracts and links to definitions and examples.
-- `../contracts/examples/customer-accounts.yaml`: fictional unpublished homepage example.
+- `../contracts/examples/customer-accounts.yaml`: Customer Accounts example on the homepage.
 - `../CONTRIBUTING.md`: participation.
 - `../LEGAL.md`: operator and contact information.
 - `../PRIVACY.md`: privacy information for the hosting configuration.
@@ -24,8 +24,6 @@ GitHub. A lone paragraph link to `contracts/examples/*.yaml` is replaced with
 that file's contents so the website does not keep a second YAML copy in a page
 template. The legacy `/whitepaper/` route redirects to `/architecture/`;
 `public/_redirects` also prepares a permanent redirect for Cloudflare.
-No approved contract schema exists. The Customer Accounts YAML is a fictional
-unpublished sketch, not a released serialization.
 
 GitHub source links use `GITHUB_SOURCE_REF` when provided, otherwise the checked-out
 branch or the current commit in a detached checkout. Source archives without Git
@@ -60,8 +58,7 @@ Pull requests and pushes to `main` run a frozen-lockfile installation, productio
 build and static output checks from `website/`. Checks cover local links and
 anchors, English and social metadata, headings, image descriptions, the absence
 of client scripts and externally loaded resources. CI has read-only repository
-permissions and uploads the static output for review. It does not deploy a
-Cloudflare preview, a `workers.dev` hostname, or production. Review content and
+permissions and uploads the static output for review. Review content and
 desktop/mobile presentation before merging. The homepage publication version is
 the concept-draft label in the Markdown; `GITHUB_SOURCE_REF` selects GitHub
 navigation targets only.

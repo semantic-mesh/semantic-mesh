@@ -82,6 +82,12 @@ if (!home) {
   if (/\bAccount Opening\b/.test(home)) {
     errors.push('Homepage must not name the domain Account Opening');
   }
+  if (!home.includes('contract-driven semantic layer')) {
+    errors.push('Homepage must describe the contract-driven semantic layer');
+  }
+  if (!home.includes('published capability')) {
+    errors.push('Homepage must describe an agent as a published capability');
+  }
   for (const token of [
     'user:aa.mueller',
     'channel:customer-accounts-support',
@@ -94,8 +100,8 @@ if (!home) {
       errors.push(`Homepage must render canonical YAML token ${token}`);
     }
   }
-  if (!home.includes('ossie.apache.org') || !home.includes('not the Domain Contract')) {
-    errors.push('Homepage must reference Apache Ossie as an exchange layer, not as the Domain Contract');
+  if (!home.includes('ossie.apache.org')) {
+    errors.push('Homepage must reference Apache Ossie for outcome metric exchange');
   }
 }
 if (architecture && !architecture.includes('household-claims')) {

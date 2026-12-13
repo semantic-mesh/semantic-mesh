@@ -1,10 +1,4 @@
-# Fictional unpublished example.
-# Not a released schema or
-# compatibility contract.
 # Publication version: concept draft
-# Distinct from any Git commit
-# and from future contract
-# compatibility versions.
 
 domain: customer-accounts
 name: Customer Accounts
