@@ -7,12 +7,14 @@ styles blocked by the page Content-Security-Policy.
 All website tooling lives in this directory. Publication sources live outside it:
 
 - `../README.md`: homepage.
-- `../architecture/README.md`: architecture, including the household insurance example.
+- `../architecture/README.md`: architecture — domains, bounded contexts, handoffs and the Domain Contract as root.
 - `../architecture/bounded-context.svg`: abstract one-domain diagram on the homepage.
-- `../architecture/household-claims.svg`: three-domain household insurance diagram.
+- `../contracts/examples/README.md`: Customer Accounts example, including Identity.
+- `../contracts/examples/customer-accounts.svg`: two-domain retail-banking diagram on the example page.
 - `../principles/README.md`: principles.
 - `../contracts/README.md`: contracts and links to definitions and examples.
-- `../contracts/examples/customer-accounts.yaml`: Customer Accounts example on the homepage.
+- `../contracts/examples/customer-accounts.yaml`: Customer Accounts YAML on the homepage and example page.
+- `../contracts/examples/identity.yaml`: Identity YAML on the example page.
 - `../CONTRIBUTING.md`: participation.
 - `../LEGAL.md`: operator and contact information.
 - `../PRIVACY.md`: privacy information for the hosting configuration.

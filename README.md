@@ -10,10 +10,6 @@ context. At the boundary, a Domain Contract makes meaning explicit so
 people, software and AI can work across domains without a single
 enterprise-wide domain model or technology stack.
 
-This initiative is in its founding stage. The public concept is a draft;
-a released contract specification and conformance implementation do not
-yet exist.
-
 ![A single bounded context as a rounded rectangle, with a dark purpose at the core and owner, contact, outcomes and KPIs, capabilities, and interactions as ports on the boundary.](architecture/bounded-context.svg)
 
 ## What contracts at the boundary enable
@@ -53,14 +49,15 @@ metrics are exchanged with [Apache Ossie (incubating)](https://ossie.apache.org/
 
 [Customer Accounts Domain Contract](contracts/examples/customer-accounts.yaml)
 
-The household insurance collaboration is on
-[architecture](architecture/README.md#example-household-insurance-claims).
+The complete collaboration with Identity is on the
+[Customer Accounts example](contracts/examples/README.md).
 
 ## Explore Semantic Mesh
 
-- [Architecture](architecture/README.md): the problem, the proposal and the household insurance example.
+- [Architecture](architecture/README.md): what a domain is, how domains talk, and the Domain Contract as root.
+- [Example](contracts/examples/README.md): Customer Accounts and Identity at a retail-banking boundary.
 - [Principles](principles/README.md): seven principles guiding Semantic Mesh.
-- [Contracts](contracts/README.md): the current model and publication status.
+- [Contracts](contracts/README.md): the Domain Contract and the modules it composes.
 
 The public website is [semanticmesh.io](https://semanticmesh.io).
 The [semantic-mesh organization](https://github.com/semantic-mesh) maintains the
@@ -70,12 +67,9 @@ example YAML is rendered from its source file.
 
 ## Participate
 
-Help shape the first minimal Domain Contract example around household insurance
-claims: which business context is needed at the boundaries, and which existing
-formats can provide it? Start with the
-[first discussion questions](CONTRIBUTING.md#first-discussion).
-The longer-term goal is a collaboratively developed open specification; Semantic
-Mesh is not an adopted standard.
+Help shape the Customer Accounts Domain Contract: which business context is
+needed at the boundaries, and which existing formats can provide it? Start with
+the [first discussion questions](CONTRIBUTING.md#first-discussion).
 
 You do not need to join the organization or be accepted as a contributor to
 start a discussion. Sign in to GitHub to open an issue or comment.

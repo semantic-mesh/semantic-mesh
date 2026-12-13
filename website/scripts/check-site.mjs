@@ -66,9 +66,20 @@ for (const [file, text] of pages) {
 
 const home = pages.get(path.join(root, 'index.html'));
 const architecture = pages.get(path.join(root, 'architecture/index.html'));
+const example = pages.get(path.join(root, 'example/index.html'));
 const principles = pages.get(path.join(root, 'principles/index.html'));
 const contracts = pages.get(path.join(root, 'contracts/index.html'));
-const exampleYaml = await readFile(path.resolve('..', 'contracts/examples/customer-accounts.yaml'), 'utf8');
+const participate = pages.get(path.join(root, 'participate/index.html'));
+const customerAccountsYaml = await readFile(path.resolve('..', 'contracts/examples/customer-accounts.yaml'), 'utf8');
+const identityYaml = await readFile(path.resolve('..', 'contracts/examples/identity.yaml'), 'utf8');
+const household = /household[\s-]?claims|household insurance/i;
+
+for (const [name, page] of pages) {
+  if (page && household.test(page)) {
+    errors.push(`${name}: public page must not mention household insurance`);
+  }
+}
+
 if (!home) {
   errors.push('Missing homepage');
 } else {
@@ -90,6 +101,9 @@ if (!home) {
   if (!home.includes('published capability')) {
     errors.push('Homepage must describe an agent as a published capability');
   }
+  if (!home.includes('href="/example/"')) {
+    errors.push('Homepage must link to the Customer Accounts example');
+  }
   for (const token of [
     'user:aa.mueller',
     'channel:customer-accounts-support',
@@ -98,7 +112,7 @@ if (!home) {
     'accountOpened',
     'time-to-open',
   ]) {
-    if (!home.includes(token) || !exampleYaml.includes(token)) {
+    if (!home.includes(token) || !customerAccountsYaml.includes(token)) {
       errors.push(`Homepage must render canonical YAML token ${token}`);
     }
   }
@@ -106,16 +120,78 @@ if (!home) {
     errors.push('Homepage must reference Apache Ossie for outcome metric exchange');
   }
 }
-if (architecture && !architecture.includes('household-claims')) {
-  errors.push('Architecture page must keep the household-claims diagram');
+if (!architecture) {
+  errors.push('Missing architecture page');
+} else {
+  if (architecture.includes('household-claims') || architecture.includes('customer-accounts.svg')) {
+    errors.push('Architecture page must not carry an example collaboration diagram');
+  }
+  if (!architecture.includes('Domain Contract is the root object')) {
+    errors.push('Architecture page must present the Domain Contract as the root object');
+  }
+  if (!architecture.includes('anti-corruption layer')) {
+    errors.push('Architecture page must describe an anti-corruption layer at the boundary');
+  }
+  if (!architecture.includes('adapter at the boundary')) {
+    errors.push('Architecture page must describe an adapter at the boundary');
+  }
+  for (const module of ['Domain Manifest', 'Capability Contract', 'Interaction Contract', 'Data Contract']) {
+    if (!architecture.includes(module)) {
+      errors.push(`Architecture page must compose ${module}`);
+    }
+  }
 }
-for (const [name, page] of [['architecture', architecture], ['principles', principles], ['contracts', contracts]]) {
+if (!example) {
+  errors.push('Missing example page');
+} else {
+  if (!example.includes('/_astro/customer-accounts')) {
+    errors.push('Example page must show the two-domain Customer Accounts diagram');
+  }
+  if (example.includes('bounded-context.svg')) {
+    errors.push('Example page must use the two-domain diagram, not the homepage bounded-context diagram');
+  }
+  for (const token of [
+    'user:aa.mueller',
+    'openRetailAccount',
+    'applicationSubmitted',
+    'accountOpened',
+  ]) {
+    if (!example.includes(token) || !customerAccountsYaml.includes(token)) {
+      errors.push(`Example page must render Customer Accounts YAML token ${token}`);
+    }
+  }
+  for (const token of [
+    'user:m.hoffmann',
+    'channel:identity-support',
+    'verifyCustomerIdentity',
+    'kycRequested',
+    'identityVerified',
+  ]) {
+    if (!example.includes(token) || !identityYaml.includes(token)) {
+      errors.push(`Example page must render Identity YAML token ${token}`);
+    }
+  }
+}
+for (const [name, page] of [
+  ['architecture', architecture],
+  ['example', example],
+  ['principles', principles],
+  ['contracts', contracts],
+]) {
   if (page && !page.includes('Publication version 0.1.0')) {
     errors.push(`${name} page must show publication version 0.1.0`);
   }
 }
-if (!exampleYaml.includes('Publication version: 0.1.0')) {
-  errors.push('Example YAML must show publication version 0.1.0');
+for (const [name, page] of [['home', home], ['architecture', architecture], ['example', example], ['principles', principles], ['contracts', contracts], ['participate', participate]]) {
+  if (page && !page.includes('href="/example/"')) {
+    errors.push(`${name} page must include Example in navigation`);
+  }
+}
+if (!customerAccountsYaml.includes('Publication version: 0.1.0')) {
+  errors.push('Customer Accounts YAML must show publication version 0.1.0');
+}
+if (!identityYaml.includes('Publication version: 0.1.0')) {
+  errors.push('Identity YAML must show publication version 0.1.0');
 }
 
 const preview = await readFile(path.join(root, 'social-preview.png'));

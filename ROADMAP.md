@@ -3,15 +3,13 @@
 ## 1. Public concept and invitation
 
 Publish the idea, reviewed principles and the
-[fictional household insurance claims example](architecture/README.md#example-household-insurance-claims).
+[Customer Accounts example](contracts/examples/README.md).
 Invite feedback through the [first discussion questions](CONTRIBUTING.md#first-discussion).
-This is a public concept draft, not a released contract specification or a
-conformance implementation.
 
 Before launch:
 
 - Review the displayed content and the meaning of the principles.
-- State the draft, licensing and contribution status clearly.
+- State the licensing and contribution status clearly.
 - Provide working issue links and a way to report community concerns.
 - Complete applicable operator and privacy information for the website.
 - Verify build, navigation, mobile presentation and accessibility.
@@ -34,8 +32,8 @@ specification or compatibility promise.
 
 ## 3. First Domain Contract example
 
-Develop the smallest useful description around the household insurance claims
-scenario, connecting domain purpose and measurable outcomes to capabilities and
+Develop the smallest useful description around Customer Accounts and Identity,
+connecting domain purpose and measurable outcomes to capabilities and
 dependencies within a business value stream. Evaluate reuse of existing
 specifications before inventing new syntax. Review fields and meanings before
 publishing contract YAML.

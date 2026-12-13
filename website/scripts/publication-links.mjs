@@ -6,6 +6,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const pages = new Map(Object.entries({
   'README.md': '/',
   'architecture/README.md': '/architecture/',
+  'contracts/examples/README.md': '/example/',
   'principles/README.md': '/principles/',
   'contracts/README.md': '/contracts/',
   'CONTRIBUTING.md': '/participate/',
