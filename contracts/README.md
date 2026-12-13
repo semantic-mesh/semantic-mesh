@@ -40,9 +40,12 @@ Purpose, knowledge, actions, permissions and human control points.
 
 ## Publication status
 
-This is the existing conceptual structure, not a released schema. No contract
-YAML or example YAML has been approved or published yet. Serialization,
+This is the existing conceptual structure, not a released schema. Serialization,
 compatibility rules and conformance checks remain future work.
+
+A fictional unpublished example lives under [examples](examples/README.md). It
+is a sketch for review, not an approved serialization or compatibility contract.
+No contract definition YAML has been agreed.
 
 - [Definitions](definitions/README.md): canonical contract YAML when approved.
 - [Examples](examples/README.md): fictional example YAML, maintained separately.
@@ -64,6 +67,7 @@ conformance to these specifications have been defined yet.
 
 The [household insurance claims example](../architecture/README.md#example-household-insurance-claims)
 illustrates how domain capabilities and dependencies form a business value stream.
-Its contract YAML remains to be reviewed and published.
+Its contract YAML remains to be reviewed and published. The homepage uses a
+separate fictional Customer Accounts sketch; that YAML is also unpublished.
 
 [Bring a use case](https://github.com/semantic-mesh/semantic-mesh/issues).

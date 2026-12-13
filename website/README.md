@@ -2,12 +2,17 @@
 
 The static Astro website uses a dark design, English content and no client-side
 JavaScript. System fonts and inline SVG avoid external font and icon requests.
+Markdown syntax highlighting is off so example YAML does not depend on inline
+styles blocked by the page Content-Security-Policy.
 All website tooling lives in this directory. Publication sources live outside it:
 
 - `../README.md`: homepage.
-- `../architecture/README.md`: architecture.
+- `../architecture/README.md`: architecture, including the household insurance example.
+- `../architecture/bounded-context.svg`: abstract one-domain diagram on the homepage.
+- `../architecture/household-claims.svg`: three-domain household insurance diagram.
 - `../principles/README.md`: principles.
 - `../contracts/README.md`: contracts and links to definitions and examples.
+- `../contracts/examples/customer-accounts.yaml`: fictional unpublished homepage example.
 - `../CONTRIBUTING.md`: participation.
 - `../LEGAL.md`: operator and contact information.
 - `../PRIVACY.md`: privacy information for the hosting configuration.
@@ -15,9 +20,12 @@ All website tooling lives in this directory. Publication sources live outside it
 
 Astro renders these Markdown files directly. Relative source links remain useful
 on GitHub; the build resolves published pages to local routes and other files to
-GitHub. The legacy `/whitepaper/` route redirects to `/architecture/`;
+GitHub. A lone paragraph link to `contracts/examples/*.yaml` is replaced with
+that file's contents so the website does not keep a second YAML copy in a page
+template. The legacy `/whitepaper/` route redirects to `/architecture/`;
 `public/_redirects` also prepares a permanent redirect for Cloudflare.
-No approved contract YAML exists yet; no definitions or examples are fabricated.
+No approved contract schema exists. The Customer Accounts YAML is a fictional
+unpublished sketch, not a released serialization.
 
 GitHub source links use `GITHUB_SOURCE_REF` when provided, otherwise the checked-out
 branch or the current commit in a detached checkout. Source archives without Git
@@ -52,8 +60,11 @@ Pull requests and pushes to `main` run a frozen-lockfile installation, productio
 build and static output checks from `website/`. Checks cover local links and
 anchors, English and social metadata, headings, image descriptions, the absence
 of client scripts and externally loaded resources. CI has read-only repository
-permissions and uploads the static output for review. Review content and
-desktop/mobile presentation before merging.
+permissions and uploads the static output for review. It does not deploy a
+Cloudflare preview, a `workers.dev` hostname, or production. Review content and
+desktop/mobile presentation before merging. The homepage publication version is
+the concept-draft label in the Markdown; `GITHUB_SOURCE_REF` selects GitHub
+navigation targets only.
 
 The license and DCO texts are served directly from their canonical files under
 `../LICENSES/` and `../DCO`; no separate editorial copies are maintained.

@@ -64,6 +64,44 @@ for (const [file, text] of pages) {
   if (!text.includes(`rel="canonical" href="${origin}/`)) errors.push(`${file}: missing absolute canonical URL`);
 }
 
+const home = pages.get(path.join(root, 'index.html'));
+const architecture = pages.get(path.join(root, 'architecture/index.html'));
+const exampleYaml = await readFile(path.resolve('..', 'contracts/examples/customer-accounts.yaml'), 'utf8');
+if (!home) {
+  errors.push('Missing homepage');
+} else {
+  if (home.includes('household-claims')) {
+    errors.push('Homepage must not show the household-claims diagram');
+  }
+  if (!home.includes('bounded-context')) {
+    errors.push('Homepage must include the bounded-context diagram');
+  }
+  if (!home.includes('Publication version') || !home.includes('concept draft')) {
+    errors.push('Homepage must show publication version: concept draft');
+  }
+  if (/\bAccount Opening\b/.test(home)) {
+    errors.push('Homepage must not name the domain Account Opening');
+  }
+  for (const token of [
+    'user:aa.mueller',
+    'channel:customer-accounts-support',
+    'openRetailAccount',
+    'applicationSubmitted',
+    'accountOpened',
+    'time-to-open',
+  ]) {
+    if (!home.includes(token) || !exampleYaml.includes(token)) {
+      errors.push(`Homepage must render canonical YAML token ${token}`);
+    }
+  }
+  if (!home.includes('ossie.apache.org') || !home.includes('not the Domain Contract')) {
+    errors.push('Homepage must reference Apache Ossie as an exchange layer, not as the Domain Contract');
+  }
+}
+if (architecture && !architecture.includes('household-claims')) {
+  errors.push('Architecture page must keep the household-claims diagram');
+}
+
 const preview = await readFile(path.join(root, 'social-preview.png'));
 if (preview.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a'
     || preview.readUInt32BE(16) !== 1200 || preview.readUInt32BE(20) !== 630) {

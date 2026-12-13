@@ -9,7 +9,7 @@
 .publication li{color:var(--muted);font-size:1.0625rem;line-height:1.65;margin-block:10px}
 .publication h2{border-top:1px solid var(--line);padding-top:28px}
 .publication strong{color:var(--text)}
-.publication pre{padding:20px;border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.publication pre{padding:20px;border:1px solid var(--line);border-radius:6px;overflow-x:auto;background:var(--surface);color:var(--text);line-height:1.5}
 .publication code{font-size:.9em}
 .publication img{display:block;max-width:100%;height:auto;margin-block:24px;border:1px solid var(--line);border-radius:12px}
 .publication table{display:block;overflow-x:auto;border-collapse:collapse}
