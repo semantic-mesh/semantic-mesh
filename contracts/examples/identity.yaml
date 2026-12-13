@@ -1,0 +1,22 @@
+# Publication version: 0.1.0
+
+domain: identity
+name: Identity
+purpose: >
+  Establish and confirm customer
+  identity for retail banking (KYC).
+owner: user:m.hoffmann
+contact: channel:identity-support
+capabilities:
+  - id: verifyCustomerIdentity
+    name: Verify customer identity
+    outcome: time-to-verify
+outcomes:
+  - id: time-to-verify
+    name: Time to verify
+    measurement: event-driven
+    start: kycRequested
+    end: identityVerified
+interactions:
+  - id: kycRequested
+  - id: identityVerified

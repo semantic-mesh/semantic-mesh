@@ -1,6 +1,6 @@
 # Governance
 
-Status: founding governance proposal, to take effect when merged.
+Status: founding governance.
 
 ## Responsibility
 

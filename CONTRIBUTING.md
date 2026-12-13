@@ -15,17 +15,17 @@ project's reviewed scope.
 ## First discussion
 
 The first collaborative goal is to describe the smallest useful Domain Contract
-example for [household insurance claims](architecture/README.md#example-household-insurance-claims).
+example for [Customer Accounts](contracts/examples/README.md).
 The purpose is to test what context is needed at domain boundaries and what can
 be reused from existing formats, before agreeing YAML fields or compatibility
-rules. A future open specification is a development goal, not an existing standard.
+rules.
 
 Choose a question to open a prefilled GitHub issue, or join an
 [existing discussion](https://github.com/semantic-mesh/semantic-mesh/issues):
 
-- [What minimum business context do the collaborating domains need?](https://github.com/semantic-mesh/semantic-mesh/issues/new?title=First%20example%3A%20minimum%20domain%20context&body=Which%20business%20meaning%2C%20responsibilities%2C%20outcomes%20and%20dependencies%20must%20be%20explicit%20in%20the%20household%20insurance%20claims%20example%3F)
-- [Which existing specifications can we reference instead of duplicating?](https://github.com/semantic-mesh/semantic-mesh/issues/new?title=First%20example%3A%20reuse%20existing%20specifications&body=Which%20parts%20of%20the%20household%20insurance%20claims%20example%20can%20reference%20existing%20specifications%2C%20and%20what%20domain%20context%20is%20still%20missing%3F)
-- [Which ambiguity or change would break the handoff?](https://github.com/semantic-mesh/semantic-mesh/issues/new?title=First%20example%3A%20meaning%20at%20the%20handoff&body=Where%20could%20the%20collaborating%20domains%20or%20an%20AI%20agent%20misinterpret%20a%20result%20in%20the%20household%20insurance%20claims%20example%3F%20Describe%20a%20concrete%20counterexample%20or%20change.)
+- [What minimum business context do the collaborating domains need?](https://github.com/semantic-mesh/semantic-mesh/issues/new?title=First%20example%3A%20minimum%20domain%20context&body=Which%20business%20meaning%2C%20responsibilities%2C%20outcomes%20and%20dependencies%20must%20be%20explicit%20in%20the%20Customer%20Accounts%20example%3F)
+- [Which existing specifications can we reference instead of duplicating?](https://github.com/semantic-mesh/semantic-mesh/issues/new?title=First%20example%3A%20reuse%20existing%20specifications&body=Which%20parts%20of%20the%20Customer%20Accounts%20example%20can%20reference%20existing%20specifications%2C%20and%20what%20domain%20context%20is%20still%20missing%3F)
+- [Which ambiguity or change would break the handoff?](https://github.com/semantic-mesh/semantic-mesh/issues/new?title=First%20example%3A%20meaning%20at%20the%20handoff&body=Where%20could%20Customer%20Accounts%2C%20Identity%20or%20an%20AI%20agent%20misinterpret%20a%20result%20at%20the%20KYC%20handoff%3F%20Describe%20a%20concrete%20counterexample%20or%20change.)
 
 Keep these initial discussions focused on feedback and requirements. Do not post
 confidential examples or material you are not entitled to share publicly.

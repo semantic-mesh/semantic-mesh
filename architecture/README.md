@@ -1,7 +1,6 @@
 # Architecture
 
-Publication version 0.1.0. This overview is an editorial summary, not the complete
-whitepaper or a normative specification.
+Publication version 0.1.0.
 
 ## Problem and proposal
 
@@ -16,73 +15,81 @@ value streams. It also limits AI: access to APIs or reporting data does not by
 itself explain business responsibilities, process handoffs or the meaning of an
 action. AI needs this context to participate within business workflows.
 
-Semantic Mesh proposes a semantically federated enterprise architecture connected
-by versioned, machine-readable Domain Contracts. Domains make their meaning,
-responsibilities, capabilities and dependencies explicit. The aim is to enable
-people, software and AI to work across domain boundaries, with shared requirements
-checked during integration rather than repeatedly reconstructed afterwards.
+Semantic Mesh is a semantically federated enterprise architecture connected by
+versioned, machine-readable Domain Contracts. Domains make their meaning,
+responsibilities, capabilities and dependencies explicit. People, software and
+AI work across domain boundaries with shared requirements checked during
+integration.
 
-## Domain Contracts and autonomy
+## Domains and bounded contexts
 
-A Domain Contract exposes a selected, reviewed description of a domain's boundary:
-what it means, owns, offers, requires and guarantees. Purpose and intended outcomes
-explain why its capabilities exist; measures such as KPIs make progress assessable.
-Contracts connect that business context to the interfaces and dependencies used
-by other domains.
+A domain is a bounded context: a coherent area of business meaning and
+responsibility, with its own ubiquitous language. Inside that boundary the
+domain decides how to organize knowledge, models and systems. The interior
+stays autonomous. Domain experts validate the meaning published for others to
+use.
 
-Domain-Driven Design supplies bounded contexts and their ubiquitous language.
 Different contexts may use the same word differently. A semantic relationship
-must describe that difference rather than silently treating the concepts as equal.
-This context extends beyond analytical data to capabilities, APIs, events,
-business objects, KPIs and agent-facing services.
+must describe that difference rather than silently treating the concepts as
+equal. That context extends beyond analytical data to capabilities, APIs,
+events, business objects, KPIs and agent-facing services.
 
-Domains decide how to organize their internal knowledge and implement services.
-They retain authority over their models and operational data; domain experts
-validate the meaning published for others to use.
+## How domains talk
+
+Domains collaborate at their boundaries. They do not share a single
+enterprise-wide domain model or technology stack. A Domain Contract makes the
+published meaning of a boundary explicit: who owns the domain, how to reach it,
+what it aims to achieve, what it can do, and how others interact with it.
+
+Semantic Mesh sits at those boundaries. Existing systems remain inside the
+domain. An adapter at the boundary exposes the contracted meaning from whatever
+implements the domain. When one domain consumes another, an anti-corruption layer
+translates the provider's language into the consumer's, so foreign terms
+do not leak into the interior model. The handoff keeps differences in meaning
+visible.
+
+Ownership is visible at the handoff. A domain can register a contract and
+complete its ports as meaning is agreed.
+
+## The Domain Contract as root
+
+The Domain Contract is the root object at a domain's boundary. It composes the
+contracts that describe that boundary:
+
+- **Domain Manifest** — purpose, bounded context, owner, version and references
+  to the composed contracts.
+- **Capability Contract** — the business outcome a domain can deliver, with
+  inputs and dependencies.
+- **Interaction Contract** — APIs, events and commands linked to their business
+  meaning.
+- **Data Contract** — structure, semantics, quality and ownership of KPIs and
+  data products.
+- **Business Object Contract** — meaning, identity, states and mappings within
+  the bounded context.
+- **Process Contract** — triggers, outcomes and handoffs across domain
+  boundaries.
+- **Agent Contract** — purpose, knowledge, actions, permissions and human
+  control points.
+
+Adopt the modules that solve a real problem. The Domain Contract grows with the
+enterprise; a new contract type is added when a real problem justifies it.
+
+See [Domain Contracts](../contracts/README.md) for the current structure of
+these modules.
 
 ## Build on existing IT
 
-Semantic Mesh is intended to extend existing IT through shared contracts and
-interoperable tooling. Adoption should not require a separate Semantic Mesh
-platform or the replacement of established systems. Existing API, event and data
-contracts can be referenced rather than duplicated.
+Semantic Mesh extends existing IT through shared contracts and interoperable
+tooling. Adoption does not require a separate Semantic Mesh platform or the
+replacement of established systems. Existing API, event and data contracts can
+be referenced rather than duplicated.
 
-Reusable domain context and checks during integration can reduce repeated
-registration and retrospective evidence gathering. Describing a policy does not
-enforce it or satisfy a regulatory obligation by itself; checks require
-implementations and evidence.
+Reusable domain context and checks during integration reduce repeated
+registration and retrospective evidence gathering. Policy in a contract is
+carried out by implementations and evidence in the tools the enterprise already
+runs.
 
-## Example: household insurance claims
-
-This fictional example illustrates the architecture, not an implemented service
-or an approved contract format.
-
-![Household Claims, Policy and Payments collaborate across domain boundaries through contracts.](household-claims.svg)
-
-The Household Claims domain aims to settle covered household insurance claims
-correctly and promptly. It measures progress, for example through settlement time.
-The KPI's meaning includes which events start and end that measurement.
-
-Household Claims needs coverage information from Policy. Policy describes its
-coverage-check capability, the meaning of its result, its owner and API reference.
-Household Claims records its dependency and the version it consumes, including
-any differences in meaning between the two contexts.
-
-For this fictional scenario, "coverage confirmed" is a result supplied by Policy,
-while "payout approved" is a settlement decision owned by Household Claims. The
-former does not imply the latter. People, software and AI using these results
-need to preserve that distinction at the handoff.
-
-The illustrative value stream runs from claim submission through coverage
-assessment and a settlement decision to a payout by Payments when applicable.
-Contracts connect the capabilities and responsibilities at each handoff.
-
-An AI agent assisting with a claim can use this context to identify a relevant
-capability and its constraints. Invoking it still requires runtime authorization
-and any required human decision. A change to what a coverage result means must
-also be visible to Household Claims, even if the API's data structure is unchanged.
-
-See [Domain Contracts](../contracts/README.md) for the current conceptual structure
-and the status of contract definitions and examples.
+The [Customer Accounts example](../contracts/examples/README.md) shows two
+domains collaborating at a retail-banking boundary.
 
 Background: [whitepaper source and publication status](whitepaper.md).
