@@ -61,8 +61,10 @@ build and static output checks from `website/`. Checks cover local links and
 anchors, English and social metadata, headings, image descriptions, the absence
 of client scripts and externally loaded resources. CI has read-only repository
 permissions and uploads the static output for review. Review content and
-desktop/mobile presentation before merging. The publication version is 0.1.0 in
-the Markdown sources; `GITHUB_SOURCE_REF` selects GitHub navigation targets only.
+desktop/mobile presentation before merging. A push to `main` also runs the
+**Publish website** workflow, which repeats those checks and deploys production.
+The publication version is 0.1.0 in the Markdown sources; `GITHUB_SOURCE_REF`
+selects GitHub navigation targets only.
 
 The license and DCO texts are served directly from their canonical files under
 `../LICENSES/` and `../DCO`; no separate editorial copies are maintained.
@@ -84,13 +86,15 @@ uploads or traffic changes. It writes ignored output under `.cloudflare/`.
 `public/social-preview.svg` is the editable source for the PNG used by social
 link previews.
 
-### First publication
+### Publication
 
-The separate **Publish website** GitHub Actions workflow runs only when a
-maintainer starts it manually, selects `main`, and confirms publication. It runs
-the checks and dry run again before deploying the same static output. Pushes,
-pull requests and merging into `main` do not deploy the site automatically.
-Changes to publication content outside `website/` are included in each build.
+The **Publish website** GitHub Actions workflow runs on each push to `main`.
+A maintainer can also start it manually on `main` from the Actions tab, without
+a confirmation checkbox. It uses the GitHub `production` environment and the
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. It runs the checks
+and dry run again before deploying the same static output. Pull requests do not
+deploy. Changes to publication content outside `website/` are included in each
+build.
 
 The publication job requires the rendered `/legal/` and `/privacy/` pages. Keep
 these notices consistent with the actual Cloudflare agreement, enabled features,
@@ -98,14 +102,16 @@ retention and transfer arrangements. Cloudflare's standard self-serve agreement
 incorporates its Data Processing Addendum. Check requests, cookies and injected
 scripts in the hosting environment, and update the notice when that setup changes.
 The presence check does not assess legal adequacy or verify the hosting account.
-The manual workflow confirmation includes review of the actual privacy settings.
+Review the actual privacy settings before merging publication changes into `main`.
 
 Before the first deployment, inspect the apex domain's existing A, AAAA and CNAME
 records and any existing Worker domain binding. The pinned CLI can override
 existing DNS records and origins in non-interactive deployments. Do not rely on
 an interactive conflict prompt in GitHub Actions. Review any intended replacement
-before confirming publication, and preserve unrelated mail and verification
-records. The domain must be active in the intended Cloudflare account.
+before a production deploy, and preserve unrelated mail and verification
+records. The domain must be active in the intended Cloudflare account. Do not
+enable the `workers.dev` hostname; the committed Worker configuration keeps it
+disabled and binds only `semanticmesh.io`.
 
 The site provides no tracking, analytics, client-side scripts, cookies, browser
 storage, forms or third-party embeds. Ordinary GitHub links lead to the separate
@@ -129,7 +135,8 @@ separate from the Worker configuration; recheck them when changing the hosting.
 website source; keep Cloudflare Bot Preference Sync off to avoid adding managed
 directives. Crawling permission does not replace the content's license terms.
 
-Before starting the workflow:
+Before merging publication changes into `main`, or starting the workflow
+manually:
 
 1. Review the public content, links and desktop/mobile presentation. Publish the
    actual operator's legal notice and privacy information for the hosting setup.
@@ -156,6 +163,6 @@ Before starting the workflow:
 
 After publication, verify the homepage, direct navigation to subpages, the error
 page, redirects, source links and social preview on the live domain. Record the
-deployed commit and the observed result. The pipeline has not been run against a
-Cloudflare account, and no deployment, domain configuration or repository
-protection has been performed by adding these files.
+deployed commit and the observed result. DNS, nameserver delegation and the
+`workers.dev` hostname remain outside this workflow; do not change them as part
+of a routine production deploy.
