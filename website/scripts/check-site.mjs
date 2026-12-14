@@ -101,6 +101,30 @@ if (!home) {
   if (!home.includes('published capability')) {
     errors.push('Homepage must describe an agent as a published capability');
   }
+  for (const heading of [
+    'Business in the lead',
+    'One meaning at the handoff',
+    'AI-ready operations',
+    'Composable enterprise',
+    'Clear accountability',
+    'Time to outcome',
+  ]) {
+    if (!home.includes(heading)) {
+      errors.push(`Homepage must include benefit ${heading}`);
+    }
+  }
+  if (!home.includes('benefit-grid') || !home.includes('benefit-lead')) {
+    errors.push('Homepage must include the emphasized 2×3 benefit card grid');
+  }
+  if (!home.includes('id="fn-ea"') || !home.includes('id="fn-itam"') || !home.includes('id="fn-integrations"')) {
+    errors.push('Homepage must keep conservative footnotes on Business in the lead');
+  }
+  if (!home.includes('not 8% of enterprise IT time') || !home.includes('unmeasured administrative subset')) {
+    errors.push('Homepage must keep Flexera and MuleSoft qualifications');
+  }
+  if (/\bMesh ROI\b/i.test(home) || /eliminates \d+%/i.test(home)) {
+    errors.push('Homepage must not claim Mesh ROI');
+  }
   if (!home.includes('href="/example/"')) {
     errors.push('Homepage must link to the Customer Accounts example');
   }
