@@ -32,14 +32,15 @@ use.
 Different contexts may use the same word differently. A semantic relationship
 must describe that difference rather than silently treating the concepts as
 equal. That context extends beyond analytical data to capabilities, APIs,
-events, business objects, KPIs and agent-facing services.
+events, business objects, outcome KPIs and agent-facing services.
 
 ## How domains talk
 
 Domains collaborate at their boundaries. They do not share a single
 enterprise-wide domain model or technology stack. A Domain Contract makes the
 published meaning of a boundary explicit: who owns the domain, how to reach it,
-what it aims to achieve, what it can do, and how others interact with it.
+what it can do, the visible outcomes it delivers, and how others interact
+with it.
 
 Semantic Mesh sits at those boundaries. Existing systems remain inside the
 domain. An adapter at the boundary exposes the contracted meaning from whatever
@@ -58,12 +59,12 @@ contracts that describe that boundary:
 
 - **Domain Manifest** — purpose, bounded context, owner, version and references
   to the composed contracts.
-- **Capability Contract** — the business outcome a domain can deliver, with
-  inputs and dependencies.
+- **Capability Contract** — what the domain can do, with inputs and
+  dependencies.
 - **Interaction Contract** — APIs, events and commands linked to their business
   meaning.
-- **Data Contract** — structure, semantics, quality and ownership of KPIs and
-  data products.
+- **Data Contract** — structure, semantics, quality and ownership of outcome
+  KPIs and data products.
 - **Business Object Contract** — meaning, identity, states and mappings within
   the bounded context.
 - **Process Contract** — triggers, outcomes and handoffs across domain

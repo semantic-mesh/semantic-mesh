@@ -19,9 +19,8 @@
 .publication table.benefit-grid tbody,.publication table.benefit-grid tr{display:contents}
 .publication table.benefit-grid td{display:flex;align-items:center;justify-content:center;min-height:104px;padding:22px 18px;text-align:center;background:#181c19;border:2px solid var(--accent);border-radius:16px;color:var(--text);overflow-wrap:normal;word-break:normal}
 .publication table.benefit-grid a{color:var(--text);text-decoration:none;font-weight:700;letter-spacing:-.03em;line-height:1.25}
-.publication table.benefit-grid a:hover{color:var(--accent)}
-.publication table.benefit-grid .benefit-lead{background:var(--accent);border-color:var(--accent)}
-.publication table.benefit-grid .benefit-lead a,.publication table.benefit-grid .benefit-lead a:hover,.publication table.benefit-grid .benefit-lead strong{color:#142008}
+.publication table.benefit-grid td:hover,.publication table.benefit-grid td:focus-within{background:var(--accent);border-color:var(--accent)}
+.publication table.benefit-grid td:hover a,.publication table.benefit-grid td:hover a:hover,.publication table.benefit-grid td:hover strong,.publication table.benefit-grid td:focus-within a,.publication table.benefit-grid td:focus-within a:hover,.publication table.benefit-grid td:focus-within strong{color:#142008}
 .publication .benefit-notes{margin:8px 0 8px;padding-left:1.35em;max-width:760px}
 .publication .benefit-notes li{color:var(--muted);font-size:.875rem;line-height:1.55;margin-block:8px;scroll-margin-top:24px}
 .publication sup{font-size:.75em;line-height:0}
