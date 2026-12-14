@@ -117,10 +117,29 @@ if (!home) {
     errors.push('Homepage must include the emphasized 2×3 benefit card grid');
   }
   if (!home.includes('id="fn-ea"') || !home.includes('id="fn-itam"') || !home.includes('id="fn-integrations"')) {
-    errors.push('Homepage must keep conservative footnotes on Business in the lead');
+    errors.push('Homepage must keep attributed footnotes on Business in the lead');
   }
-  if (!home.includes('not 8% of enterprise IT time') || !home.includes('unmeasured administrative subset')) {
-    errors.push('Homepage must keep Flexera and MuleSoft qualifications');
+  if (!home.includes('67% regarded information collection as very time-consuming')) {
+    errors.push('Homepage must keep the Hauder EA collection footnote');
+  }
+  if (!home.includes('8% allocation of ITAM software-responsibility time')) {
+    errors.push('Homepage must keep the Flexera ITAM footnote');
+  }
+  if (!home.includes('37% of their time designing, building and testing new custom integrations')) {
+    errors.push('Homepage must keep the MuleSoft integration footnote');
+  }
+  if (!home.includes('enterprise standards') || !home.includes('cross-cutting governance registrations')) {
+    errors.push('Homepage must state Mesh eases value-stream integrations and implements governance registrations from the contract');
+  }
+  if (home.includes('not 8% of enterprise IT time') || home.includes('not those integrations') || home.includes('unmeasured administrative subset')) {
+    errors.push('Homepage footnotes must stay positive without chat hedges');
+  }
+  const leadCopy = home.split('Business in the lead')[2]?.split('One meaning at the handoff')[0] ?? '';
+  if (leadCopy.includes('states meaning once')) {
+    errors.push('Business in the lead must not use the one-meaning claim');
+  }
+  if (!home.includes('states meaning once')) {
+    errors.push('Homepage must state meaning once at the handoff');
   }
   if (/\bMesh ROI\b/i.test(home) || /eliminates \d+%/i.test(home)) {
     errors.push('Homepage must not claim Mesh ROI');
