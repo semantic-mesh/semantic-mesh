@@ -12,12 +12,14 @@ handoff between them.
 ## The story
 
 A customer applies for a retail current account. Customer Accounts owns
-`openRetailAccount`. Time to open is event-driven: it starts at
-`applicationSubmitted` and ends at `accountOpened`. Outcome metrics are
+the `openRetailAccount` capability. Time to open is the visible outcome
+it delivers. That outcome KPI is event-driven: it starts at
+`applicationSubmitted` and ends at `accountOpened`. Outcome KPIs are
 exchanged with [Apache Ossie (incubating)](https://ossie.apache.org/).
 
 Before the account is opened, Customer Accounts needs a KYC result from
-Identity. Identity owns `verifyCustomerIdentity`. Time to verify is
+Identity. Identity owns the `verifyCustomerIdentity` capability. Time to
+verify is the visible outcome it delivers. That outcome KPI is
 event-driven: it starts at `kycRequested` and ends at `identityVerified`.
 
 `identityVerified` is a result supplied by Identity. `accountOpened` is an

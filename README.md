@@ -10,13 +10,13 @@ context. At the boundary, a Domain Contract makes meaning explicit so
 people, software and AI can work across domains without a single
 enterprise-wide domain model or technology stack.
 
-![A single bounded context as a rounded rectangle, with a dark purpose at the core and owner, contact, outcomes and KPIs, capabilities, and interactions as ports on the boundary.](architecture/bounded-context.svg)
+![A single bounded context as a rounded rectangle, with a dark purpose at the core and owner, contact, outcomes, capabilities, and interactions as ports on the boundary.](architecture/bounded-context.svg)
 
 ## What contracts at the boundary enable
 
 <table class="benefit-grid">
   <tr>
-    <td class="benefit-lead"><a href="#business-in-the-lead"><strong>Business in the lead</strong></a></td>
+    <td><a href="#business-in-the-lead">Business in the lead</a></td>
     <td><a href="#one-meaning-at-the-handoff">One meaning at the handoff</a></td>
     <td><a href="#ai-ready-operations">AI-ready operations</a></td>
   </tr>
@@ -38,21 +38,25 @@ infrastructure.<sup><a href="#fn-ea">1</a></sup>
 <ol class="benefit-notes">
 <li id="fn-ea">In a 2013 survey of 123 enterprise-architecture practitioners, 67% regarded information collection as very time-consuming (Hauder, Farwick and colleagues, <a href="https://doi.org/10.1109/HICSS.2013.200">HICSS 2013</a>). A related survey of 140 practitioners reported 62% (Roth, Hauder, Farwick and colleagues, <a href="https://aisel.aisnet.org/wi2013/58">Wirtschaftsinformatik 2013</a>).</li>
 <li id="fn-itam">Flexera's <a href="https://info.flexera.com/ITAM-REPORT-State-of-IT-Asset-Management">2026 State of ITAM</a> survey reported an 8% allocation of ITAM software-responsibility time for integrating asset data with CMDBs. Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
-<li id="fn-integrations">MuleSoft's <a href="https://www.deloittedigital.com/content/dam/digital/us/documents/alliances/alliance-20240219-mulesoft-connectivity-benchmark-report.pdf">2024 Connectivity Benchmark</a> estimated that IT teams spent 37% of their time designing, building and testing new custom integrations. Semantic Mesh eases those value-stream integrations through enterprise standards, and nearly replaces cross-cutting governance registrations: the platform implements them once from the Domain Contract.</li>
+<li id="fn-integrations">MuleSoft's <a href="https://www.deloittedigital.com/content/dam/digital/us/documents/alliances/alliance-20240219-mulesoft-connectivity-benchmark-report.pdf">2024 Connectivity Benchmark</a> estimated that IT teams spent 37% of their time designing, building and testing new custom integrations.</li>
 </ol>
+
+Semantic Mesh eases those value-stream integrations through enterprise
+standards, and nearly replaces cross-cutting governance registrations:
+the platform implements them once from the Domain Contract.
 
 ### One meaning at the handoff
 
 The domain states meaning once at the boundary. A Domain Contract gives
 people, software and AI the same explicit context: who owns the domain,
-how to reach it, what it aims to achieve, what it can do, and how others
-interact with it. Others share the same purpose, the same outcome and
-the same accountability at the handoff.
+how to reach it, what it can do, the visible outcomes it delivers, and
+how others interact with it. Others share the same purpose, the same
+outcomes and the same accountability at the handoff.
 
 ### AI-ready operations
 
 Contract events fire integration pipelines that register and govern data
-products, including KPIs, APIs as interactions, and capabilities in the
+products, including outcome KPIs, APIs as interactions, and capabilities in the
 tools the enterprise already runs: enterprise architecture management,
 data-product platforms and agent registries. The enterprise reacts to
 business events that are already semantically described and usable in AI
@@ -98,9 +102,11 @@ meaning is agreed, and content grows with the work.
 ## Example: Customer Accounts
 
 Customer Accounts publishes a Domain Contract for retail current accounts.
-`openRetailAccount` opens the account. Time to open is event-driven: it
-starts at `applicationSubmitted` and ends at `accountOpened`. Outcome
-metrics are exchanged with [Apache Ossie (incubating)](https://ossie.apache.org/).
+`openRetailAccount` is the capability that opens the account. Time to
+open is the visible outcome it delivers. That outcome KPI is
+event-driven: it starts at `applicationSubmitted` and ends at
+`accountOpened`. Outcome KPIs are exchanged with
+[Apache Ossie (incubating)](https://ossie.apache.org/).
 
 [Customer Accounts Domain Contract](contracts/examples/customer-accounts.yaml)
 

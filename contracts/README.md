@@ -22,7 +22,7 @@ Meaning, identity, states and mappings within a bounded context.
 
 ## Capability Contract
 
-The business outcome a domain can deliver, with inputs and dependencies.
+What the domain can do, with inputs and dependencies.
 
 ## Interaction Contract
 

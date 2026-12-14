@@ -113,8 +113,11 @@ if (!home) {
       errors.push(`Homepage must include benefit ${heading}`);
     }
   }
-  if (!home.includes('benefit-grid') || !home.includes('benefit-lead')) {
-    errors.push('Homepage must include the emphasized 2×3 benefit card grid');
+  if (!home.includes('benefit-grid')) {
+    errors.push('Homepage must include the 2×3 benefit card grid');
+  }
+  if (home.includes('benefit-lead')) {
+    errors.push('Benefit cards must share one default state; do not emphasize the first card');
   }
   if (!home.includes('id="fn-ea"') || !home.includes('id="fn-itam"') || !home.includes('id="fn-integrations"')) {
     errors.push('Homepage must keep attributed footnotes on Business in the lead');
@@ -128,8 +131,14 @@ if (!home) {
   if (!home.includes('37% of their time designing, building and testing new custom integrations')) {
     errors.push('Homepage must keep the MuleSoft integration footnote');
   }
-  if (!home.includes('enterprise standards') || !home.includes('cross-cutting governance registrations')) {
-    errors.push('Homepage must state Mesh eases value-stream integrations and implements governance registrations from the contract');
+  const homeText = home.replace(/\s+/g, ' ');
+  const leadInsight = 'Semantic Mesh eases those value-stream integrations through enterprise standards, and nearly replaces cross-cutting governance registrations: the platform implements them once from the Domain Contract.';
+  if (!homeText.includes(leadInsight)) {
+    errors.push('Homepage must include the Business in the lead insight as a paragraph');
+  }
+  const fnIntegrations = home.split('id="fn-integrations"')[1]?.split('</li>')[0] ?? '';
+  if (fnIntegrations.includes('enterprise standards') || fnIntegrations.includes('cross-cutting governance registrations')) {
+    errors.push('Business in the lead insight must sit after the footnotes, not inside footnote 3');
   }
   if (home.includes('not 8% of enterprise IT time') || home.includes('not those integrations') || home.includes('unmeasured administrative subset')) {
     errors.push('Homepage footnotes must stay positive without chat hedges');
@@ -140,6 +149,9 @@ if (!home) {
   }
   if (!home.includes('states meaning once')) {
     errors.push('Homepage must state meaning once at the handoff');
+  }
+  if (!home.includes('visible outcomes it delivers') || !home.includes('including outcome KPIs')) {
+    errors.push('Homepage must distinguish capabilities from visible outcomes and say outcome KPIs');
   }
   if (/\bMesh ROI\b/i.test(home) || /eliminates \d+%/i.test(home)) {
     errors.push('Homepage must not claim Mesh ROI');
@@ -177,6 +189,12 @@ if (!architecture) {
   }
   if (!architecture.includes('adapter at the boundary')) {
     errors.push('Architecture page must describe an adapter at the boundary');
+  }
+  if (!architecture.includes('what the domain can do') || !architecture.includes('visible outcomes it delivers')) {
+    errors.push('Architecture page must distinguish capabilities from visible outcomes');
+  }
+  if (architecture.includes('the business outcome a domain can deliver')) {
+    errors.push('Capability Contract must not be described as the business outcome');
   }
   for (const module of ['Domain Manifest', 'Capability Contract', 'Interaction Contract', 'Data Contract']) {
     if (!architecture.includes(module)) {
@@ -243,9 +261,17 @@ if (preview.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a'
   errors.push('Social preview must be a 1200 × 630 PNG.');
 }
 
+let benefitCss = '';
 for (const file of (await walk(root)).filter(file => file.endsWith('.css'))) {
   const css = await readFile(file, 'utf8');
+  benefitCss += css;
   if (/(?:@import|url\()[^;)]*(?:https?:)?\/\//i.test(css)) errors.push(`${file}: external CSS resource`);
+}
+if (!benefitCss.includes('benefit-grid td:hover')) {
+  errors.push('Benefit cards must use the accent fill as hover, not as a default first-card state');
+}
+if (benefitCss.includes('benefit-lead')) {
+  errors.push('Benefit card CSS must not keep a default first-card lead state');
 }
 
 if (errors.length) throw new Error(errors.join('\n'));

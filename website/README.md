@@ -7,9 +7,10 @@ styles blocked by the page Content-Security-Policy.
 All website tooling lives in this directory. Publication sources live outside it:
 
 - `../README.md`: homepage, including the 2x3 benefit cards under
-  "What contracts at the boundary enable" (HTML table `benefit-grid`,
-  first cell `benefit-lead`). Card layout is website CSS in
-  `src/styles/global.css`; GitHub still shows a readable 2x3 table.
+  "What contracts at the boundary enable" (HTML table `benefit-grid`).
+  Card layout is website CSS in `src/styles/global.css`: all six cards
+  share one default state; hover and keyboard focus use the accent fill.
+  GitHub still shows a readable 2x3 table.
 - `../architecture/README.md`: architecture — domains, bounded contexts, handoffs and the Domain Contract as root.
 - `../architecture/bounded-context.svg`: abstract one-domain diagram on the homepage.
 - `../contracts/examples/README.md`: Customer Accounts example, including Identity.
