@@ -6,7 +6,10 @@ Markdown syntax highlighting is off so example YAML does not depend on inline
 styles blocked by the page Content-Security-Policy.
 All website tooling lives in this directory. Publication sources live outside it:
 
-- `../README.md`: homepage.
+- `../README.md`: homepage, including the 2x3 benefit cards under
+  "What contracts at the boundary enable" (HTML table `benefit-grid`,
+  first cell `benefit-lead`). Card layout is website CSS in
+  `src/styles/global.css`; GitHub still shows a readable 2x3 table.
 - `../architecture/README.md`: architecture — domains, bounded contexts, handoffs and the Domain Contract as root.
 - `../architecture/bounded-context.svg`: abstract one-domain diagram on the homepage.
 - `../contracts/examples/README.md`: Customer Accounts example, including Identity.
