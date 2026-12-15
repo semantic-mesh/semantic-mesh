@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="540" viewBox="0 0 720 540" role="img" aria-labelledby="how-domains-talk-title how-domains-talk-desc">
+  <title id="how-domains-talk-title">One domain with ports facing consumers</title>
+  <desc id="how-domains-talk-desc">A single bounded context sits on the left. Owner, contact, outcomes, capabilities, and interactions sit as ports on its right edge. Simple arrows lead from those ports to platform integration tools, governance tools, other domains, and AI agents.</desc>
+  <defs>
+    <marker id="talk-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#b5f36c"/></marker>
+  </defs>
+  <rect width="720" height="540" rx="14" fill="#101211"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="48" y="42" fill="#b5f36c" font-size="20" letter-spacing="2">HOW DOMAINS TALK</text>
+    <text x="48" y="78" fill="#f0f3e9" font-size="28">One domain. Ports face the enterprise.</text>
+    <rect x="40" y="128" width="292" height="292" rx="28" fill="#181c19" stroke="#b5f36c" stroke-width="3"/>
+    <rect x="78" y="214" width="168" height="118" rx="18" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
+    <text x="186" y="158" fill="#b5f36c" font-size="13" letter-spacing="1.5" text-anchor="middle">BOUNDED CONTEXT</text>
+    <text x="162" y="264" fill="#b5f36c" font-size="16" letter-spacing="2" text-anchor="middle">PURPOSE</text>
+    <text x="162" y="296" fill="#f0f3e9" font-size="16" text-anchor="middle">Why this domain exists</text>
+    <g fill="#101211" stroke="#b5f36c" stroke-width="2">
+      <rect x="268" y="154" width="140" height="38" rx="10"/>
+      <rect x="268" y="202" width="140" height="38" rx="10"/>
+      <rect x="268" y="250" width="140" height="38" rx="10"/>
+      <rect x="268" y="298" width="140" height="38" rx="10"/>
+      <rect x="268" y="346" width="140" height="38" rx="10"/>
+    </g>
+    <g fill="#f0f3e9" font-size="16" text-anchor="middle">
+      <text x="338" y="179">owner</text>
+      <text x="338" y="227">contact</text>
+      <text x="338" y="275">outcomes</text>
+      <text x="338" y="323">capabilities</text>
+      <text x="338" y="371">interactions</text>
+    </g>
+    <line x1="424" y1="168" x2="424" y2="370" stroke="#b5f36c" stroke-width="2"/>
+    <g stroke="#b5f36c" stroke-width="2">
+      <line x1="408" y1="173" x2="424" y2="173"/>
+      <line x1="408" y1="221" x2="424" y2="221"/>
+      <line x1="408" y1="269" x2="424" y2="269"/>
+      <line x1="408" y1="317" x2="424" y2="317"/>
+      <line x1="408" y1="365" x2="424" y2="365"/>
+    </g>
+    <text x="586" y="142" fill="#b5f36c" font-size="13" letter-spacing="1.5" text-anchor="middle">CONSUMERS</text>
+    <g fill="#101211" stroke="#414a42" stroke-width="2">
+      <rect x="470" y="154" width="210" height="48" rx="10"/>
+      <rect x="470" y="218" width="210" height="48" rx="10"/>
+      <rect x="470" y="282" width="210" height="48" rx="10"/>
+      <rect x="470" y="346" width="210" height="48" rx="10"/>
+    </g>
+    <g fill="#f0f3e9" font-size="15" text-anchor="middle">
+      <text x="575" y="183">Platform integration tools</text>
+      <text x="575" y="247">Governance tools</text>
+      <text x="575" y="311">Other domains</text>
+      <text x="575" y="375">AI agents</text>
+    </g>
+    <g fill="none" stroke="#b5f36c" stroke-width="2" marker-end="url(#talk-arrow)">
+      <path d="M 424 178 L 462 178"/>
+      <path d="M 424 242 L 462 242"/>
+      <path d="M 424 306 L 462 306"/>
+      <path d="M 424 370 L 462 370"/>
+    </g>
+    <text x="48" y="468" fill="#f0f3e9" font-size="20">In the enterprise, those ports have consumers.</text>
+    <text x="48" y="500" fill="#afb7ac" font-size="16">Illustrative domain boundary.</text>
+  </g>
+</svg>

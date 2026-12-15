@@ -13,6 +13,9 @@ All website tooling lives in this directory. Publication sources live outside it
   GitHub still shows a readable 2x3 table.
 - `../architecture/README.md`: architecture — domains, bounded contexts, handoffs and the Domain Contract as root.
 - `../architecture/bounded-context.svg`: abstract one-domain diagram on the homepage.
+- `../architecture/how-domains-talk.svg`: one domain with ports facing consumers, on Architecture.
+- `../architecture/domain-contract.svg`: Domain Contract as a document composing modules, on Architecture.
+- `../architecture/existing-it.svg`: domain internals and Semantic Mesh ports, on Architecture.
 - `../contracts/examples/README.md`: Customer Accounts example, including Identity.
 - `../contracts/examples/customer-accounts.svg`: two-domain retail-banking diagram on the example page.
 - `../principles/README.md`: principles.
