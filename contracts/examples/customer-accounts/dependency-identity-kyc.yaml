@@ -1,0 +1,53 @@
+# Publication version: 0.1.0
+# First technical proof: Customer Accounts consumes Identity KYC.
+# Illustrative dependency profile. Not a schema.
+
+id: identity-kyc-for-open-account
+consumer:
+  domain: customer-accounts
+  capability: openRetailAccount
+provider:
+  domain: identity
+  capability: verifyCustomerIdentity
+  publication_version: "0.1.0"
+referenced_capability: identity.verifyCustomerIdentity
+result_in_consumer:
+  id: kycCheckResult
+  meaning: >
+    Evidence that Identity completed a KYC check for this applicant.
+    Usable as an input to the account decision. Does not equal
+    accountOpened and does not authorize opening the account.
+  maps_from: identity.identityVerified
+  decision_owner: customer-accounts
+  decision: accountOpened
+mapping:
+  owned_by: customer-accounts
+  layer: anti-corruption
+  entries:
+    - from: identity.identityVerified.status
+      to: customer-accounts.kycCheckResult.status
+      note: Preserve Identity status vocabulary at the boundary; interpret for account policy inside Customer Accounts.
+    - from: identity.identityVerified.applicant_ref
+      to: customer-accounts.kycCheckResult.applicant_ref
+      note: Correlate the KYC result with the openRetailAccount application.
+change_case:
+  title: KYC check scope changes without payload structure change
+  trigger: >
+    Identity narrows or widens what verifyCustomerIdentity covers while
+    the interaction payload shape stays the same.
+  detection: >
+    Provider publication_version and result meaning text change; consumer
+    dependency review required before treating the result as equivalent.
+  consumer_action: >
+    Re-review mapping and account policy. Do not treat an unchanged
+    payload structure as an unchanged meaning.
+  break_rule: >
+    A change to check scope or result meaning that Customer Accounts has
+    not accepted is a breaking dependency change for this profile.
+runtime_remains:
+  - authorization of the Identity call
+  - execution and error handling in each domain's systems
+  - the account open decision in Customer Accounts
+automatable_once_agreed:
+  - reuse of this dependency description in catalogue and integration tools
+  - adapters that project the contracted meaning from existing systems

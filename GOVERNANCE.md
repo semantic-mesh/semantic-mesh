@@ -34,7 +34,8 @@ review is unavailable, record that limitation explicitly.
 
 ## Releases
 
-Whitepaper revisions and specification versions are distinct. Draft examples do
-not establish compatibility promises. A specification release requires documented
-scope, versioning rules, examples and executable conformance checks. Governance
+Publication version labels this concept publication. It is not a schema version
+and not a per-contract compatibility version. Draft examples do not establish
+compatibility promises. A specification release requires documented scope,
+versioning rules, examples and executable conformance checks. Governance
 changes follow this same public RFC process.

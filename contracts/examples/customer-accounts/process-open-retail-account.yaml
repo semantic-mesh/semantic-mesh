@@ -1,0 +1,37 @@
+# Publication version: 0.1.0
+# Process Contract module (illustrative first draft).
+
+kind: process-contract
+domain: customer-accounts
+id: open-retail-account
+name: Open retail account
+trigger: applicationSubmitted
+outcome_kpi: time-to-open
+capability: openRetailAccount
+steps:
+  - id: receive-application
+    interaction: applicationSubmitted
+    owner: customer-accounts
+  - id: request-kyc
+    interaction: requestKycCheck
+    owner: customer-accounts
+    depends_on_capability: identity.verifyCustomerIdentity
+    dependency: identity-kyc-for-open-account
+  - id: interpret-kyc
+    owner: customer-accounts
+    uses: kycCheckResult
+    note: >
+      Anti-corruption mapping from identityVerified. Identity does not
+      decide the account.
+  - id: decide-account
+    owner: customer-accounts
+    decision: accountOpened or application rejected
+  - id: publish-opened
+    interaction: accountOpened
+    owner: customer-accounts
+    condition: account decision is open
+handoffs:
+  - from: customer-accounts
+    to: identity
+    via: requestKycCheck
+    returns: identityVerified interpreted as kycCheckResult

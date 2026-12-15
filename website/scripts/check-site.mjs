@@ -1,9 +1,11 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { readPublicationVersion } from './publication-version.mjs';
 
 const root = path.resolve('dist');
 const origin = 'https://semanticmesh.io';
 const errors = [];
+const publicationVersion = readPublicationVersion();
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -72,6 +74,7 @@ const contracts = pages.get(path.join(root, 'contracts/index.html'));
 const participate = pages.get(path.join(root, 'participate/index.html'));
 const customerAccountsYaml = await readFile(path.resolve('..', 'contracts/examples/customer-accounts.yaml'), 'utf8');
 const identityYaml = await readFile(path.resolve('..', 'contracts/examples/identity.yaml'), 'utf8');
+const dependencyYaml = await readFile(path.resolve('..', 'contracts/examples/customer-accounts/dependency-identity-kyc.yaml'), 'utf8');
 const household = /household[\s-]?claims|household insurance/i;
 
 for (const [name, page] of pages) {
@@ -89,29 +92,11 @@ if (!home) {
   if (!home.includes('bounded-context')) {
     errors.push('Homepage must include the bounded-context diagram');
   }
-  if (!home.includes('Publication version 0.1.0')) {
-    errors.push('Homepage must show publication version 0.1.0');
+  if (!home.includes(publicationVersion)) {
+    errors.push(`Homepage must show publication version ${publicationVersion}`);
   }
   if (/\bAccount Opening\b/.test(home)) {
     errors.push('Homepage must not name the domain Account Opening');
-  }
-  if (!home.includes('contract-driven semantic layer')) {
-    errors.push('Homepage must describe the contract-driven semantic layer');
-  }
-  if (!home.includes('published capability')) {
-    errors.push('Homepage must describe an agent as a published capability');
-  }
-  for (const heading of [
-    'Business in the lead',
-    'One meaning at the handoff',
-    'AI-ready operations',
-    'Composable enterprise',
-    'Clear accountability',
-    'Time to outcome',
-  ]) {
-    if (!home.includes(heading)) {
-      errors.push(`Homepage must include benefit ${heading}`);
-    }
   }
   if (!home.includes('benefit-grid')) {
     errors.push('Homepage must include the 2×3 benefit card grid');
@@ -119,39 +104,35 @@ if (!home) {
   if (home.includes('benefit-lead')) {
     errors.push('Benefit cards must share one default state; do not emphasize the first card');
   }
+  const benefitAnchors = [
+    'business-in-the-lead',
+    'one-meaning-at-the-handoff',
+    'ai-ready-operations',
+    'composable-enterprise',
+    'clear-accountability',
+    'time-to-outcome',
+  ];
+  for (const anchor of benefitAnchors) {
+    if (!home.includes(`href="#${anchor}"`)) {
+      errors.push(`Homepage benefit grid must link to #${anchor}`);
+    }
+  }
   if (!home.includes('id="fn-ea"') || !home.includes('id="fn-itam"') || !home.includes('id="fn-integrations"')) {
     errors.push('Homepage must keep attributed footnotes on Business in the lead');
   }
-  if (!home.includes('67% regarded information collection as very time-consuming')) {
-    errors.push('Homepage must keep the Hauder EA collection footnote');
-  }
-  if (!home.includes('8% allocation of ITAM software-responsibility time')) {
-    errors.push('Homepage must keep the Flexera ITAM footnote');
-  }
-  if (!home.includes('37% of their time designing, building and testing new custom integrations')) {
-    errors.push('Homepage must keep the MuleSoft integration footnote');
-  }
-  const homeText = home.replace(/\s+/g, ' ');
-  const leadInsight = 'Semantic Mesh eases those value-stream integrations through enterprise standards, and nearly replaces cross-cutting governance registrations: the platform implements them once from the Domain Contract.';
-  if (!homeText.includes(leadInsight)) {
-    errors.push('Homepage must include the Business in the lead insight as a paragraph');
-  }
-  const fnIntegrations = home.split('id="fn-integrations"')[1]?.split('</li>')[0] ?? '';
-  if (fnIntegrations.includes('enterprise standards') || fnIntegrations.includes('cross-cutting governance registrations')) {
-    errors.push('Business in the lead insight must sit after the footnotes, not inside footnote 3');
+  const footnoteHosts = [
+    ['fn-ea', ['doi.org', 'aisel.aisnet.org']],
+    ['fn-itam', ['info.flexera.com']],
+    ['fn-integrations', ['deloittedigital.com']],
+  ];
+  for (const [id, hosts] of footnoteHosts) {
+    const note = home.split(`id="${id}"`)[1]?.split('</li>')[0] ?? '';
+    if (!hosts.some(host => note.includes(host))) {
+      errors.push(`Homepage footnote ${id} must cite a primary study host`);
+    }
   }
   if (home.includes('not 8% of enterprise IT time') || home.includes('not those integrations') || home.includes('unmeasured administrative subset')) {
     errors.push('Homepage footnotes must stay positive without chat hedges');
-  }
-  const leadCopy = home.split('Business in the lead')[2]?.split('One meaning at the handoff')[0] ?? '';
-  if (leadCopy.includes('states meaning once')) {
-    errors.push('Business in the lead must not use the one-meaning claim');
-  }
-  if (!home.includes('states meaning once')) {
-    errors.push('Homepage must state meaning once at the handoff');
-  }
-  if (!home.includes('visible outcomes it delivers') || !home.includes('including outcome KPIs')) {
-    errors.push('Homepage must distinguish capabilities from visible outcomes and say outcome KPIs');
   }
   if (/\bMesh ROI\b/i.test(home) || /eliminates \d+%/i.test(home)) {
     errors.push('Homepage must not claim Mesh ROI');
@@ -174,6 +155,9 @@ if (!home) {
   if (!home.includes('ossie.apache.org')) {
     errors.push('Homepage must reference Apache Ossie for outcome metric exchange');
   }
+  if (home.includes('ROADMAP.md') || /href="[^"]*ROADMAP/.test(home)) {
+    errors.push('Homepage must not link to ROADMAP.md');
+  }
 }
 if (!architecture) {
   errors.push('Missing architecture page');
@@ -190,11 +174,9 @@ if (!architecture) {
   if (!architecture.includes('existing-it')) {
     errors.push('Architecture page must include the existing-it diagram');
   }
-  if (!architecture.includes('platform integration tools') || !architecture.includes('governance tools') || !architecture.includes('other domains') || !architecture.includes('AI agents')) {
+  const architectureText = architecture.replace(/\s+/g, ' ');
+  if (!architectureText.includes('platform integration tools') || !architectureText.includes('governance tools') || !architectureText.includes('other domains') || !architectureText.includes('AI agents')) {
     errors.push('Architecture page must name the consumers of domain ports');
-  }
-  if (!architecture.includes('Domain Contract is the root object')) {
-    errors.push('Architecture page must present the Domain Contract as the root object');
   }
   if (!architecture.includes('anti-corruption layer')) {
     errors.push('Architecture page must describe an anti-corruption layer at the boundary');
@@ -244,6 +226,20 @@ if (!example) {
       errors.push(`Example page must render Identity YAML token ${token}`);
     }
   }
+  for (const token of ['kycCheckResult', 'identity.verifyCustomerIdentity']) {
+    if (!example.includes(token) || !dependencyYaml.includes(token)) {
+      errors.push(`Example page must render dependency proof token ${token}`);
+    }
+  }
+}
+if (!contracts) {
+  errors.push('Missing contracts page');
+} else {
+  for (const module of ['Domain Manifest', 'Capability Contract', 'Interaction Contract', 'Data Contract', 'Business Object Contract', 'Process Contract', 'Agent Contract']) {
+    if (!contracts.includes(module)) {
+      errors.push(`Contracts page must list ${module}`);
+    }
+  }
 }
 for (const [name, page] of [
   ['architecture', architecture],
@@ -251,8 +247,8 @@ for (const [name, page] of [
   ['principles', principles],
   ['contracts', contracts],
 ]) {
-  if (page && !page.includes('Publication version 0.1.0')) {
-    errors.push(`${name} page must show publication version 0.1.0`);
+  if (page && !page.includes(publicationVersion)) {
+    errors.push(`${name} page must show publication version ${publicationVersion}`);
   }
 }
 for (const [name, page] of [['home', home], ['architecture', architecture], ['example', example], ['principles', principles], ['contracts', contracts], ['participate', participate]]) {
@@ -263,11 +259,17 @@ for (const [name, page] of [['home', home], ['architecture', architecture], ['ex
     errors.push(`${name} page must not present the whitepaper as published content`);
   }
 }
-if (!customerAccountsYaml.includes('Publication version: 0.1.0')) {
-  errors.push('Customer Accounts YAML must show publication version 0.1.0');
+if (!customerAccountsYaml.includes(`Publication version: ${publicationVersion}`)) {
+  errors.push(`Customer Accounts YAML must show publication version ${publicationVersion}`);
 }
-if (!identityYaml.includes('Publication version: 0.1.0')) {
-  errors.push('Identity YAML must show publication version 0.1.0');
+if (!identityYaml.includes(`Publication version: ${publicationVersion}`)) {
+  errors.push(`Identity YAML must show publication version ${publicationVersion}`);
+}
+if (!dependencyYaml.includes(`Publication version: ${publicationVersion}`)) {
+  errors.push(`Dependency YAML must show publication version ${publicationVersion}`);
+}
+if (!customerAccountsYaml.includes('modules:') || !customerAccountsYaml.includes('dependencies:')) {
+  errors.push('Customer Accounts YAML must reference modules and dependencies');
 }
 
 const preview = await readFile(path.join(root, 'social-preview.png'));

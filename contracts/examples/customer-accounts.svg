@@ -1,40 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-labelledby="customer-accounts-title customer-accounts-desc">
-  <title id="customer-accounts-title">Customer Accounts and Identity as two bounded contexts</title>
-  <desc id="customer-accounts-desc">Customer Accounts and Identity sit side by side from left to right. Customer Accounts requests identity verification from Identity. Each domain is a bounded context with a purpose at its core and a contract at its boundary. The interiors stay autonomous.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520" role="img" aria-labelledby="customer-accounts-title customer-accounts-desc">
+  <title id="customer-accounts-title">Customer Accounts and Identity KYC handoff with mapping</title>
+  <desc id="customer-accounts-desc">Customer Accounts and Identity sit side by side. Customer Accounts requests a KYC check and receives identityVerified. An explicit anti-corruption mapping yields kycCheckResult for the account decision owned by Customer Accounts. Dependency uses Identity publication 0.1.0.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#b5f36c"/></marker>
+    <marker id="arrow-back" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 10 0 L 0 5 L 10 10 Z" fill="#afb7ac"/></marker>
   </defs>
-  <rect width="720" height="480" rx="14" fill="#101211"/>
+  <rect width="720" height="520" rx="14" fill="#101211"/>
   <g font-family="Arial, Helvetica, sans-serif">
     <text x="48" y="42" fill="#b5f36c" font-size="20" letter-spacing="2">RETAIL BANKING</text>
     <text x="48" y="78" fill="#f0f3e9" font-size="28">Two domains. One handoff.</text>
-    <rect x="28" y="118" width="278" height="250" rx="28" fill="#181c19" stroke="#b5f36c" stroke-width="3"/>
-    <rect x="414" y="118" width="278" height="250" rx="28" fill="#181c19" stroke="#414a42" stroke-width="2"/>
-    <rect x="67" y="186" width="200" height="96" rx="16" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
-    <rect x="453" y="186" width="200" height="96" rx="16" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
+    <rect x="28" y="108" width="278" height="250" rx="28" fill="#181c19" stroke="#b5f36c" stroke-width="3"/>
+    <rect x="414" y="108" width="278" height="250" rx="28" fill="#181c19" stroke="#414a42" stroke-width="2"/>
+    <rect x="67" y="176" width="200" height="84" rx="16" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
+    <rect x="453" y="176" width="200" height="84" rx="16" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
     <g fill="#b5f36c" font-size="14" letter-spacing="1.5" text-anchor="middle">
-      <text x="167" y="154">BOUNDED CONTEXT</text>
-      <text x="553" y="154">BOUNDED CONTEXT</text>
+      <text x="167" y="144">BOUNDED CONTEXT</text>
+      <text x="553" y="144">BOUNDED CONTEXT</text>
     </g>
     <g fill="#b5f36c" font-size="13" letter-spacing="1.5" text-anchor="middle">
-      <text x="167" y="222">PURPOSE</text>
-      <text x="553" y="222">PURPOSE</text>
+      <text x="167" y="210">PURPOSE</text>
+      <text x="553" y="210">PURPOSE</text>
     </g>
-    <g fill="#f0f3e9" font-size="17" text-anchor="middle">
-      <text x="167" y="252">Retail current accounts</text>
-      <text x="553" y="252">Know your customer</text>
+    <g fill="#f0f3e9" font-size="16" text-anchor="middle">
+      <text x="167" y="238">Retail current accounts</text>
+      <text x="553" y="238">Know your customer</text>
     </g>
-    <g fill="#f0f3e9" font-size="20" font-weight="700" text-anchor="middle">
-      <text x="167" y="328">Customer Accounts</text>
-      <text x="553" y="328">Identity</text>
+    <g fill="#f0f3e9" font-size="18" font-weight="700" text-anchor="middle">
+      <text x="167" y="298">Customer Accounts</text>
+      <text x="553" y="298">Identity</text>
     </g>
-    <g fill="#afb7ac" font-size="15" text-anchor="middle">
-      <text x="167" y="352">openRetailAccount</text>
-      <text x="553" y="352">verifyCustomerIdentity</text>
+    <g fill="#afb7ac" font-size="14" text-anchor="middle">
+      <text x="167" y="324">openRetailAccount</text>
+      <text x="553" y="324">verifyCustomerIdentity</text>
     </g>
-    <path d="M 314 250 L 406 250" stroke="#b5f36c" stroke-width="3" marker-end="url(#arrow)"/>
-    <text x="360" y="228" fill="#f0f3e9" font-size="14" text-anchor="middle">KYC check</text>
-    <text x="48" y="416" fill="#f0f3e9" font-size="20">People, software and AI use this explicit context.</text>
-    <text x="48" y="446" fill="#afb7ac" font-size="16">Illustrative domain boundary.</text>
+    <path d="M 314 200 L 406 200" stroke="#b5f36c" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M 406 248 L 314 248" stroke="#afb7ac" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text x="360" y="188" fill="#f0f3e9" font-size="12" text-anchor="middle">requestKycCheck →</text>
+    <text x="360" y="270" fill="#f0f3e9" font-size="12" text-anchor="middle">← identityVerified</text>
+    <text x="167" y="348" fill="#b5f36c" font-size="12" text-anchor="middle">kycCheckResult → accountOpened</text>
+    <text x="360" y="318" fill="#afb7ac" font-size="11" text-anchor="middle">explicit mapping</text>
+    <text x="360" y="334" fill="#afb7ac" font-size="11" text-anchor="middle">(anti-corruption)</text>
+    <g fill="#101211" stroke="#414a42" stroke-width="1.5">
+      <rect x="48" y="378" width="14" height="14" rx="2"/>
+      <rect x="220" y="378" width="14" height="14" rx="2" stroke="#b5f36c"/>
+    </g>
+    <text x="70" y="390" fill="#afb7ac" font-size="13">Identity (muted stroke)</text>
+    <text x="242" y="390" fill="#afb7ac" font-size="13">Customer Accounts (green stroke)</text>
+    <text x="48" y="430" fill="#f0f3e9" font-size="16">Account decision stays with Customer Accounts.</text>
+    <text x="48" y="460" fill="#afb7ac" font-size="14">Dependency on Identity publication 0.1.0 · rejected / inconclusive stay in YAML.</text>
+    <text x="48" y="490" fill="#afb7ac" font-size="14">Illustrative domain boundary.</text>
   </g>
 </svg>

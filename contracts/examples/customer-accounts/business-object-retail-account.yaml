@@ -1,0 +1,38 @@
+# Publication version: 0.1.0
+# Business Object Contract module (illustrative first draft).
+
+kind: business-object-contract
+domain: customer-accounts
+objects:
+  - id: retailAccountApplicant
+    name: Retail account applicant
+    meaning: >
+      A person or legal entity applying for a retail current account in
+      the Customer Accounts ubiquitous language.
+    identity: applicant_ref owned by Customer Accounts for this process
+    states:
+      - applied
+      - awaiting_kyc
+      - eligible
+      - rejected
+      - account_opened
+  - id: retailCurrentAccount
+    name: Retail current account
+    meaning: >
+      The account product Customer Accounts opens and operates after a
+      successful openRetailAccount decision.
+    identity: account_id owned by Customer Accounts
+    states:
+      - open
+      - closed
+  - id: kycCheckResult
+    name: KYC check result
+    meaning: >
+      Customer Accounts' local reading of Identity's identityVerified
+      result. Mapping owned by Customer Accounts; see
+      dependency-identity-kyc.yaml.
+    maps_from: identity.identityVerified
+    states:
+      - verified
+      - rejected
+      - inconclusive

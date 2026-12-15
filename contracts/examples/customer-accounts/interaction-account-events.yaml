@@ -1,0 +1,42 @@
+# Publication version: 0.1.0
+# Interaction Contract module (illustrative first draft).
+# References AsyncAPI for message shape; OpenAPI reserved for any future HTTP command surface.
+
+kind: interaction-contract
+domain: customer-accounts
+interactions:
+  - id: applicationSubmitted
+    name: Application submitted
+    business_meaning: >
+      A retail current-account application entered Customer Accounts
+      processing. Starts the time-to-open outcome measurement.
+    style: event
+    asyncapi:
+      status: reference-intended
+      note: >
+        Point to an AsyncAPI description of the applicationSubmitted
+        message when one is published; this draft names the business
+        event only.
+  - id: accountOpened
+    name: Account opened
+    business_meaning: >
+      Customer Accounts completed its account decision and opened the
+      retail current account. Ends the time-to-open outcome measurement.
+    style: event
+    asyncapi:
+      status: reference-intended
+      note: >
+        Point to an AsyncAPI description of the accountOpened message
+        when one is published; this draft names the business event only.
+  - id: requestKycCheck
+    name: Request KYC check
+    business_meaning: >
+      Customer Accounts asks Identity to run verifyCustomerIdentity for
+      the applicant. Part of the dependency identity-kyc-for-open-account.
+    style: command
+    openapi:
+      status: reference-intended
+      note: >
+        Point to an OpenAPI operation when a stable HTTP surface is
+        agreed; business responsibility stays on openRetailAccount and
+        the Identity capability, not on the transport alone.

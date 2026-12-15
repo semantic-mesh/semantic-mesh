@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { githubSourceUrl } from '../../scripts/github-source.mjs';
+import { readPublicationVersion } from '../../scripts/publication-version.mjs';
 const { title = 'Meaning at the boundaries', description = 'Semantic Mesh: a domain-driven approach to semantically federated enterprise architecture, connecting autonomous domains, data and AI through Domain Contracts.', source = 'README.md' } = Astro.props;
 const path = Astro.url.pathname;
 const repo = 'https://github.com/semantic-mesh/semantic-mesh';
@@ -8,6 +9,7 @@ const canonical = new URL(path, Astro.site);
 const socialImage = new URL('/social-preview.png', Astro.site);
 const pageTitle = title === 'Semantic Mesh' ? title : `${title} — Semantic Mesh`;
 const nav = [['/architecture/', 'Architecture'], ['/example/', 'Example'], ['/principles/', 'Principles'], ['/contracts/', 'Contracts'], ['/participate/', 'Participate']];
+const publicationVersion = readPublicationVersion();
 ---
 <!doctype html>
 <html lang="en">
@@ -40,5 +42,5 @@ const nav = [['/architecture/', 'Architecture'], ['/example/', 'Example'], ['/pr
 <a class="skip" href="#main">Skip to content</a>
 <header class="header wrap"><a class="wordmark" href="/" aria-label="SEMANTIC MESH home">SEMANTIC MESH<span class="brand-dot" aria-hidden="true">*</span></a><nav aria-label="Main navigation">{nav.map(([href,label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}</nav><a class="github" href={repo}>GitHub ↗</a></header>
 <main id="main"><slot/></main>
-<footer class="wrap footer"><div><a class="wordmark" href="/">SEMANTIC MESH</a><p>Autonomy within. Meaning between.</p></div><div class="footer-links"><a href={githubSourceUrl(source, 'edit')}>Edit on GitHub ↗</a><a href={`${repo}/issues/new?title=${encodeURIComponent('Feedback: ' + title)}`}>Discuss this page ↗</a><a href="/licensing/">Licensing</a><a href="/legal/">Legal notice / Impressum</a><a href="/privacy/">Privacy / Datenschutz</a></div><small>Original text and graphics: CC BY 4.0 · Original code and YAML: Apache-2.0 · See licensing for scope and exceptions.<br/>Open initiative · Publication version 0.1.0</small></footer>
+<footer class="wrap footer"><div><a class="wordmark" href="/">SEMANTIC MESH</a><p>Autonomy within. Meaning between.</p></div><div class="footer-links"><a href={githubSourceUrl(source, 'edit')}>Edit on GitHub ↗</a><a href={`${repo}/issues/new?title=${encodeURIComponent('Feedback: ' + title)}`}>Discuss this page ↗</a><a href="/licensing/">Licensing</a><a href="/legal/">Legal notice / Impressum</a><a href="/privacy/">Privacy / Datenschutz</a></div><small>Original text and graphics: CC BY 4.0 · Original code and YAML: Apache-2.0 · See licensing for scope and exceptions.<br/>Open initiative · Publication version {publicationVersion}</small></footer>
 </body></html>

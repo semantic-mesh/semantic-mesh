@@ -1,0 +1,42 @@
+# Publication version: 0.1.0
+# Data Contract / data product module (illustrative first draft).
+# Field names lean on DPROD ideas (product, owner, ports, quality) without claiming DPROD conformance.
+
+kind: data-contract
+domain: customer-accounts
+data_product:
+  id: retail-account-applications
+  name: Retail account applications
+  summary: >
+    Application and opening facts for retail current accounts that
+    Customer Accounts owns at its boundary.
+  owner: user:aa.mueller
+  contact: channel:customer-accounts-support
+  domain_capability: openRetailAccount
+  process: open-retail-account
+  dprod:
+    status: reference-intended
+    note: >
+      Attach a DPROD description for catalogue metadata when a profile
+      is agreed. Domain context and capability/process references here
+      are the Semantic Mesh addition.
+  ports:
+    - id: application-events
+      direction: output
+      interaction: applicationSubmitted
+      semantics: New applications entering the open-account process.
+    - id: opened-account-events
+      direction: output
+      interaction: accountOpened
+      semantics: Completed account decisions that opened an account.
+  quality:
+    - id: applicant-correlation
+      rule: >
+        Every accountOpened fact must correlate to an application and,
+        when KYC was required, to a kycCheckResult.
+  outcome_kpi:
+    id: time-to-open
+    measurement: event-driven
+    start: applicationSubmitted
+    end: accountOpened
+    ossie_mapping: candidate
