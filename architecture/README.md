@@ -40,7 +40,10 @@ Domains collaborate at their boundaries. They do not share a single
 enterprise-wide domain model or technology stack. A Domain Contract makes the
 published meaning of a boundary explicit: who owns the domain, how to reach it,
 what it can do, the visible outcomes it delivers, and how others interact
-with it.
+with it. In the enterprise, those ports can be consumed by platform integration
+tools, governance tools, other domains, and AI agents.
+
+![A single bounded context with owner, contact, outcomes, capabilities, and interactions as ports on the right. Arrows lead from those ports to platform integration tools, governance tools, other domains, and AI agents.](how-domains-talk.svg)
 
 Semantic Mesh sits at those boundaries. Existing systems remain inside the
 domain. An adapter at the boundary exposes the contracted meaning from whatever
@@ -72,6 +75,8 @@ contracts that describe that boundary:
 - **Agent Contract** — purpose, knowledge, actions, permissions and human
   control points.
 
+![A Domain Contract shown as a document. Inside it, named modules: Domain Manifest, Capability Contract, Interaction Contract, Data Contract, Business Object Contract, Process Contract, and Agent Contract. A signature, date, and version sit at the bottom left.](domain-contract.svg)
+
 Adopt the modules that solve a real problem. The Domain Contract grows with the
 enterprise; a new contract type is added when a real problem justifies it.
 
@@ -85,6 +90,8 @@ tooling. Adoption does not require a separate Semantic Mesh platform or the
 replacement of established systems. Existing API, event and data contracts can
 be referenced rather than duplicated.
 
+![A bounded context with Semantic Mesh ports on the right. Inside the domain: Knowledge Documentation (Graph), 3rd party Systems, individual Systems, and further internals.](existing-it.svg)
+
 Reusable domain context and checks during integration reduce repeated
 registration and retrospective evidence gathering. Policy in a contract is
 carried out by implementations and evidence in the tools the enterprise already
@@ -92,5 +99,3 @@ runs.
 
 The [Customer Accounts example](../contracts/examples/README.md) shows two
 domains collaborating at a retail-banking boundary.
-
-Background: [whitepaper source and publication status](whitepaper.md).

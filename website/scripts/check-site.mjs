@@ -181,6 +181,18 @@ if (!architecture) {
   if (architecture.includes('household-claims') || architecture.includes('customer-accounts.svg')) {
     errors.push('Architecture page must not carry an example collaboration diagram');
   }
+  if (!architecture.includes('how-domains-talk')) {
+    errors.push('Architecture page must include the how-domains-talk diagram');
+  }
+  if (!architecture.includes('domain-contract')) {
+    errors.push('Architecture page must include the domain-contract diagram');
+  }
+  if (!architecture.includes('existing-it')) {
+    errors.push('Architecture page must include the existing-it diagram');
+  }
+  if (!architecture.includes('platform integration tools') || !architecture.includes('governance tools') || !architecture.includes('other domains') || !architecture.includes('AI agents')) {
+    errors.push('Architecture page must name the consumers of domain ports');
+  }
   if (!architecture.includes('Domain Contract is the root object')) {
     errors.push('Architecture page must present the Domain Contract as the root object');
   }
@@ -246,6 +258,9 @@ for (const [name, page] of [
 for (const [name, page] of [['home', home], ['architecture', architecture], ['example', example], ['principles', principles], ['contracts', contracts], ['participate', participate]]) {
   if (page && !page.includes('href="/example/"')) {
     errors.push(`${name} page must include Example in navigation`);
+  }
+  if (page && /whitepaper/i.test(page)) {
+    errors.push(`${name} page must not present the whitepaper as published content`);
   }
 }
 if (!customerAccountsYaml.includes('Publication version: 0.1.0')) {
