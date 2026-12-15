@@ -1,0 +1,42 @@
+# Publication version: 0.1.0
+# Data Contract / data product module (illustrative first draft).
+# Field names lean on DPROD ideas without claiming DPROD conformance.
+
+kind: data-contract
+domain: identity
+data_product:
+  id: kyc-results
+  name: KYC results
+  summary: >
+    Published KYC check results Identity owns at its boundary for retail
+    banking consumers.
+  owner: user:m.hoffmann
+  contact: channel:identity-support
+  domain_capability: verifyCustomerIdentity
+  dprod:
+    status: reference-intended
+    note: >
+      Attach a DPROD description for catalogue metadata when a profile
+      is agreed. Capability and result meaning references here are the
+      Semantic Mesh addition.
+  ports:
+    - id: kyc-requested-events
+      direction: input
+      interaction: kycRequested
+      semantics: Incoming requests that start a KYC check.
+    - id: identity-verified-events
+      direction: output
+      interaction: identityVerified
+      semantics: Completed KYC check results for consumers to map locally.
+  quality:
+    - id: result-completeness
+      rule: >
+        Every published identityVerified fact includes applicant_ref,
+        status in {verified, rejected, inconclusive}, and check_scope
+        identifier or publication_version.
+  outcome_kpi:
+    id: time-to-verify
+    measurement: event-driven
+    start: kycRequested
+    end: identityVerified
+    ossie_mapping: candidate

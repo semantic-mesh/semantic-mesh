@@ -1,22 +1,44 @@
 # Publication version: 0.1.0
+# First-draft Domain Manifest root (illustrative). Not a schema or compatibility version.
 
 domain: identity
 name: Identity
 purpose: >
   Establish and confirm customer
   identity for retail banking (KYC).
+bounded_context: Know your customer
 owner: user:m.hoffmann
 contact: channel:identity-support
+publication_version: "0.1.0"
+modules:
+  capability: identity/capability-verify-customer-identity.yaml
+  interaction: identity/interaction-kyc-events.yaml
+  data: identity/data-product-kyc-results.yaml
 capabilities:
   - id: verifyCustomerIdentity
     name: Verify customer identity
     outcome: time-to-verify
+    result:
+      id: identityVerified
+      meaning: >
+        Identity completed a KYC check for the named applicant under
+        Identity's current check scope. This result is evidence for
+        the consumer; it does not open an account or authorize that
+        decision.
+      result_types:
+        - verified
+        - rejected
+        - inconclusive
 outcomes:
   - id: time-to-verify
     name: Time to verify
     measurement: event-driven
     start: kycRequested
     end: identityVerified
+    ossie_mapping: candidate
+    ossie_note: >
+      Outcome KPI exchange with Apache Ossie (incubating) is a mapping
+      to examine; no conformance claim in this draft.
 interactions:
   - id: kycRequested
   - id: identityVerified

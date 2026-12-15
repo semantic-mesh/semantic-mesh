@@ -23,16 +23,17 @@ integration.
 
 ## Domains and bounded contexts
 
-A domain is a bounded context: a coherent area of business meaning and
-responsibility, with its own ubiquitous language. Inside that boundary the
-domain decides how to organize knowledge, models and systems. The interior
-stays autonomous. Domain experts validate the meaning published for others to
-use.
+In this publication, a domain is treated as one bounded context: a
+coherent area of business meaning and responsibility, with its own
+ubiquitous language. Inside that boundary the domain decides how to
+organize knowledge, models and systems. The interior stays autonomous.
+Domain experts validate the meaning published for others to use.
 
-Different contexts may use the same word differently. A semantic relationship
-must describe that difference rather than silently treating the concepts as
-equal. That context extends beyond analytical data to capabilities, APIs,
-events, business objects, outcome KPIs and agent-facing services.
+Different contexts may use the same word differently. A semantic
+relationship must describe that difference rather than silently treating
+the concepts as equal. That context extends beyond analytical data to
+capabilities, APIs, events, business objects, outcome KPIs and
+agent-facing services.
 
 ## How domains talk
 
@@ -40,20 +41,23 @@ Domains collaborate at their boundaries. They do not share a single
 enterprise-wide domain model or technology stack. A Domain Contract makes the
 published meaning of a boundary explicit: who owns the domain, how to reach it,
 what it can do, the visible outcomes it delivers, and how others interact
-with it. In the enterprise, those ports can be consumed by platform integration
-tools, governance tools, other domains, and AI agents.
+with it. In the enterprise, those ports can be consumed by platform
+integration tools, governance tools, other domains, and AI agents.
 
-![A single bounded context with owner, contact, outcomes, capabilities, and interactions as ports on the right. Arrows lead from those ports to platform integration tools, governance tools, other domains, and AI agents.](how-domains-talk.svg)
+![A single bounded context with Context ports (owner, contact) feeding metadata to platform integration and governance tools, and Interaction ports (outcomes, capabilities, interactions) feeding business consumption by other domains and AI agents.](how-domains-talk.svg)
 
 Semantic Mesh sits at those boundaries. Existing systems remain inside the
-domain. An adapter at the boundary exposes the contracted meaning from whatever
-implements the domain. When one domain consumes another, an anti-corruption layer
-translates the provider's language into the consumer's, so foreign terms
-do not leak into the interior model. The handoff keeps differences in meaning
-visible.
+domain. An adapter at the boundary exposes the contracted meaning from
+whatever implements the domain. When one domain consumes another, an
+anti-corruption layer translates the provider's language into the
+consumer's, so foreign terms do not leak into the interior model. The
+handoff keeps differences in meaning visible.
 
-Ownership is visible at the handoff. A domain can register a contract and
-complete its ports as meaning is agreed.
+Ownership is visible at the handoff. A domain can publish an early
+boundary description for review and complete its ports as meaning is
+agreed. Catalogue registration and business execution stay distinct:
+publication defines expectations that integrations and runtime systems
+carry out.
 
 ## The Domain Contract as root
 
@@ -75,22 +79,24 @@ contracts that describe that boundary:
 - **Agent Contract** — purpose, knowledge, actions, permissions and human
   control points.
 
-![A Domain Contract shown as a document. Inside it, named modules: Domain Manifest, Capability Contract, Interaction Contract, Data Contract, Business Object Contract, Process Contract, and Agent Contract. A signature, date, and version sit at the bottom left.](domain-contract.svg)
+![A Domain Contract shown as a document. Inside it, named modules: Domain Manifest, Capability Contract, Interaction Contract, Data Contract, Business Object Contract, Process Contract, and Agent Contract. A published version and date stamp sit at the bottom left.](domain-contract.svg)
 
-Adopt the modules that solve a real problem. The Domain Contract grows with the
-enterprise; a new contract type is added when a real problem justifies it.
+Working assumption for this publication: the Domain Contract is a root
+manifest that references optional modules. Adopt the modules that solve a
+real problem. The Domain Contract grows with the enterprise; a new
+contract type is added when a real problem justifies it.
 
 See [Domain Contracts](../contracts/README.md) for the current structure of
 these modules.
 
 ## Build on existing IT
 
-Semantic Mesh extends existing IT through shared contracts and interoperable
-tooling. Adoption does not require a separate Semantic Mesh platform or the
-replacement of established systems. Existing API, event and data contracts can
-be referenced rather than duplicated.
+Semantic Mesh extends existing IT through shared contracts and
+interoperable tooling. Existing integration and governance platforms can
+provide adapters; adoption builds on established systems. Existing API,
+event and data contracts can be referenced rather than duplicated.
 
-![A bounded context with Semantic Mesh ports on the right. Inside the domain: Knowledge Documentation (Graph), 3rd party Systems, individual Systems, and further internals.](existing-it.svg)
+![A bounded context with an adapter at the boundary between interior systems and Semantic Mesh ports. Inside the domain: domain knowledge documentation (graph), 3rd party systems, custom applications, and further internals.](existing-it.svg)
 
 Reusable domain context and checks during integration reduce repeated
 registration and retrospective evidence gathering. Policy in a contract is

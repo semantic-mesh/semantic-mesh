@@ -1,0 +1,30 @@
+# Publication version: 0.1.0
+# Capability Contract module (illustrative first draft).
+
+kind: capability-contract
+domain: identity
+id: verifyCustomerIdentity
+name: Verify customer identity
+purpose: >
+  Run a KYC check for a retail-banking applicant and publish the check
+  result under Identity's meaning.
+outcome: time-to-verify
+inputs:
+  - id: applicant_ref
+    note: Correlation key supplied by the consumer for this check.
+check_scope: >
+  Identity confirms applicant identity for retail banking KYC under
+  Identity's current published scope. Scope changes are meaningful even
+  when message structure is unchanged.
+result:
+  id: identityVerified
+  meaning: >
+    Identity completed a KYC check for the named applicant. Evidence for
+    consumers; never an account-open decision.
+  result_types:
+    - verified
+    - rejected
+    - inconclusive
+guarantees:
+  - Identity owns the meaning of identityVerified.
+  - Consumers own how they map the result into their local decisions.

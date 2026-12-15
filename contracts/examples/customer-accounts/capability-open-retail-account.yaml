@@ -1,0 +1,23 @@
+# Publication version: 0.1.0
+# Capability Contract module (illustrative first draft).
+
+kind: capability-contract
+domain: customer-accounts
+id: openRetailAccount
+name: Open retail account
+purpose: >
+  Accept a retail current-account application and open the account when
+  Customer Accounts policy is satisfied.
+outcome: time-to-open
+inputs:
+  - id: applicant
+    business_object: retailAccountApplicant
+  - id: kycCheckResult
+    from_dependency: identity-kyc-for-open-account
+    required: true
+dependencies:
+  - identity-kyc-for-open-account
+guarantees:
+  - >
+    accountOpened is owned by Customer Accounts and is never implied by
+    identityVerified alone.
