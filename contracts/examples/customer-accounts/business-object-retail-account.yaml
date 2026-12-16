@@ -28,10 +28,10 @@ objects:
   - id: kycCheckResult
     name: KYC check result
     meaning: >
-      Customer Accounts' local reading of Identity's identityVerified
+      Customer Accounts' local reading of Identity's kycCheckCompleted
       result. Mapping owned by Customer Accounts; see
       dependency-identity-kyc.yaml.
-    maps_from: identity.identityVerified
+    maps_from: identity.kycCheckCompleted
     states:
       - verified
       - rejected

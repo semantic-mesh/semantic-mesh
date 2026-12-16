@@ -21,7 +21,7 @@ steps:
     owner: customer-accounts
     uses: kycCheckResult
     note: >
-      Anti-corruption mapping from identityVerified. Identity does not
+      Anti-corruption mapping from kycCheckCompleted. Identity does not
       decide the account.
   - id: decide-account
     owner: customer-accounts
@@ -34,4 +34,4 @@ handoffs:
   - from: customer-accounts
     to: identity
     via: requestKycCheck
-    returns: identityVerified interpreted as kycCheckResult
+    returns: kycCheckCompleted interpreted as kycCheckResult

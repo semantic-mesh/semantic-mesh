@@ -72,13 +72,23 @@ Authorship and contribution records are retained for as long as needed to docume
 the provenance and maintenance of the published work. Requests concerning personal
 data are assessed under applicable law.
 
+## LinkedIn profile link
+
+Participation pages link to Azmir Abdi's public LinkedIn profile as an ordinary
+external link. The website does not embed the profile. After the link is opened,
+LinkedIn's own information applies. See the
+[LinkedIn Privacy Policy](https://www.linkedin.com/legal/privacy-policy).
+
 ## Email contact
 
 If you contact the operator by email, your email address and the contents and
 technical details of your message are processed to respond to your inquiry.
-Email is handled through the operator's GMX mailbox. The legal basis is
+Email is handled through the project's mailbox at contact@semanticmesh.io,
+hosted with Migadu. The legal basis is
 Article 6(1)(f) GDPR, based on the legitimate interest in handling correspondence
-about the initiative.
+about the initiative. Migadu's
+[privacy policy](https://www.migadu.com/privacy/) is the provider's notice.
+The operator's account of this processing is the text in this section.
 
 Correspondence is retained until the inquiry and related follow-up are resolved,
 and longer only where required by law or needed to establish, exercise or defend

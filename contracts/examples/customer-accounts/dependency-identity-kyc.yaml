@@ -1,6 +1,7 @@
 # Publication version: 0.1.0
-# First technical proof: Customer Accounts consumes Identity KYC.
-# Illustrative dependency profile. Not a schema.
+# Illustrative dependency draft: Customer Accounts consumes Identity KYC.
+# Not a schema. publication_version in the domain manifests is context for
+# this publication only. It is not the accepted provider revision.
 
 id: identity-kyc-for-open-account
 consumer:
@@ -9,7 +10,6 @@ consumer:
 provider:
   domain: identity
   capability: verifyCustomerIdentity
-  publication_version: "0.1.0"
 referenced_capability: identity.verifyCustomerIdentity
 result_in_consumer:
   id: kycCheckResult
@@ -17,33 +17,36 @@ result_in_consumer:
     Evidence that Identity completed a KYC check for this applicant.
     Usable as an input to the account decision. Does not equal
     accountOpened and does not authorize opening the account.
-  maps_from: identity.identityVerified
+  maps_from: identity.kycCheckCompleted
   decision_owner: customer-accounts
   decision: accountOpened
 mapping:
   owned_by: customer-accounts
   layer: anti-corruption
   entries:
-    - from: identity.identityVerified.status
+    - from: identity.kycCheckCompleted.status
       to: customer-accounts.kycCheckResult.status
       note: Preserve Identity status vocabulary at the boundary; interpret for account policy inside Customer Accounts.
-    - from: identity.identityVerified.applicant_ref
+    - from: identity.kycCheckCompleted.applicant_ref
       to: customer-accounts.kycCheckResult.applicant_ref
-      note: Correlate the KYC result with the openRetailAccount application.
+      note: Correlate the KYC result with the openRetailAccount application. applicant_ref alone does not yet distinguish repeated checks.
 change_case:
-  title: KYC check scope changes without payload structure change
+  title: KYC check scope or result meaning changes without a payload change
   trigger: >
-    Identity narrows or widens what verifyCustomerIdentity covers while
-    the interaction payload shape stays the same.
-  detection: >
-    Provider publication_version and result meaning text change; consumer
-    dependency review required before treating the result as equivalent.
+    Identity changes the declared check scope or the meaning of
+    kycCheckCompleted while the interaction payload shape stays the same.
+  review: >
+    In this exploratory example, a consumer review is required. The first
+    core profile will define how a dependency identifies and accepts a
+    specific provider revision. A change to free text or to the website
+    publication version is not an implemented semantic detector.
   consumer_action: >
-    Re-review mapping and account policy. Do not treat an unchanged
-    payload structure as an unchanged meaning.
-  break_rule: >
-    A change to check scope or result meaning that Customer Accounts has
-    not accepted is a breaking dependency change for this profile.
+    Re-review mapping and account policy. An unchanged payload structure
+    does not show that the consumer's requirements are still met.
+  distinctions: >
+    An unknown or new provider revision, a change the consumer has not
+    accepted, and a provider contract that fails a consumer requirement
+    are distinct findings. This draft does not detect them automatically.
 runtime_remains:
   - authorization of the Identity call
   - execution and error handling in each domain's systems

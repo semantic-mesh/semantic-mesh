@@ -1,5 +1,7 @@
 # Publication version: 0.1.0
 # Capability Contract module (illustrative first draft).
+# outcome_kpi names an illustrative measurement. It is not an approved
+# measurement standard.
 
 kind: capability-contract
 domain: customer-accounts
@@ -8,7 +10,7 @@ name: Open retail account
 purpose: >
   Accept a retail current-account application and open the account when
   Customer Accounts policy is satisfied.
-outcome: time-to-open
+outcome_kpi: time-to-open
 inputs:
   - id: applicant
     business_object: retailAccountApplicant
@@ -20,4 +22,4 @@ dependencies:
 guarantees:
   - >
     accountOpened is owned by Customer Accounts and is never implied by
-    identityVerified alone.
+    kycCheckCompleted alone.

@@ -3,6 +3,8 @@
 Semantic Mesh is an open initiative. Domain owners, enterprise architects and
 platform vendors are invited to help define the first shared profile.
 
+<a id="first-discussion"></a>
+
 ## Review the concept
 
 Help review the first domain handoff. Contribute a use case, a counterexample or
@@ -22,10 +24,26 @@ you are entitled to publish; prefer fictional examples.
 
 ## Join as an organisation
 
-We welcome organisations that can contribute a domain use case, compare existing
-specifications or test a small integration. Contact
-[azmir.abdi@gmx.de](mailto:azmir.abdi@gmx.de) to discuss a joint review, or take
-part in the public technical discussion on GitHub.
+We invite organisations to contribute domain use cases, review contract
+definitions and help define interoperability checks.
+
+A first joint review would cover one domain dependency, the meaning
+of its result and a change scenario. The output would be a reviewed
+example and the open decisions for the first profile. The invitation
+describes that proposed scope.
+
+The sequence of the work is the [roadmap](README.md#roadmap).
+
+## Contact
+
+Azmir Abdi · Initiative founder
+
+[contact@semanticmesh.io](mailto:contact@semanticmesh.io)
+
+[Azmir Abdi on LinkedIn](https://www.linkedin.com/in/azmir-abdi/)
+
+Write to the project address to discuss a contribution, or take part in the
+public technical discussion on GitHub.
 
 ## Contribute technically
 

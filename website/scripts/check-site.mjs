@@ -220,16 +220,47 @@ if (!example) {
     'channel:identity-support',
     'verifyCustomerIdentity',
     'kycRequested',
-    'identityVerified',
+    'kycCheckCompleted',
   ]) {
     if (!example.includes(token) || !identityYaml.includes(token)) {
       errors.push(`Example page must render Identity YAML token ${token}`);
     }
   }
-  for (const token of ['kycCheckResult', 'identity.verifyCustomerIdentity']) {
+  for (const token of ['kycCheckResult', 'identity.verifyCustomerIdentity', 'identity.kycCheckCompleted']) {
     if (!example.includes(token) || !dependencyYaml.includes(token)) {
-      errors.push(`Example page must render dependency proof token ${token}`);
+      errors.push(`Example page must render dependency draft token ${token}`);
     }
+  }
+  if (!example.includes('How the domains connect') || !example.includes('Worked dependency example')) {
+    errors.push('Example page must introduce the worked dependency after the story');
+  }
+  const howAt = example.indexOf('How the domains connect');
+  const dependencyAt = example.indexOf('Illustrative dependency draft');
+  const reviewAt = example.indexOf('a consumer review is required');
+  const rootAt = example.indexOf('customer-accounts.yaml');
+  if (!(howAt >= 0 && dependencyAt > howAt && reviewAt > dependencyAt && rootAt > reviewAt)) {
+    errors.push('Example page must show the dependency once, immediately after how the domains connect, before the root manifest');
+  }
+  const exampleSources = [
+    'customer-accounts.yaml',
+    'customer-accounts/capability-open-retail-account.yaml',
+    'customer-accounts/interaction-account-events.yaml',
+    'customer-accounts/data-product-retail-account-applications.yaml',
+    'customer-accounts/business-object-retail-account.yaml',
+    'customer-accounts/process-open-retail-account.yaml',
+    'customer-accounts/agent-onboarding-assistant.yaml',
+    'customer-accounts/dependency-identity-kyc.yaml',
+    'identity.yaml',
+    'identity/capability-verify-customer-identity.yaml',
+    'identity/interaction-kyc-events.yaml',
+    'identity/data-product-kyc-results.yaml',
+  ];
+  const canonicalCount = example.match(/Canonical source:/g)?.length ?? 0;
+  if (canonicalCount !== exampleSources.length) {
+    errors.push(`Example page must embed ${exampleSources.length} canonical YAML sources, found ${canonicalCount}`);
+  }
+  for (const source of exampleSources) {
+    if (!example.includes(source)) errors.push(`Example page must embed ${source}`);
   }
 }
 if (!contracts) {
@@ -271,6 +302,55 @@ if (!dependencyYaml.includes(`Publication version: ${publicationVersion}`)) {
 if (!customerAccountsYaml.includes('modules:') || !customerAccountsYaml.includes('dependencies:')) {
   errors.push('Customer Accounts YAML must reference modules and dependencies');
 }
+if (dependencyYaml.includes('publication_version:')) {
+  errors.push('Dependency YAML must not record publication_version as provider acceptance');
+}
+for (const [name, yaml] of [['Customer Accounts', customerAccountsYaml], ['Identity', identityYaml]]) {
+  if (!yaml.includes('outcome_kpis:') || !yaml.includes('outcome_kpi:')) {
+    errors.push(`${name} root must use outcome_kpis and outcome_kpi for illustrative measurements`);
+  }
+  if (/(^|\n)[ \t]*outcome:/.test(yaml)) {
+    errors.push(`${name} root must not use outcome: where the value is a KPI id`);
+  }
+}
+const stalePatterns = [
+  [/identityVerified/, 'stale result name identityVerified'],
+  [/identity-verified/, 'stale port name identity-verified'],
+  [/gmx\.de/i, 'public GMX address'],
+  [/First technical proof/, 'stale dependency label'],
+  [/first dependency proof/, 'stale dependency label'],
+  [/upper bound/, 'unsupported upper-bound claim'],
+  [/\bPrimary:/, 'editorial label Primary:'],
+  [/\bSecondary:/, 'editorial label Secondary:'],
+];
+for (const [file, text] of pages) {
+  for (const [pattern, label] of stalePatterns) {
+    if (pattern.test(text)) errors.push(`${file}: ${label}`);
+  }
+}
+if (home) {
+  if (!home.includes('id="roadmap"')) errors.push('Homepage must include a roadmap anchor');
+  if (!home.includes('mailto:contact@semanticmesh.io')) errors.push('Homepage must link the project mailbox');
+  if (!home.includes('https://www.linkedin.com/in/azmir-abdi/')) errors.push('Homepage must link the confirmed LinkedIn profile');
+  if (!home.includes('technology-neutral domain contracts')) errors.push('Homepage metadata must describe technology-neutral domain contracts');
+  if (!/href="\/participate\/#join-as-an-organisation"/.test(home)) {
+    errors.push('Homepage participation links must target the organisation section');
+  }
+}
+if (participate) {
+  for (const id of ['first-discussion', 'join-as-an-organisation', 'contact', 'developer-certificate-of-origin']) {
+    if (!participate.includes(`id="${id}"`)) errors.push(`Participate page must keep #${id}`);
+  }
+  if (!participate.includes('mailto:contact@semanticmesh.io')) errors.push('Participate page must link the project mailbox');
+  if (!participate.includes('https://www.linkedin.com/in/azmir-abdi/')) errors.push('Participate page must link the confirmed LinkedIn profile');
+}
+const legal = pages.get(path.join(root, 'legal/index.html'));
+const privacy = pages.get(path.join(root, 'privacy/index.html'));
+if (!legal?.includes('mailto:contact@semanticmesh.io')) errors.push('Legal notice must use the project mailbox');
+if (!privacy?.includes('hosted with Migadu')) errors.push('Privacy page must describe Migadu hosting for the project mailbox');
+if (!privacy?.includes('https://www.linkedin.com/legal/privacy-policy')) errors.push('Privacy page must cite the LinkedIn privacy policy');
+if (contracts && !contracts.includes('core-draft.md')) errors.push('Contracts page must link the core-definition review draft');
+if (contracts && !contracts.includes('First core profile')) errors.push('Contracts page must introduce the first core profile');
 
 const preview = await readFile(path.join(root, 'social-preview.png'));
 if (preview.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a'

@@ -24,19 +24,29 @@ data_product:
       direction: input
       interaction: kycRequested
       semantics: Incoming requests that start a KYC check.
-    - id: identity-verified-events
+    - id: kyc-check-completed-events
       direction: output
-      interaction: identityVerified
+      interaction: kycCheckCompleted
       semantics: Completed KYC check results for consumers to map locally.
   quality:
     - id: result-completeness
       rule: >
-        Every published identityVerified fact includes applicant_ref,
-        status in {verified, rejected, inconclusive}, and check_scope
-        identifier or publication_version.
+        Every published kycCheckCompleted fact includes applicant_ref,
+        status in {verified, rejected, inconclusive}, and the declared
+        check scope. That scope has to be bound to a reproducible
+        provider revision. A publication version does not identify the
+        scope. How the reference is formed remains an open rule.
   outcome_kpi:
     id: time-to-verify
+    name: Time to complete KYC check
     measurement: event-driven
     start: kycRequested
-    end: identityVerified
+    end: kycCheckCompleted
+    note: >
+      Elapsed time from kycRequested to kycCheckCompleted, including
+      rejected and inconclusive results. The measurement records time
+      to completion. Successful verification is a separate question.
+      Open or abandoned checks remain a question for a later
+      measurement profile. Illustrative measurement, not an approved
+      measurement standard.
     ossie_mapping: candidate

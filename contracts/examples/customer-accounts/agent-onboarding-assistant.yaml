@@ -29,7 +29,7 @@ actions:
 permissions:
   - may_read: published Customer Accounts and Identity boundary descriptions
   - may_not: open an account
-  - may_not: treat identityVerified as accountOpened
+  - may_not: treat kycCheckCompleted as accountOpened
 human_control_points:
   - id: account-decision
     owner: customer-accounts

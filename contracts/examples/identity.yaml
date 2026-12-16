@@ -1,5 +1,7 @@
 # Publication version: 0.1.0
 # First-draft Domain Manifest root (illustrative). Not a schema or compatibility version.
+# publication_version below labels this concept publication. It is not a
+# profile version and not an accepted provider revision.
 
 domain: identity
 name: Identity
@@ -17,28 +19,35 @@ modules:
 capabilities:
   - id: verifyCustomerIdentity
     name: Verify customer identity
-    outcome: time-to-verify
+    # Illustrative pointer to outcome_kpis. Not an approved measurement standard.
+    outcome_kpi: time-to-verify
     result:
-      id: identityVerified
+      id: kycCheckCompleted
       meaning: >
         Identity completed a KYC check for the named applicant under
-        Identity's current check scope. This result is evidence for
-        the consumer; it does not open an account or authorize that
-        decision.
+        Identity's declared check scope. The status may be verified,
+        rejected or inconclusive. This result is evidence for the
+        consumer. It does not open an account or authorize that decision.
       result_types:
         - verified
         - rejected
         - inconclusive
-outcomes:
+outcome_kpis:
   - id: time-to-verify
-    name: Time to verify
+    name: Time to complete KYC check
     measurement: event-driven
     start: kycRequested
-    end: identityVerified
+    end: kycCheckCompleted
+    note: >
+      Elapsed time from kycRequested to kycCheckCompleted, including
+      rejected and inconclusive results. The measurement records time
+      to completion. Successful verification is a separate question.
+      Open or abandoned checks remain a question for a later
+      measurement profile.
     ossie_mapping: candidate
     ossie_note: >
       Outcome KPI exchange with Apache Ossie (incubating) is a mapping
       to examine; no conformance claim in this draft.
 interactions:
   - id: kycRequested
-  - id: identityVerified
+  - id: kycCheckCompleted
