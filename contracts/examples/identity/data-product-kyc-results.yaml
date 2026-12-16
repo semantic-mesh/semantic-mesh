@@ -1,0 +1,52 @@
+# Publication version: 0.1.0
+# Data Contract / data product module (illustrative first draft).
+# Field names lean on DPROD ideas without claiming DPROD conformance.
+
+kind: data-contract
+domain: identity
+data_product:
+  id: kyc-results
+  name: KYC results
+  summary: >
+    Published KYC check results Identity owns at its boundary for retail
+    banking consumers.
+  owner: user:m.hoffmann
+  contact: channel:identity-support
+  domain_capability: verifyCustomerIdentity
+  dprod:
+    status: reference-intended
+    note: >
+      Attach a DPROD description for catalogue metadata when a profile
+      is agreed. Capability and result meaning references here are the
+      Semantic Mesh addition.
+  ports:
+    - id: kyc-requested-events
+      direction: input
+      interaction: kycRequested
+      semantics: Incoming requests that start a KYC check.
+    - id: kyc-check-completed-events
+      direction: output
+      interaction: kycCheckCompleted
+      semantics: Completed KYC check results for consumers to map locally.
+  quality:
+    - id: result-completeness
+      rule: >
+        Every published kycCheckCompleted fact includes applicant_ref,
+        status in {verified, rejected, inconclusive}, and the declared
+        check scope. That scope has to be bound to a reproducible
+        provider revision. A publication version does not identify the
+        scope. How the reference is formed remains an open rule.
+  outcome_kpi:
+    id: time-to-verify
+    name: Time to complete KYC check
+    measurement: event-driven
+    start: kycRequested
+    end: kycCheckCompleted
+    note: >
+      Elapsed time from kycRequested to kycCheckCompleted, including
+      rejected and inconclusive results. The measurement records time
+      to completion. Successful verification is a separate question.
+      Open or abandoned checks remain a question for a later
+      measurement profile. Illustrative measurement, not an approved
+      measurement standard.
+    ossie_mapping: candidate

@@ -1,0 +1,47 @@
+# Publication version: 0.1.0
+# First-draft Domain Manifest root (illustrative). Not a schema or compatibility version.
+# publication_version below labels this concept publication. It is not a
+# profile version and not an accepted provider revision.
+
+domain: customer-accounts
+name: Customer Accounts
+purpose: >
+  Enable customers to hold and use a
+  retail current account.
+bounded_context: Retail current accounts
+owner: user:aa.mueller
+contact: channel:customer-accounts-support
+publication_version: "0.1.0"
+modules:
+  capability: customer-accounts/capability-open-retail-account.yaml
+  interaction: customer-accounts/interaction-account-events.yaml
+  data: customer-accounts/data-product-retail-account-applications.yaml
+  business_object: customer-accounts/business-object-retail-account.yaml
+  process: customer-accounts/process-open-retail-account.yaml
+  agent: customer-accounts/agent-onboarding-assistant.yaml
+capabilities:
+  - id: openRetailAccount
+    name: Open retail account
+    # Illustrative pointer to outcome_kpis. Not an approved measurement standard.
+    # Which copy is authoritative when the root repeats a module is open.
+    outcome_kpi: time-to-open
+outcome_kpis:
+  - id: time-to-open
+    name: Time to open
+    measurement: event-driven
+    start: applicationSubmitted
+    end: accountOpened
+    note: >
+      Elapsed time from applicationSubmitted to accountOpened for
+      applications that result in an opened account. Rejected, cancelled
+      and incomplete applications need separate measurement rules.
+    ossie_mapping: candidate
+    ossie_note: >
+      Outcome KPI exchange with Apache Ossie (incubating) is a mapping
+      to examine; no conformance claim in this draft.
+interactions:
+  - id: applicationSubmitted
+  - id: accountOpened
+dependencies:
+  - id: identity-kyc-for-open-account
+    ref: customer-accounts/dependency-identity-kyc.yaml

@@ -1,0 +1,40 @@
+# Publication version: 0.1.0
+# Agent Contract module (illustrative first draft).
+# Matches contracts/README.md: purpose, knowledge, actions, permissions, human control points.
+
+kind: agent-contract
+domain: customer-accounts
+id: onboarding-assistant
+name: Onboarding assistant
+purpose: >
+  Help staff and systems assemble the context needed to run
+  openRetailAccount, including the Identity KYC dependency, without
+  taking the account decision.
+knowledge:
+  - domain_contract: customer-accounts
+  - dependency: identity-kyc-for-open-account
+  - capability: openRetailAccount
+  - process: open-retail-account
+  - data_product: retail-account-applications
+actions:
+  - id: explain-open-account-context
+    description: >
+      Surface the capability, required KYC dependency, and which party
+      owns the account decision.
+  - id: prepare-kyc-request
+    description: >
+      Draft a requestKycCheck payload from application facts for human
+      or system review.
+    requires_runtime_authorization: true
+permissions:
+  - may_read: published Customer Accounts and Identity boundary descriptions
+  - may_not: open an account
+  - may_not: treat kycCheckCompleted as accountOpened
+human_control_points:
+  - id: account-decision
+    owner: customer-accounts
+    rule: A human or authorized system of Customer Accounts confirms the account decision.
+  - id: invoke-identity
+    rule: >
+      Invoking verifyCustomerIdentity requires runtime authorization;
+      the agent declaration alone is not permission.

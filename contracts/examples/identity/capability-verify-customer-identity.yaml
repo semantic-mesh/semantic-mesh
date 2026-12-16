@@ -1,0 +1,39 @@
+# Publication version: 0.1.0
+# Capability Contract module (illustrative first draft).
+# outcome_kpi names an illustrative measurement. It is not an approved
+# measurement standard.
+# The three status values are exploratory. Proposed meanings for a later
+# profile are in the core-definition review draft and are not decided here.
+
+kind: capability-contract
+domain: identity
+id: verifyCustomerIdentity
+name: Verify customer identity
+purpose: >
+  Run a KYC check for a retail-banking applicant and publish the check
+  result under Identity's meaning.
+outcome_kpi: time-to-verify
+inputs:
+  - id: applicant_ref
+    note: >
+      Correlation key supplied by the consumer for this check.
+      How several applications or repeated checks are distinguished
+      is an open review question.
+check_scope: >
+  Identity confirms applicant identity for retail banking KYC under the
+  scope this provider artifact declares. The scope has to be bound to a
+  reproducible provider revision. A publication version does not identify
+  that scope. How the reference is formed remains an open rule.
+result:
+  id: kycCheckCompleted
+  meaning: >
+    Identity completed a KYC check for the named applicant. The status
+    may be verified, rejected or inconclusive. Evidence for consumers.
+    Never an account-open decision.
+  result_types:
+    - verified
+    - rejected
+    - inconclusive
+guarantees:
+  - Identity owns the meaning of kycCheckCompleted.
+  - Consumers own how they map the result into their local decisions.

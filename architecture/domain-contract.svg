@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" role="img" aria-labelledby="domain-contract-title domain-contract-desc">
+  <title id="domain-contract-title">Root manifest referencing optional modules</title>
+  <desc id="domain-contract-desc">The Domain Manifest identifies the domain and references optional modules. Dashed boxes denote those module references. A publication note names publication 0.1.0 and is not a conformance mark.</desc>
+  <defs>
+    <marker id="ref-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#afb7ac"/></marker>
+  </defs>
+  <rect width="720" height="560" rx="14" fill="#101211"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="40" y="42" fill="#b5f36c" font-size="20" letter-spacing="2">DOMAIN CONTRACT</text>
+    <text x="40" y="76" fill="#f0f3e9" font-size="26">Root manifest. Referenced modules.</text>
+    <path d="M 40 108 H 292 L 328 144 V 470 H 40 Z" fill="#181c19" stroke="#b5f36c" stroke-width="3" stroke-linejoin="miter"/>
+    <path d="M 292 108 L 328 144 H 292 Z" fill="#141816" stroke="#b5f36c" stroke-width="3" stroke-linejoin="miter"/>
+    <text x="64" y="176" fill="#b5f36c" font-size="15" letter-spacing="1.4">DOMAIN MANIFEST</text>
+    <text x="64" y="202" fill="#afb7ac" font-size="14">Root</text>
+    <g fill="#f0f3e9" font-size="16">
+      <text x="64" y="246">Purpose and boundary</text>
+      <text x="64" y="286">Owner and contact</text>
+      <text x="64" y="326">Module references</text>
+    </g>
+    <text x="64" y="430" fill="#afb7ac" font-size="14">Publication 0.1.0</text>
+    <text x="64" y="452" fill="#afb7ac" font-size="13">Not a conformance mark</text>
+    <path d="M 336 300 H 392" fill="none" stroke="#afb7ac" stroke-width="2" marker-end="url(#ref-arrow)"/>
+    <text x="364" y="288" fill="#f0f3e9" font-size="14" text-anchor="middle">references</text>
+    <text x="408" y="128" fill="#c5d4b8" font-size="14" letter-spacing="1.2">REFERENCED MODULES</text>
+    <g fill="none" stroke="#afb7ac" stroke-width="1.5" stroke-dasharray="5 4">
+      <rect x="408" y="146" width="272" height="40" rx="6"/>
+      <rect x="408" y="196" width="272" height="40" rx="6"/>
+      <rect x="408" y="246" width="272" height="40" rx="6"/>
+      <rect x="408" y="296" width="272" height="40" rx="6"/>
+      <rect x="408" y="346" width="272" height="40" rx="6"/>
+      <rect x="408" y="396" width="272" height="40" rx="6"/>
+    </g>
+    <g fill="#f0f3e9" font-size="16">
+      <text x="424" y="172">Capability Contract</text>
+      <text x="424" y="222">Interaction Contract</text>
+      <text x="424" y="272">Data Contract</text>
+      <text x="424" y="322">Business Object Contract</text>
+      <text x="424" y="372">Process Contract</text>
+      <text x="424" y="422">Agent Contract</text>
+    </g>
+    <text x="40" y="512" fill="#f0f3e9" font-size="16">Dashed boxes denote optional module references.</text>
+    <text x="40" y="538" fill="#afb7ac" font-size="15">Publication 0.1.0 is not a conformance mark.</text>
+  </g>
+</svg>

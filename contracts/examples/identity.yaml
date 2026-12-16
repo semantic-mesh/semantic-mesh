@@ -1,0 +1,53 @@
+# Publication version: 0.1.0
+# First-draft Domain Manifest root (illustrative). Not a schema or compatibility version.
+# publication_version below labels this concept publication. It is not a
+# profile version and not an accepted provider revision.
+
+domain: identity
+name: Identity
+purpose: >
+  Establish and confirm customer
+  identity for retail banking (KYC).
+bounded_context: Know your customer
+owner: user:m.hoffmann
+contact: channel:identity-support
+publication_version: "0.1.0"
+modules:
+  capability: identity/capability-verify-customer-identity.yaml
+  interaction: identity/interaction-kyc-events.yaml
+  data: identity/data-product-kyc-results.yaml
+capabilities:
+  - id: verifyCustomerIdentity
+    name: Verify customer identity
+    # Illustrative pointer to outcome_kpis. Not an approved measurement standard.
+    outcome_kpi: time-to-verify
+    result:
+      id: kycCheckCompleted
+      meaning: >
+        Identity completed a KYC check for the named applicant under
+        Identity's declared check scope. The status may be verified,
+        rejected or inconclusive. This result is evidence for the
+        consumer. It does not open an account or authorize that decision.
+      result_types:
+        - verified
+        - rejected
+        - inconclusive
+outcome_kpis:
+  - id: time-to-verify
+    name: Time to complete KYC check
+    measurement: event-driven
+    start: kycRequested
+    end: kycCheckCompleted
+    note: >
+      Elapsed time from kycRequested to kycCheckCompleted, including
+      rejected and inconclusive results. The measurement records time
+      to completion. Successful verification is a separate question.
+      Open or abandoned checks remain a question for a later
+      measurement profile.
+    ossie_mapping: candidate
+    ossie_note: >
+      Outcome KPI exchange with Apache Ossie (incubating) is a mapping
+      to examine; no conformance claim in this draft.
+interactions:
+  - id: kycRequested
+  - id: kycCheckCompleted

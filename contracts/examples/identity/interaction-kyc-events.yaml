@@ -1,0 +1,37 @@
+# Publication version: 0.1.0
+# Interaction Contract module (illustrative first draft).
+
+kind: interaction-contract
+domain: identity
+interactions:
+  - id: kycRequested
+    name: KYC requested
+    business_meaning: >
+      A consumer requested verifyCustomerIdentity for an applicant.
+      Starts the time-to-verify outcome measurement.
+    style: event
+    asyncapi:
+      status: reference-intended
+      note: Point to an AsyncAPI message description when published.
+  - id: kycCheckCompleted
+    name: KYC check completed
+    business_meaning: >
+      Identity published the completed KYC check. The status may be
+      verified, rejected or inconclusive. This event ends the
+      time-to-verify measurement. It does not open an account.
+    style: event
+    asyncapi:
+      status: reference-intended
+      note: Point to an AsyncAPI message description when published.
+  - id: verifyCustomerIdentity
+    name: Verify customer identity
+    business_meaning: >
+      Command or operation that runs the KYC capability. Business
+      responsibility and result meaning sit on the capability, not only
+      on the transport description.
+    style: command
+    openapi:
+      status: reference-intended
+      note: >
+        Point to an OpenAPI operation when a stable HTTP surface is
+        agreed; link operations back to this capability and result meaning.
