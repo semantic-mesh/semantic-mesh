@@ -36,7 +36,13 @@ data_product:
         when KYC was required, to a kycCheckResult.
   outcome_kpi:
     id: time-to-open
+    name: Time to open
     measurement: event-driven
     start: applicationSubmitted
     end: accountOpened
+    note: >
+      Elapsed time from applicationSubmitted to accountOpened for
+      applications that result in an opened account. Rejected, cancelled
+      and incomplete applications need separate measurement rules.
+      Illustrative measurement, not an approved measurement standard.
     ossie_mapping: candidate

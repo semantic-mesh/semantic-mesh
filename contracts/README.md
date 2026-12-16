@@ -11,20 +11,43 @@ problem.
 
 Publication version 0.1.0.
 
+## First core profile
+
+The first pass is limited to a minimum shared model: artifact identity and
+revision, domain ownership, capabilities and result meaning, the interaction
+that exposes a capability, and consumer dependencies. Process, agent,
+data-product and outcome-measurement profiles, and a full business-object
+catalogue, stay exploratory examples outside that minimum.
+
+The [core-definition review draft](definitions/core-draft.md) proposes the
+concepts, relationships and conformance expectations for that pass. The
+exchange format, validation rules and compatibility policy are under review.
+A validator, a registry and a runtime remain future implementation work.
+
+Four labels stay distinct:
+
+| Label | Meaning in this publication |
+| --- | --- |
+| Publication version | The state of this concept publication. The current value is 0.1.0. |
+| Specification or profile version | A future agreed set of model and exchange rules. None is issued here. |
+| Artifact identity and revision | A reproducible state of one provider artifact and the promises it makes. |
+| Consumer acceptance | The consumer's own decision to accept that state against its requirements. |
+
 ## Modules at a glance
 
 | Module | Business question | Existing specification | Open additional need | Status |
 |---|---|---|---|---|
 | Domain Manifest | Who owns this boundary, what is it for, and which contracts compose it? | — (packaging is Semantic Mesh-specific) | Agreed required fields; identifier and reference grammar | Illustrative in Customer Accounts / Identity examples |
 | Capability Contract | What can this domain do, with which inputs and dependencies? | — (capability narrative is Mesh-specific); link operations via OpenAPI/AsyncAPI where they exist | Dependency reference; result meaning; inputs | Illustrative (`openRetailAccount`, `verifyCustomerIdentity`) |
+| Consumer dependency | What does this domain require from a provider capability, and which revision does it accept? | — | Directed dependency, required promises, accepted revision and local interpretation. Proposed as a core relationship in the [review draft](definitions/core-draft.md), not as a new mapping language or engine | Illustrative dependency draft in the Customer Accounts example |
 | Interaction Contract | Which APIs, events and commands expose that meaning? | [OpenAPI](https://spec.openapis.org/oas/latest.html) (HTTP); [AsyncAPI](https://www.asyncapi.com/docs/reference/specification/latest) (messages) | Stable `$ref` to published API files; pin spec versions in a later profile | Reference-intended from example interactions |
 | Data Contract | What data product is published, with which semantics and quality? | [DPROD](https://ekgf.org/dprod/) for data-product metadata | How domain, capability and process references attach; quality rules tied to Mesh ids | Illustrative data-product drafts; DPROD conformance not claimed |
-| Business Object Contract | What do key terms mean, and how do they map at the handoff? | — | One worked mapping with two local meanings | Illustrative (`kycCheckResult` ↔ `identityVerified`) |
+| Business Object Contract | What do key terms mean, and how do they map at the handoff? | — | One worked mapping with two local meanings | Illustrative (`kycCheckResult` ↔ `kycCheckCompleted`) |
 | Process Contract | What triggers, outcomes and handoffs cross the boundary? | — | Correlation and abort rules for outcome KPIs | Illustrative open-account process |
 | Agent Contract | What may an AI agent know and do, and where must humans decide? | — | Runtime authorization binding; permission vocabulary | Illustrative onboarding assistant |
 | Outcome measurement (cross-cutting) | How is a visible outcome measured? | [Apache Ossie (incubating)](https://ossie.apache.org/) as candidate exchange for semantic/metric models | Explicit Ossie mapping, version and validation | Named in examples as **candidate** only |
 
-Publication version **0.1.0** labels this concept publication. It is not a schema version and not a per-contract compatibility version.
+Publication version **0.1.0** labels this concept publication. It is not a schema version, not a specification or profile version, and not an accepted provider revision.
 
 ## Domain Manifest
 

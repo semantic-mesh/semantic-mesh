@@ -78,23 +78,23 @@ the lower the risk that its description diverges from reality.
 
 **Definition**
 
-Shared requirements are agreed through federated governance. Existing platform
-capabilities use Domain Contracts to automate the application of shared
-requirements and repeatable integration and provisioning tasks wherever possible.
+Shared requirements are agreed through federated governance. A Domain Contract
+states those requirements so existing platform capabilities can apply them to
+repeatable integration and provisioning tasks where an implementation supports
+the work.
 
 **Explanation**
 
 Shared requirements focus on interoperability, security, ownership and the ability
-to accommodate change. Templates, profiles and automated checks make these
-requirements reusable across existing tools, without requiring a separate
-Semantic Mesh platform.
+to accommodate change. Templates and profiles can carry those requirements into
+tools the enterprise already runs, without a separate Semantic Mesh platform.
 
-For a supported AI-agent declaration, this can include validation, deployment,
-registration and connection to permitted services, given the required
-implementation, runtime integration and authorization. The contract describes
-the intended behavior and constraints; platform capabilities carry out the
-supported operations. Manual governance is reserved for substantive business
-conflicts and high risks.
+Where an implementation supports an AI-agent declaration, that implementation
+can validate, deploy, register and connect permitted services. The contract
+states the intended behavior, the constraints and the point of authorized
+control. Permission to execute is granted by the implementation's authorization.
+Manual governance remains the path for substantive business conflicts and high
+risks.
 
 ## Principle 7: The mesh grows through measurable value
 

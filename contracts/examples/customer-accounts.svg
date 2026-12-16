@@ -1,53 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520" role="img" aria-labelledby="customer-accounts-title customer-accounts-desc">
-  <title id="customer-accounts-title">Customer Accounts and Identity KYC handoff with mapping</title>
-  <desc id="customer-accounts-desc">Customer Accounts and Identity sit side by side. Customer Accounts requests a KYC check and receives identityVerified. An explicit anti-corruption mapping yields kycCheckResult for the account decision owned by Customer Accounts. Dependency uses Identity publication 0.1.0.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="920" viewBox="0 0 720 920" role="img" aria-labelledby="customer-accounts-title customer-accounts-desc">
+  <title id="customer-accounts-title">Customer Accounts depends on Identity, then decides locally</title>
+  <desc id="customer-accounts-desc">Identity completes kycCheckCompleted with status verified, rejected or inconclusive. Customer Accounts requests that check and reads the result as kycCheckResult. It then makes a local account decision. accountOpened is only the successful outcome of that decision. The relationship is a consumer dependency on Identity.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#b5f36c"/></marker>
-    <marker id="arrow-back" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 10 0 L 0 5 L 10 10 Z" fill="#afb7ac"/></marker>
+    <marker id="handoff-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#b5f36c"/></marker>
   </defs>
-  <rect width="720" height="520" rx="14" fill="#101211"/>
+  <rect width="720" height="920" rx="14" fill="#101211"/>
   <g font-family="Arial, Helvetica, sans-serif">
-    <text x="48" y="42" fill="#b5f36c" font-size="20" letter-spacing="2">RETAIL BANKING</text>
-    <text x="48" y="78" fill="#f0f3e9" font-size="28">Two domains. One handoff.</text>
-    <rect x="28" y="108" width="278" height="250" rx="28" fill="#181c19" stroke="#b5f36c" stroke-width="3"/>
-    <rect x="414" y="108" width="278" height="250" rx="28" fill="#181c19" stroke="#414a42" stroke-width="2"/>
-    <rect x="67" y="176" width="200" height="84" rx="16" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
-    <rect x="453" y="176" width="200" height="84" rx="16" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
-    <g fill="#b5f36c" font-size="14" letter-spacing="1.5" text-anchor="middle">
-      <text x="167" y="144">BOUNDED CONTEXT</text>
-      <text x="553" y="144">BOUNDED CONTEXT</text>
+    <text x="36" y="44" fill="#b5f36c" font-size="18" letter-spacing="1.6">RETAIL BANKING</text>
+    <text x="36" y="84" fill="#f0f3e9" font-size="28">Evidence, then a local decision.</text>
+    <rect x="28" y="112" width="664" height="236" rx="20" fill="#181c19" stroke="#afb7ac" stroke-width="2"/>
+    <text x="360" y="148" fill="#c5d4b8" font-size="16" letter-spacing="1.4" text-anchor="middle">IDENTITY</text>
+    <text x="360" y="188" fill="#f0f3e9" font-size="28" font-weight="700" text-anchor="middle">Know your customer</text>
+    <text x="360" y="222" fill="#afb7ac" font-size="20" text-anchor="middle">verifyCustomerIdentity</text>
+    <text x="360" y="268" fill="#f0f3e9" font-size="28" text-anchor="middle">kycCheckCompleted</text>
+    <g fill="#f0f3e9" font-size="22" text-anchor="middle">
+      <text x="180" y="312">verified</text>
+      <text x="360" y="312">rejected</text>
+      <text x="540" y="312">inconclusive</text>
     </g>
-    <g fill="#b5f36c" font-size="13" letter-spacing="1.5" text-anchor="middle">
-      <text x="167" y="210">PURPOSE</text>
-      <text x="553" y="210">PURPOSE</text>
+    <text x="36" y="392" fill="#f0f3e9" font-size="22">requestKycCheck</text>
+    <path d="M 310 384 H 680" fill="none" stroke="#b5f36c" stroke-width="3" marker-end="url(#handoff-arrow)"/>
+    <text x="36" y="444" fill="#f0f3e9" font-size="22">kycCheckCompleted</text>
+    <path d="M 680 436 H 340" fill="none" stroke="#b5f36c" stroke-width="3" marker-end="url(#handoff-arrow)"/>
+    <rect x="28" y="476" width="664" height="352" rx="20" fill="#181c19" stroke="#b5f36c" stroke-width="3"/>
+    <text x="360" y="516" fill="#b5f36c" font-size="16" letter-spacing="1.4" text-anchor="middle">CUSTOMER ACCOUNTS</text>
+    <text x="360" y="556" fill="#f0f3e9" font-size="26" font-weight="700" text-anchor="middle">Retail current accounts</text>
+    <text x="360" y="590" fill="#afb7ac" font-size="20" text-anchor="middle">openRetailAccount</text>
+    <g fill="#101211" stroke="#afb7ac" stroke-width="1.5">
+      <rect x="64" y="612" width="592" height="52" rx="10"/>
+      <rect x="64" y="676" width="592" height="52" rx="10"/>
+      <rect x="64" y="740" width="592" height="52" rx="10"/>
     </g>
-    <g fill="#f0f3e9" font-size="16" text-anchor="middle">
-      <text x="167" y="238">Retail current accounts</text>
-      <text x="553" y="238">Know your customer</text>
+    <g fill="#f0f3e9" font-size="24" text-anchor="middle">
+      <text x="360" y="646">Interpret kycCheckResult</text>
+      <text x="360" y="710">Local account decision</text>
+      <text x="360" y="774">accountOpened</text>
     </g>
-    <g fill="#f0f3e9" font-size="18" font-weight="700" text-anchor="middle">
-      <text x="167" y="298">Customer Accounts</text>
-      <text x="553" y="298">Identity</text>
-    </g>
-    <g fill="#afb7ac" font-size="14" text-anchor="middle">
-      <text x="167" y="324">openRetailAccount</text>
-      <text x="553" y="324">verifyCustomerIdentity</text>
-    </g>
-    <path d="M 314 200 L 406 200" stroke="#b5f36c" stroke-width="2.5" marker-end="url(#arrow)"/>
-    <path d="M 406 248 L 314 248" stroke="#afb7ac" stroke-width="2.5" marker-end="url(#arrow)"/>
-    <text x="360" y="188" fill="#f0f3e9" font-size="12" text-anchor="middle">requestKycCheck →</text>
-    <text x="360" y="270" fill="#f0f3e9" font-size="12" text-anchor="middle">← identityVerified</text>
-    <text x="167" y="348" fill="#b5f36c" font-size="12" text-anchor="middle">kycCheckResult → accountOpened</text>
-    <text x="360" y="318" fill="#afb7ac" font-size="11" text-anchor="middle">explicit mapping</text>
-    <text x="360" y="334" fill="#afb7ac" font-size="11" text-anchor="middle">(anti-corruption)</text>
-    <g fill="#101211" stroke="#414a42" stroke-width="1.5">
-      <rect x="48" y="378" width="14" height="14" rx="2"/>
-      <rect x="220" y="378" width="14" height="14" rx="2" stroke="#b5f36c"/>
-    </g>
-    <text x="70" y="390" fill="#afb7ac" font-size="13">Identity (muted stroke)</text>
-    <text x="242" y="390" fill="#afb7ac" font-size="13">Customer Accounts (green stroke)</text>
-    <text x="48" y="430" fill="#f0f3e9" font-size="16">Account decision stays with Customer Accounts.</text>
-    <text x="48" y="460" fill="#afb7ac" font-size="14">Dependency on Identity publication 0.1.0 · rejected / inconclusive stay in YAML.</text>
-    <text x="48" y="490" fill="#afb7ac" font-size="14">Illustrative domain boundary.</text>
+    <text x="36" y="868" fill="#f0f3e9" font-size="20">Consumer dependency on Identity.</text>
+    <text x="36" y="898" fill="#afb7ac" font-size="18">Identity owns the result. Customer Accounts owns the decision.</text>
   </g>
 </svg>

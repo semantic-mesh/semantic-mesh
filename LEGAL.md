@@ -8,7 +8,7 @@ Weildestädter Str. 10
 
 75395 Ostelsheim, Germany
 
-Email: [azmir.abdi@gmx.de](mailto:azmir.abdi@gmx.de)
+Email: [contact@semanticmesh.io](mailto:contact@semanticmesh.io)
 
 The licenses of the project's content and software are described separately in
 [Licensing](LICENSING.md).

@@ -7,8 +7,8 @@ Status: founding governance.
 The initial maintainer is [Azmir Abdi (@azmirabdi)](https://github.com/azmirabdi).
 Contributors can propose changes without membership in the GitHub organization.
 Maintainers review changes, manage releases and explain decisions publicly.
-This project does not currently claim foundation governance, multi-vendor control
-or standards-body status.
+During this founding phase, that review and the recorded decision are the
+governance process.
 
 ## Decisions
 
@@ -22,7 +22,7 @@ a new RFC with new evidence or a concrete alternative.
 During the single-maintainer phase the maintainer can merge their own reviewed
 pull request after recording checks. Once a second active maintainer is appointed,
 the project will propose independent review requirements and update branch rules.
-No document in this repository claims that a GitHub protection rule is enabled.
+The record of each merge is the pull request and the checks named there.
 
 ## Maintainer changes and conflicts
 
@@ -34,8 +34,8 @@ review is unavailable, record that limitation explicitly.
 
 ## Releases
 
-Publication version labels this concept publication. It is not a schema version
-and not a per-contract compatibility version. Draft examples do not establish
-compatibility promises. A specification release requires documented scope,
+Publication version labels this concept publication. It is not a schema version,
+not a specification or profile version, and not an accepted revision of a
+provider artifact. Draft examples do not establish compatibility promises. A specification release requires documented scope,
 versioning rules, examples and executable conformance checks. Governance
 changes follow this same public RFC process.
