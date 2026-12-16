@@ -36,20 +36,27 @@ agent-facing services.
 
 ## How domains talk
 
-Domains collaborate at their boundaries. They do not share a single
-enterprise-wide domain model or technology stack. A Domain Contract makes the
-published meaning of a boundary explicit: who owns the domain, how to reach it,
-what it can do, the visible outcomes it delivers, and how others interact
-with it. Tools and agents can read that contract as one description.
-A business call and its result are separate exchanges. In the enterprise,
-platform integration tools, governance tools, other domains and AI agents
-can read the contract or take part in the exchange. A single port is not
-reserved for one of them.
+Domains collaborate through published contracts, capability interactions and
+data products. A Domain Contract describes who owns a boundary, what the
+domain offers and how others can use it. Tools and agents can read this
+description to understand the published context.
 
-![One bounded context publishes a contract: owner, contact, outcomes, capabilities and interactions. Tools and agents read that description as a whole. A consuming domain sends a business call and receives a result on separate, labelled arrows.](how-domains-talk.svg)
+A consuming domain calls a provider's capability and receives a business
+result. The consumer owns its interpretation of that result and any decision
+that follows.
 
-The contract metadata can be read as a whole. The business call and the
-result are directed exchanges with their own labels.
+A domain can also report its own KPIs as a data product described by a Data
+Contract. The domain owns the metric definitions and the observations it
+publishes. The contract describes their meaning, structure, quality and
+access; the domain's implementation measures, calculates and makes the data
+available. Other domains, analytics tools and governance tools can use those
+observations in their own context.
+
+Platform integration tools, governance tools, other domains and AI agents can
+read the published description or take part in a capability exchange. The same
+party can take more than one of these roles.
+
+![A publishing domain makes contract metadata available to tools and agents. A consuming domain sends a capability call to the provider and receives a business result. The publishing domain also makes its own KPI observations available to KPI consumers through a data product described by a Data Contract.](how-domains-talk.svg)
 
 Semantic Mesh sits at those boundaries. Existing systems remain inside the
 domain. An adapter at the boundary exposes the contracted meaning from
@@ -84,11 +91,10 @@ contracts that describe that boundary:
 - **Agent Contract** — purpose, knowledge, actions, permissions and human
   control points.
 
-![The Domain Manifest is a root document listing purpose, owner and contact, with arrows that reference optional modules: Capability, Interaction, Data, Business Object, Process and Agent contracts. A publication note names publication 0.1.0 and is not a conformance mark.](domain-contract.svg)
+![The Domain Manifest identifies the domain and references optional modules: Capability, Interaction, Data, Business Object, Process and Agent contracts. Dashed boxes denote those references. A publication note names publication 0.1.0 and is not a conformance mark.](domain-contract.svg)
 
-The root references those modules. It does not contain a second copy of
-itself. Publication 0.1.0 names this publication. It does not validate the
-contract.
+One Domain Manifest identifies the domain and references its optional contract
+modules.
 
 Working assumption for this publication: the Domain Contract is a root
 manifest that references optional modules. Adopt the modules that solve a
@@ -105,7 +111,7 @@ interoperable tooling. Existing integration and governance platforms can
 provide adapters; adoption builds on established systems. Existing API,
 event and data contracts can be referenced rather than duplicated.
 
-![Interior systems sit inside a bounded context. An adapter is drawn on the boundary. One contract surface beside it groups owner and contact as responsibility, and outcomes, capabilities and interactions as published interfaces.](existing-it.svg)
+![Interior systems sit inside a bounded context. An adapter is drawn on the boundary. One contract surface groups owner and contact as responsibility, and outcomes, capabilities and interactions as published interfaces.](existing-it.svg)
 
 The figure is one possible implementation pattern. A shared system can serve
 more than one domain. The domain that publishes the contract remains

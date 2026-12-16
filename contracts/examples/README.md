@@ -11,7 +11,7 @@ Opening an account depends on Identity, which owns customer identity and KYC.
 Each domain keeps its own ubiquitous language. Semantic Mesh sits at the
 handoff between them.
 
-![Customer Accounts and Identity as two bounded contexts. Customer Accounts requests a KYC check and receives kycCheckCompleted, which may be verified, rejected or inconclusive. Customer Accounts interprets that evidence as kycCheckResult, makes a local account decision, and publishes accountOpened only when that decision opens the account.](customer-accounts.svg)
+![Customer Accounts sends requestKycCheck to Identity. Identity returns kycCheckCompleted, which may be verified, rejected or inconclusive. Customer Accounts interprets that evidence as kycCheckResult, makes a local account decision, and publishes accountOpened only when that decision opens the account.](customer-accounts.svg)
 
 Identity publishes `kycCheckCompleted` with the statuses `verified`, `rejected` and `inconclusive`. Customer Accounts asks for that check, reads the evidence as `kycCheckResult`, and then makes a local account decision. `accountOpened` follows only when that decision opens the account. Other outcomes stay with Customer Accounts. The figure shows a consumer dependency on Identity.
 
@@ -28,11 +28,17 @@ part of the next shared-profile work.
 
 Before the account is opened, Customer Accounts needs a KYC result from
 Identity. Identity owns the `verifyCustomerIdentity` capability. Time to
-verify measures the elapsed time from `kycRequested` to `kycCheckCompleted`.
-A completed check includes `rejected` and `inconclusive`. The measurement
-records time to completion; successful verification is a separate question.
-Treatment of open or abandoned checks remains an explicit question for a
-later measurement profile.
+complete KYC check measures the elapsed time from `kycRequested` to
+`kycCheckCompleted`. A completed check includes `rejected` and `inconclusive`.
+The measurement records time to completion; successful verification is a
+separate question. Treatment of open or abandoned checks remains an explicit
+question for a later measurement profile.
+
+Customer Accounts owns the definition of Time to open; Identity owns the
+definition of Time to complete KYC check. Each domain can publish observations
+for its metric through a data product described by its Data Contract. The
+example currently describes the source events and candidate measurements; the
+reporting representation is part of the future measurement profile.
 
 `kycCheckCompleted` is a result supplied by Identity. It can be `verified`,
 `rejected` or `inconclusive`. None of those statuses opens an account or

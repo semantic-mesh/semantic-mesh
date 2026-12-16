@@ -143,7 +143,11 @@ profile has been selected or that conformance has been shown.
 **Relationships.** The interaction points at one capability and one result
 definition. The capability remains the authority for what the offering
 means. The interaction is the authority for which operation or message
-exposes it, once that split is accepted.
+exposes it, once that split is accepted. The current example uses
+`requestKycCheck`, `kycRequested` and `kycCheckCompleted` for different
+request and result roles. Which references carry input, result, or both is
+an [open review decision](#open-review-decisions). Cardinality and transport
+for those roles stay with the other open profile choices.
 
 **Responsibility.** The providing domain owns the interaction it publishes.
 Calling the interaction, and authorizing the call, are implementation
@@ -180,8 +184,9 @@ general mapping language and not an engine.
 
 **Responsibility.** The consumer owns the dependency, the acceptance
 decision and the local interpretation. The provider owns the promises in
-the revision it publishes. Changing a required promise is a consumer
-decision and has to be explicit.
+each revision it publishes. The consumer owns its requirements and the
+revisions it accepts. Changes to the consumer's requirements must be
+explicit.
 
 **Counterexample.** The consumer keeps a dependency it previously accepted,
 the provider publishes a new revision that drops a required check, and the
@@ -302,6 +307,7 @@ them. The example stays exploratory at each point.
 | Provider and consumer use the same three status values, `verified`, `rejected` and `inconclusive`. | Which local meaning and which local consequence does Customer Accounts own? Identical values are not that explanation. |
 | The root manifests repeat declarations that also appear in the modules. | Which source is authoritative, and which statements are derived summaries? |
 | `applicant_ref` is used to correlate a KYC result with an application. | How are several applications, and repeated check attempts for the same applicant, distinguished? |
+| The interaction definition refers to a carried result, while `requestKycCheck`, `kycRequested` and `kycCheckCompleted` serve different request and result roles. | Which interaction references carry input, result, or both, and how should their roles and directions be represented in the first profile? |
 
 ## Illustrative conformance case
 
@@ -342,9 +348,12 @@ Expected reading under the proposed rules:
 - Those are two findings. One acceptance flag does not remove the missing
   promise.
 
-The missing promise is restored only if the provider offers it again, the
-consumer explicitly changes its requirement, or another suitable source
-supplies the missing evidence.
+The dependency can be satisfied by restoring the provider promise,
+explicitly revising the consumer requirement, or obtaining the required
+evidence through another suitable dependency. Any alternative dependency
+must be explicitly reflected in the consumer's dependency model. The
+resulting requirements must be met and the relevant provider revisions
+accepted.
 
 | Case | Expected classification in the proposed profile |
 | --- | --- |

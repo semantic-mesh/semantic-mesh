@@ -86,9 +86,8 @@ technical details of your message are processed to respond to your inquiry.
 Email is handled through the project's mailbox at contact@semanticmesh.io,
 hosted with Migadu. The legal basis is
 Article 6(1)(f) GDPR, based on the legitimate interest in handling correspondence
-about the initiative. Migadu's
-[privacy policy](https://www.migadu.com/privacy/) is the provider's notice.
-The operator's account of this processing is the text in this section.
+about the initiative. Further information about the email provider is
+available in [Migadu's privacy policy](https://www.migadu.com/privacy/).
 
 Correspondence is retained until the inquiry and related follow-up are resolved,
 and longer only where required by law or needed to establish, exercise or defend

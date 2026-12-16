@@ -41,7 +41,7 @@ Four labels stay distinct:
 | Capability Contract | What can this domain do, with which inputs and dependencies? | — (capability narrative is Mesh-specific); link operations via OpenAPI/AsyncAPI where they exist | Dependency reference; result meaning; inputs | Illustrative (`openRetailAccount`, `verifyCustomerIdentity`) |
 | Consumer dependency | What does this domain require from a provider capability, and which revision does it accept? | — | Directed dependency, required promises, accepted revision and local interpretation. Proposed as a core relationship in the [review draft](definitions/core-draft.md), not as a new mapping language or engine | Illustrative dependency draft in the Customer Accounts example |
 | Interaction Contract | Which APIs, events and commands expose that meaning? | [OpenAPI](https://spec.openapis.org/oas/latest.html) (HTTP); [AsyncAPI](https://www.asyncapi.com/docs/reference/specification/latest) (messages) | Stable `$ref` to published API files; pin spec versions in a later profile | Reference-intended from example interactions |
-| Data Contract | What data product is published, with which semantics and quality? | [DPROD](https://ekgf.org/dprod/) for data-product metadata | How domain, capability and process references attach; quality rules tied to Mesh ids | Illustrative data-product drafts; DPROD conformance not claimed |
+| Data Contract | What data does the domain publish, including its own KPI observations, with which meaning, ownership and quality commitments? | [DPROD](https://ekgf.org/dprod/) for data-product metadata | How domain, capability and process references attach; quality rules tied to Mesh ids | Illustrative data-product drafts; DPROD conformance not claimed |
 | Business Object Contract | What do key terms mean, and how do they map at the handoff? | — | One worked mapping with two local meanings | Illustrative (`kycCheckResult` ↔ `kycCheckCompleted`) |
 | Process Contract | What triggers, outcomes and handoffs cross the boundary? | — | Correlation and abort rules for outcome KPIs | Illustrative open-account process |
 | Agent Contract | What may an AI agent know and do, and where must humans decide? | — | Runtime authorization binding; permission vocabulary | Illustrative onboarding assistant |
@@ -69,7 +69,16 @@ APIs, events and commands linked to their business meaning.
 
 ## Data Contract
 
-Structure, semantics, quality and ownership of a data product.
+A Data Contract describes a domain's published data product: its structure,
+meaning, ownership, quality commitments and access. A data product can
+include business facts or the domain's own KPI observations. For KPI
+reporting, consumers need to identify the metric definition and the
+measurement context behind each value.
+
+The current examples describe source events and candidate measurements. A
+KPI reporting profile remains to be agreed, including definition references,
+units, population, observation or reporting period, aggregation where
+applicable, and data-quality expectations.
 
 ## Process Contract
 

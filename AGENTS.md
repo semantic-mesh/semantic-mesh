@@ -19,9 +19,11 @@ requests in a public repository are also public; they are not private workspaces
 - Do not invent or import unreviewed concepts, terminology, contract types or
   claims to fill gaps. Ask for the authoritative source when meaning is unclear.
 - Discuss proposals in GitHub issues and pull requests. Merge reviewed outcomes,
-  not transcripts, exploratory drafts or abandoned alternatives. If the existing
-  RFC process is used, only the reviewed publication-ready decision belongs on
-  `main`; keep discussion and draft iterations in the issue or pull request.
+  not transcripts or abandoned alternatives. Clearly marked standard and contract
+  review drafts, and publication-ready RFC proposals, may be published as
+  proposals. They remain proposals until the applicable process records a
+  decision. Publishing a draft does not record acceptance. Discussion that is
+  not the proposal itself stays in the issue or pull request.
 - Exclude confidential information, internal source locations, credentials,
   customer material and personal data. Use fictional contract examples.
 - Review every changed file for publication suitability, including files outside
@@ -30,11 +32,12 @@ requests in a public repository are also public; they are not private workspaces
 
 ## Intended website content
 
-The public subject matter of semanticmesh.io is limited to the abstract Semantic
-Mesh architecture idea, its principles, and contract YAML with concrete examples.
+The public initiative is the development of a technology-neutral contract
+standard. The publication includes the architecture, the principles, the
+core-definition review draft and illustrative contract examples.
 Keep necessary navigation, contribution and licensing information concise.
-Do not expand the site into demo applications, implementation prescriptions,
-speculative concepts or a separate formal specification portal.
+Do not expand the site into demo applications, a runtime, implementation
+prescriptions or a separate formal specification portal.
 
 ### Principles
 
@@ -55,6 +58,11 @@ review of their semantic effect, even when the wording change appears small.
 Show actual contract YAML and its examples directly on the website. Do not
 substitute a speculative specification or a list of proposed fields for those
 artifacts. Do not invent contract YAML before its content has been agreed.
+
+Conceptual review definitions in Markdown and canonical YAML examples are
+different artifacts. The published core-definition review draft is a Markdown
+proposal for discussion. Do not rewrite that draft into an invented schema, and
+do not remove it because an older instruction spoke only of YAML examples.
 
 Keep machine-readable contract definitions and example files separate from
 explanatory prose. Any future specification or validation artifacts must also
@@ -80,9 +88,10 @@ pass the documented build and static-site checks.
 The repository is a publication that readers can navigate directly on GitHub.
 Its root README must introduce Semantic Mesh and lead to the architecture,
 principles and contracts in the same conceptual order as the homepage. Put
-website development instructions in `website/README.md`, linked secondarily from
-the root README. Do not make installing development tools a prerequisite for
-reading or reviewing the initiative.
+website development instructions in `website/README.md`. Link them from
+Contribute technically on the Participate page. An additional link from the
+homepage is not required. Do not make installing development tools a
+prerequisite for reading or reviewing the initiative.
 
 Use ordinary GitHub-readable Markdown as the canonical source for explanatory
 pages and principle definitions and explanations. Keep contract definitions and

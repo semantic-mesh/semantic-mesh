@@ -25,7 +25,7 @@ steps:
       decide the account.
   - id: decide-account
     owner: customer-accounts
-    decision: accountOpened or application rejected
+    description: Customer Accounts evaluates the application under its account policy.
   - id: publish-opened
     interaction: accountOpened
     owner: customer-accounts

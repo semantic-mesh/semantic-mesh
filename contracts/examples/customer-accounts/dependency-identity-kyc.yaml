@@ -19,7 +19,7 @@ result_in_consumer:
     accountOpened and does not authorize opening the account.
   maps_from: identity.kycCheckCompleted
   decision_owner: customer-accounts
-  decision: accountOpened
+  successful_outcome: accountOpened
 mapping:
   owned_by: customer-accounts
   layer: anti-corruption
