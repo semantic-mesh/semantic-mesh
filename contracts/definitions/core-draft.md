@@ -1,14 +1,19 @@
 # Core contract definitions — review draft
 
+Status: review draft — detailed maintainer review pending.
+
+The proposed definitions and rules are available for discussion. Detailed
+semantic review by the maintainer is pending. This document has not been
+accepted as a Semantic Mesh specification or profile.
+
 This document proposes the minimum concepts and rules for the first
 Semantic Mesh profile. The exchange format, validation rules and
 compatibility policy are under review.
 
-Status: review draft. It is a proposal for discussion. It is not an
-approved profile, a certification, or a claim that independent
-implementations already interoperate. Publication version 0.1.0 labels
-the concept publication that contains this draft. It is not a profile
-version and not a provider revision.
+It is not a certification or a claim that independent implementations
+already interoperate. Publication version 0.1.0 labels the concept
+publication that contains this draft. It is not a profile version and not
+a provider revision.
 
 Review follows the [RFC process](../../rfcs/README.md). Publishing this
 file does not record acceptance. The

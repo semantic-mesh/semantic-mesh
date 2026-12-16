@@ -78,6 +78,15 @@ corrections, and explain their effect in the pull request. Follow the existing
 contribution and governance process alongside these publication constraints.
 Do not infer public approval from the mere presence of a file in this repository.
 
+## Commit and pull-request authorship
+
+Commit and pull-request authorship identifies the people responsible for a
+contribution. Do not add AI-tool co-author trailers, promotional footers or
+tool badges to new commit messages or pull-request descriptions. Preserve
+real human co-authorship and required third-party attribution. Record review
+and acceptance only when they have actually occurred. DCO certifications must
+come from the responsible person.
+
 Keep source content separate from presentation so that reviewers can assess
 wording and YAML without unrelated layout changes. Preserve unrelated work in
 progress. Run the checks appropriate to the files changed; website changes must

@@ -45,6 +45,9 @@ outbound. Contributors retain copyright and confirm that they have the rights
 needed to submit the contribution, including any required employer permission.
 No copyright assignment is required. Follow the [contribution and DCO process](CONTRIBUTING.md#developer-certificate-of-origin).
 
+Contributions before the consolidated baseline remain recorded in the
+[archived development history](https://github.com/semantic-mesh/semantic-mesh/tree/archive/source-before-consolidation-20261216T164904Z).
+
 The [DCO 1.1](DCO) certifies contribution provenance; it is not the material's
 license and does not replace the license grants above.
 

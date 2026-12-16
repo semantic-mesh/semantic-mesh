@@ -19,10 +19,13 @@ that exposes a capability, and consumer dependencies. Process, agent,
 data-product and outcome-measurement profiles, and a full business-object
 catalogue, stay exploratory examples outside that minimum.
 
-The [core-definition review draft](definitions/core-draft.md) proposes the
-concepts, relationships and conformance expectations for that pass. The
-exchange format, validation rules and compatibility policy are under review.
-A validator, a registry and a runtime remain future implementation work.
+[Read the full core-definition review draft on GitHub.](definitions/core-draft.md)
+It proposes the concepts, relationships and conformance expectations for
+that pass. The exchange format, validation rules and compatibility policy
+are under review. A validator, a registry and a runtime remain future
+implementation work.
+
+Detailed maintainer review pending.
 
 Four labels stay distinct:
 
@@ -35,17 +38,17 @@ Four labels stay distinct:
 
 ## Modules at a glance
 
-| Module | Business question | Existing specification | Open additional need | Status |
+| Module | Business question | Existing specification | Open additional need | Status / Example |
 |---|---|---|---|---|
-| Domain Manifest | Who owns this boundary, what is it for, and which contracts compose it? | — (packaging is Semantic Mesh-specific) | Agreed required fields; identifier and reference grammar | Illustrative in Customer Accounts / Identity examples |
-| Capability Contract | What can this domain do, with which inputs and dependencies? | — (capability narrative is Mesh-specific); link operations via OpenAPI/AsyncAPI where they exist | Dependency reference; result meaning; inputs | Illustrative (`openRetailAccount`, `verifyCustomerIdentity`) |
-| Consumer dependency | What does this domain require from a provider capability, and which revision does it accept? | — | Directed dependency, required promises, accepted revision and local interpretation. Proposed as a core relationship in the [review draft](definitions/core-draft.md), not as a new mapping language or engine | Illustrative dependency draft in the Customer Accounts example |
-| Interaction Contract | Which APIs, events and commands expose that meaning? | [OpenAPI](https://spec.openapis.org/oas/latest.html) (HTTP); [AsyncAPI](https://www.asyncapi.com/docs/reference/specification/latest) (messages) | Stable `$ref` to published API files; pin spec versions in a later profile | Reference-intended from example interactions |
-| Data Contract | What data does the domain publish, including its own KPI observations, with which meaning, ownership and quality commitments? | [DPROD](https://ekgf.org/dprod/) for data-product metadata | How domain, capability and process references attach; quality rules tied to Mesh ids | Illustrative data-product drafts; DPROD conformance not claimed |
-| Business Object Contract | What do key terms mean, and how do they map at the handoff? | — | One worked mapping with two local meanings | Illustrative (`kycCheckResult` ↔ `kycCheckCompleted`) |
-| Process Contract | What triggers, outcomes and handoffs cross the boundary? | — | Correlation and abort rules for outcome KPIs | Illustrative open-account process |
-| Agent Contract | What may an AI agent know and do, and where must humans decide? | — | Runtime authorization binding; permission vocabulary | Illustrative onboarding assistant |
-| Outcome measurement (cross-cutting) | How is a visible outcome measured? | [Apache Ossie (incubating)](https://ossie.apache.org/) as candidate exchange for semantic/metric models | Explicit Ossie mapping, version and validation | Named in examples as **candidate** only |
+| Domain Manifest | Who owns this boundary, what is it for, and which contracts compose it? | — (packaging is Semantic Mesh-specific) | Agreed required fields; identifier and reference grammar | Illustrative in the [Customer Accounts](examples/README.md#customer-accounts) / [Identity](examples/README.md#identity) examples |
+| Capability Contract | What can this domain do, with which inputs and dependencies? | — (capability narrative is Mesh-specific); link operations via OpenAPI/AsyncAPI where they exist | Dependency reference; result meaning; inputs | Illustrative ([openRetailAccount](examples/README.md#capability), [verifyCustomerIdentity](examples/README.md#capability-1)) |
+| Consumer dependency | What does this domain require from a provider capability, and which revision does it accept? | — | Directed dependency, required promises, accepted revision and local interpretation. Proposed as a core relationship in the [Core review draft on GitHub](definitions/core-draft.md), not as a new mapping language or engine | Illustrative dependency draft: [Customer Accounts depends on Identity](examples/README.md#how-the-domains-connect) |
+| Interaction Contract | Which APIs, events and commands expose that meaning? | [OpenAPI](https://spec.openapis.org/oas/latest.html) (HTTP); [AsyncAPI](https://www.asyncapi.com/docs/reference/specification/latest) (messages) | Stable `$ref` to published API files; pin spec versions in a later profile | Reference-intended from [Account events and KYC request](examples/README.md#interaction) and [Identity KYC events](examples/README.md#interaction-1) |
+| Data Contract | What data does the domain publish, including its own KPI observations, with which meaning, ownership and quality commitments? | [DPROD](https://ekgf.org/dprod/) for data-product metadata | How domain, capability and process references attach; quality rules tied to Mesh ids | Illustrative [Retail account applications](examples/README.md#data-product) and [KYC results](examples/README.md#data-product-1); DPROD conformance not claimed |
+| Business Object Contract | What do key terms mean, and how do they map at the handoff? | — | One worked mapping with two local meanings | Illustrative [Retail account business objects](examples/README.md#business-object) (`kycCheckResult` ↔ `kycCheckCompleted`) |
+| Process Contract | What triggers, outcomes and handoffs cross the boundary? | — | Correlation and abort rules for outcome KPIs | Illustrative [Open retail account process](examples/README.md#process) |
+| Agent Contract | What may an AI agent know and do, and where must humans decide? | — | Runtime authorization binding; permission vocabulary | Illustrative [Onboarding assistant](examples/README.md#agent) |
+| Outcome measurement (cross-cutting) | How is a visible outcome measured? | [Apache Ossie (incubating)](https://ossie.apache.org/) as candidate exchange for semantic/metric models | Explicit Ossie mapping, version and validation | Named in examples as **candidate** only: [Time to open in the Data Contract example](examples/README.md#data-product); [Time to complete KYC check in the Data Contract example](examples/README.md#data-product-1) |
 
 Publication version **0.1.0** labels this concept publication. It is not a schema version, not a specification or profile version, and not an accepted provider revision.
 
@@ -55,17 +58,35 @@ A Domain Manifest connects a domain's purpose, bounded context, owner, version
 and contract references. Example `owner` values such as `user:…` are
 illustrative reachability tokens, not a complete ownership model.
 
+[Customer Accounts manifest](examples/README.md#customer-accounts).
+For comparison, [Identity manifest](examples/README.md#identity).
+
 ## Business Object Contract
 
 Meaning, identity, states and mappings within a bounded context.
+
+[Retail account business objects](examples/README.md#business-object).
 
 ## Capability Contract
 
 What the domain can do, with inputs and dependencies.
 
+[openRetailAccount](examples/README.md#capability).
+Provider example: [verifyCustomerIdentity](examples/README.md#capability-1).
+
+## Consumer dependency
+
+What this domain requires from a provider capability, and which revision it
+accepts.
+
+[Customer Accounts depends on Identity](examples/README.md#how-the-domains-connect).
+
 ## Interaction Contract
 
 APIs, events and commands linked to their business meaning.
+
+[Account events and KYC request](examples/README.md#interaction).
+Provider example: [Identity KYC events](examples/README.md#interaction-1).
 
 ## Data Contract
 
@@ -80,17 +101,35 @@ KPI reporting profile remains to be agreed, including definition references,
 units, population, observation or reporting period, aggregation where
 applicable, and data-quality expectations.
 
+[Retail account applications](examples/README.md#data-product).
+Provider example: [KYC results](examples/README.md#data-product-1).
+
+## Outcome measurement
+
+A visible outcome is measured in the domain's Data Contract. The current
+examples describe those measurements as candidates.
+
+[Time to open in the Data Contract example](examples/README.md#data-product).
+Provider example: [Time to complete KYC check in the Data Contract example](examples/README.md#data-product-1).
+
 ## Process Contract
 
 Triggers, outcomes and handoffs across domain boundaries.
+
+[Open retail account process](examples/README.md#process).
 
 ## Agent Contract
 
 Purpose, knowledge, actions, permissions and human control points.
 
+[Onboarding assistant](examples/README.md#agent).
+
 ## Sources
 
-- [Definitions](definitions/README.md): canonical contract YAML when approved.
+- [Definitions](definitions/README.md): index for this directory, including
+  the [Core review draft on GitHub](definitions/core-draft.md), the conceptual
+  review draft for discussion. A file in that directory is an approved
+  definition only after the RFC process records that decision.
 - [Examples](examples/README.md): the Customer Accounts example, maintained
   separately from these descriptions.
 

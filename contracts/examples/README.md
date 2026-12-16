@@ -73,7 +73,7 @@ specific provider revision. An unchanged payload structure does not
 establish that the consumer's requirements are still met.
 
 Questions this example leaves open are listed for review in the
-[core-definition review draft](../definitions/core-draft.md#open-review-decisions).
+[full core-definition review draft on GitHub](../definitions/core-draft.md#open-review-decisions).
 The example stays exploratory at those points.
 
 ## Customer Accounts

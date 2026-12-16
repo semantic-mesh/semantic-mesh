@@ -65,6 +65,13 @@ Opening an issue or joining a discussion does not require a DCO sign-off.
 Website local development instructions live in
 [website/README.md](website/README.md).
 
+### Authorship and responsibility
+
+Semantic Mesh is a human-led initiative. Contributors are responsible for
+the material they submit. Maintainers are responsible for publication
+decisions and for recording the review and acceptance of proposals.
+Drafts are identified by their current review status.
+
 ### Developer Certificate of Origin
 
 New contribution commits must carry a sign-off certifying the
