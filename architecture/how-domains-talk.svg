@@ -1,41 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="940" viewBox="0 0 440 940" role="img" aria-labelledby="how-domains-talk-title how-domains-talk-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="710" viewBox="0 0 720 710" role="img" aria-labelledby="how-domains-talk-title how-domains-talk-desc">
   <title id="how-domains-talk-title">Domain contracts, capability interactions and KPI reporting</title>
   <desc id="how-domains-talk-desc">A publishing domain makes contract metadata available to tools and agents. A consuming domain sends a capability call to the provider and receives a business result. The publishing domain also makes its own KPI observations available to KPI consumers through a data product described by a Data Contract.</desc>
   <defs>
     <marker id="talk-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#b5f36c"/></marker>
   </defs>
-  <rect width="440" height="940" rx="14" fill="#101211"/>
+  <rect width="720" height="710" rx="14" fill="#101211"/>
   <g font-family="Arial, Helvetica, sans-serif">
-    <text x="20" y="34" fill="#b5f36c" font-size="16" letter-spacing="1.2">HOW DOMAINS TALK</text>
-    <text x="20" y="64" fill="#f0f3e9" font-size="20">Contracts, calls, results, KPI values</text>
-    <text x="40" y="98" fill="#b5f36c" font-size="18">Publishing domain</text>
-    <rect x="18" y="112" width="10" height="80" rx="4" fill="#b5f36c"/>
-    <rect x="18" y="348" width="10" height="80" rx="4" fill="#b5f36c"/>
-    <rect x="18" y="628" width="10" height="118" rx="4" fill="#b5f36c"/>
-    <path d="M 23 192 V 348 M 23 428 V 628" fill="none" stroke="#b5f36c" stroke-width="2"/>
-    <rect x="40" y="112" width="380" height="80" rx="12" fill="#181c19" stroke="#b5f36c" stroke-width="2.5"/>
-    <text x="230" y="146" fill="#f0f3e9" font-size="18" text-anchor="middle">Contract description</text>
-    <text x="230" y="172" fill="#afb7ac" font-size="16" text-anchor="middle">Responsibility and modules</text>
-    <rect x="72" y="248" width="348" height="72" rx="12" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
-    <text x="246" y="290" fill="#f0f3e9" font-size="18" text-anchor="middle">Tools and agents</text>
-    <rect x="40" y="348" width="380" height="80" rx="12" fill="#181c19" stroke="#b5f36c" stroke-width="2.5"/>
-    <text x="230" y="382" fill="#f0f3e9" font-size="18" text-anchor="middle">Capability interface</text>
-    <text x="230" y="408" fill="#afb7ac" font-size="16" text-anchor="middle">Offered capability</text>
-    <rect x="72" y="524" width="348" height="72" rx="12" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
-    <text x="246" y="566" fill="#f0f3e9" font-size="18" text-anchor="middle">Consuming domain</text>
-    <rect x="40" y="628" width="380" height="118" rx="12" fill="#181c19" stroke="#b5f36c" stroke-width="2.5"/>
-    <text x="230" y="662" fill="#f0f3e9" font-size="18" text-anchor="middle">KPI data product</text>
-    <text x="230" y="690" fill="#f0f3e9" font-size="16" text-anchor="middle">Measured values</text>
-    <text x="230" y="716" fill="#afb7ac" font-size="16" text-anchor="middle">Described by a Data Contract</text>
-    <rect x="72" y="802" width="348" height="72" rx="12" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
-    <text x="246" y="844" fill="#f0f3e9" font-size="18" text-anchor="middle">KPI consumers</text>
-    <path d="M 86 192 V 248" fill="none" stroke="#b5f36c" stroke-width="2.5" marker-end="url(#talk-arrow)"/>
-    <text x="102" y="228" fill="#f0f3e9" font-size="16">Contract metadata</text>
-    <path d="M 150 524 V 428" fill="none" stroke="#b5f36c" stroke-width="2.5" marker-end="url(#talk-arrow)"/>
-    <text x="166" y="468" fill="#f0f3e9" font-size="16">Capability call</text>
-    <path d="M 340 428 V 524" fill="none" stroke="#b5f36c" stroke-width="2.5" marker-end="url(#talk-arrow)"/>
-    <text x="324" y="500" fill="#f0f3e9" font-size="16" text-anchor="end">Business result</text>
-    <path d="M 86 746 V 802" fill="none" stroke="#b5f36c" stroke-width="2.5" marker-end="url(#talk-arrow)"/>
-    <text x="102" y="782" fill="#f0f3e9" font-size="16">KPI observations</text>
+    <text x="36" y="40" fill="#b5f36c" font-size="20" letter-spacing="2">HOW DOMAINS TALK</text>
+    <text x="36" y="74" fill="#f0f3e9" font-size="24">Contracts, calls, results, KPI values</text>
+    <rect x="28" y="104" width="276" height="476" rx="24" fill="#181c19" stroke="#b5f36c" stroke-width="3"/>
+    <text x="166" y="136" fill="#b5f36c" font-size="13" letter-spacing="1.4" text-anchor="middle">PUBLISHING DOMAIN</text>
+    <rect x="44" y="152" width="244" height="84" rx="10" fill="#101211" stroke="#afb7ac" stroke-width="1.5"/>
+    <text x="166" y="186" fill="#f0f3e9" font-size="16" text-anchor="middle">Contract description</text>
+    <text x="166" y="210" fill="#afb7ac" font-size="14" text-anchor="middle">Responsibility and modules</text>
+    <rect x="44" y="256" width="244" height="152" rx="10" fill="#101211" stroke="#afb7ac" stroke-width="1.5"/>
+    <text x="166" y="326" fill="#f0f3e9" font-size="16" text-anchor="middle">Capability interface</text>
+    <text x="166" y="350" fill="#afb7ac" font-size="14" text-anchor="middle">Offered capability</text>
+    <rect x="44" y="432" width="244" height="120" rx="10" fill="#101211" stroke="#afb7ac" stroke-width="1.5"/>
+    <text x="166" y="472" fill="#f0f3e9" font-size="16" text-anchor="middle">KPI data product</text>
+    <text x="166" y="496" fill="#f0f3e9" font-size="16" text-anchor="middle">Measured values</text>
+    <text x="166" y="522" fill="#afb7ac" font-size="14" text-anchor="middle">Described by a Data Contract</text>
+    <rect x="468" y="152" width="224" height="84" rx="12" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
+    <text x="580" y="186" fill="#f0f3e9" font-size="16" text-anchor="middle">Tools and agents</text>
+    <text x="580" y="210" fill="#afb7ac" font-size="13" text-anchor="middle">read published metadata</text>
+    <rect x="468" y="256" width="224" height="152" rx="12" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
+    <text x="580" y="326" fill="#f0f3e9" font-size="16" text-anchor="middle">Consuming domain</text>
+    <text x="580" y="350" fill="#afb7ac" font-size="14" text-anchor="middle">business participant</text>
+    <rect x="468" y="448" width="224" height="88" rx="12" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
+    <text x="580" y="498" fill="#f0f3e9" font-size="16" text-anchor="middle">KPI consumers</text>
+    <path d="M 312 194 H 460" fill="none" stroke="#b5f36c" stroke-width="2" marker-end="url(#talk-arrow)"/>
+    <text x="386" y="178" fill="#f0f3e9" font-size="16" text-anchor="middle">Contract metadata</text>
+    <path d="M 460 292 H 312" fill="none" stroke="#b5f36c" stroke-width="2" marker-end="url(#talk-arrow)"/>
+    <text x="386" y="276" fill="#f0f3e9" font-size="16" text-anchor="middle">Capability call</text>
+    <path d="M 312 372 H 460" fill="none" stroke="#b5f36c" stroke-width="2" marker-end="url(#talk-arrow)"/>
+    <text x="386" y="394" fill="#f0f3e9" font-size="16" text-anchor="middle">Business result</text>
+    <path d="M 312 492 H 460" fill="none" stroke="#b5f36c" stroke-width="2" marker-end="url(#talk-arrow)"/>
+    <text x="386" y="476" fill="#f0f3e9" font-size="16" text-anchor="middle">KPI observations</text>
+    <text x="36" y="632" fill="#f0f3e9" font-size="16">Tools and agents receive contract metadata.</text>
+    <text x="36" y="660" fill="#afb7ac" font-size="15">A capability call and the business result stay separate.</text>
+    <text x="36" y="688" fill="#afb7ac" font-size="15">The KPI data product is described by a Data Contract.</text>
   </g>
 </svg>

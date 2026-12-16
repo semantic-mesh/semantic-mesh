@@ -1,50 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="870" viewBox="0 0 440 870" role="img" aria-labelledby="existing-it-title existing-it-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" role="img" aria-labelledby="existing-it-title existing-it-desc">
   <title id="existing-it-title">Adapter on the boundary and one contract surface</title>
-  <desc id="existing-it-desc">Interior systems stay inside the bounded context. An adapter sits on the boundary. One contract surface groups owner and contact as responsibility, and outcomes, capabilities and interactions as published interfaces. Text labels distinguish responsibility metadata from published interfaces. This is one possible implementation pattern. A shared system may serve more than one domain.</desc>
-  <rect width="440" height="870" rx="14" fill="#101211"/>
+  <desc id="existing-it-desc">Interior systems stay inside the bounded context. An adapter sits on the boundary. To the right, one contract surface groups owner, contact, outcomes, capabilities and interactions. Text labels distinguish responsibility metadata from published interfaces. This is one possible implementation pattern. A shared system may serve more than one domain.</desc>
+  <rect width="720" height="560" rx="14" fill="#101211"/>
   <g font-family="Arial, Helvetica, sans-serif">
-    <text x="20" y="34" fill="#b5f36c" font-size="16" letter-spacing="1.2">EXISTING IT</text>
-    <text x="20" y="66" fill="#f0f3e9" font-size="20">Adapter on the boundary.</text>
-    <rect x="20" y="92" width="400" height="280" rx="20" fill="#181c19" stroke="#b5f36c" stroke-width="3"/>
-    <text x="220" y="124" fill="#b5f36c" font-size="16" letter-spacing="1.1" text-anchor="middle">BOUNDED CONTEXT</text>
+    <text x="32" y="40" fill="#b5f36c" font-size="20" letter-spacing="2">EXISTING IT</text>
+    <text x="32" y="74" fill="#f0f3e9" font-size="24">Adapter on the boundary. One contract surface.</text>
+    <rect x="32" y="104" width="300" height="360" rx="24" fill="#181c19" stroke="#b5f36c" stroke-width="3"/>
+    <text x="182" y="136" fill="#b5f36c" font-size="13" letter-spacing="1.4" text-anchor="middle">BOUNDED CONTEXT</text>
     <g fill="#101211" stroke="#afb7ac" stroke-width="1.5">
-      <rect x="40" y="144" width="360" height="40" rx="8"/>
-      <rect x="40" y="194" width="360" height="40" rx="8"/>
-      <rect x="40" y="244" width="360" height="40" rx="8"/>
-      <rect x="40" y="294" width="360" height="40" rx="8"/>
+      <rect x="56" y="160" width="200" height="40" rx="8"/>
+      <rect x="56" y="214" width="200" height="40" rx="8"/>
+      <rect x="56" y="268" width="200" height="40" rx="8"/>
+      <rect x="56" y="322" width="200" height="40" rx="8"/>
+    </g>
+    <g fill="#f0f3e9" font-size="14" text-anchor="middle">
+      <text x="156" y="186">Knowledge documentation</text>
+      <text x="156" y="240">3rd party systems</text>
+      <text x="156" y="294">Custom applications</text>
+      <text x="156" y="348">Further internals</text>
+    </g>
+    <text x="156" y="420" fill="#afb7ac" font-size="13" text-anchor="middle">Interior systems</text>
+    <rect x="292" y="248" width="96" height="72" rx="10" fill="#101211" stroke="#b5f36c" stroke-width="2"/>
+    <text x="340" y="278" fill="#b5f36c" font-size="14" text-anchor="middle">Adapter</text>
+    <text x="340" y="298" fill="#f0f3e9" font-size="13" text-anchor="middle">on the boundary</text>
+    <rect x="430" y="120" width="258" height="328" rx="14" fill="none" stroke="#afb7ac" stroke-width="2"/>
+    <text x="559" y="150" fill="#f0f3e9" font-size="16" text-anchor="middle">Contract surface</text>
+    <text x="446" y="180" fill="#c5d4b8" font-size="13">Responsibility</text>
+    <g fill="#101211" stroke="#afb7ac" stroke-width="1.5">
+      <rect x="446" y="190" width="226" height="36" rx="8"/>
+      <rect x="446" y="234" width="226" height="36" rx="8"/>
     </g>
     <g fill="#f0f3e9" font-size="16" text-anchor="middle">
-      <text x="220" y="170">Knowledge documentation</text>
-      <text x="220" y="220">3rd party systems</text>
-      <text x="220" y="270">Custom applications</text>
-      <text x="220" y="320">Further internals</text>
+      <text x="559" y="214">owner</text>
+      <text x="559" y="258">contact</text>
     </g>
-    <rect x="150" y="348" width="140" height="56" rx="10" fill="#101211" stroke="#b5f36c" stroke-width="2"/>
-    <text x="220" y="372" fill="#b5f36c" font-size="16" text-anchor="middle">Adapter</text>
-    <text x="220" y="392" fill="#f0f3e9" font-size="16" text-anchor="middle">on the boundary</text>
-    <rect x="20" y="428" width="400" height="348" rx="16" fill="none" stroke="#afb7ac" stroke-width="2"/>
-    <text x="220" y="460" fill="#f0f3e9" font-size="18" text-anchor="middle">Contract surface</text>
-    <text x="40" y="492" fill="#c5d4b8" font-size="16">Responsibility</text>
+    <text x="446" y="296" fill="#c5d4b8" font-size="13">Published interfaces</text>
     <g fill="#101211" stroke="#afb7ac" stroke-width="1.5">
-      <rect x="40" y="504" width="360" height="40" rx="8"/>
-      <rect x="40" y="552" width="360" height="40" rx="8"/>
+      <rect x="446" y="306" width="226" height="36" rx="8"/>
+      <rect x="446" y="350" width="226" height="36" rx="8"/>
+      <rect x="446" y="394" width="226" height="36" rx="8"/>
     </g>
     <g fill="#f0f3e9" font-size="16" text-anchor="middle">
-      <text x="220" y="530">owner</text>
-      <text x="220" y="578">contact</text>
+      <text x="559" y="330">outcomes</text>
+      <text x="559" y="374">capabilities</text>
+      <text x="559" y="418">interactions</text>
     </g>
-    <text x="40" y="620" fill="#c5d4b8" font-size="16">Published interfaces</text>
-    <g fill="#101211" stroke="#afb7ac" stroke-width="1.5">
-      <rect x="40" y="632" width="360" height="40" rx="8"/>
-      <rect x="40" y="676" width="360" height="40" rx="8"/>
-      <rect x="40" y="720" width="360" height="40" rx="8"/>
-    </g>
-    <g fill="#f0f3e9" font-size="16" text-anchor="middle">
-      <text x="220" y="658">outcomes</text>
-      <text x="220" y="702">capabilities</text>
-      <text x="220" y="746">interactions</text>
-    </g>
-    <text x="20" y="812" fill="#f0f3e9" font-size="16">Possible implementation pattern.</text>
-    <text x="20" y="842" fill="#afb7ac" font-size="16">A shared system can serve more than one domain.</text>
+    <text x="32" y="500" fill="#f0f3e9" font-size="16">Possible implementation pattern.</text>
+    <text x="32" y="528" fill="#afb7ac" font-size="15">A shared system can serve more than one domain.</text>
   </g>
 </svg>
