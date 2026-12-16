@@ -1,33 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="540" viewBox="0 0 720 540" role="img" aria-labelledby="bounded-context-title bounded-context-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="580" viewBox="0 0 440 580" role="img" aria-labelledby="bounded-context-title bounded-context-desc">
   <title id="bounded-context-title">One bounded context with separate published interfaces</title>
   <desc id="bounded-context-desc">A single bounded context is a rounded rectangle with the domain purpose at the centre. Owner and contact are responsibility and reachability metadata. Outcomes, capabilities and interactions are three separately labelled published business interfaces. Labels carry the meaning; colour only groups the ports.</desc>
-  <rect width="720" height="540" rx="14" fill="#101211"/>
+  <rect width="440" height="580" rx="14" fill="#101211"/>
   <g font-family="Arial, Helvetica, sans-serif">
-    <text x="48" y="42" fill="#b5f36c" font-size="20" letter-spacing="2">BOUNDED CONTEXT</text>
-    <text x="48" y="78" fill="#f0f3e9" font-size="28">One domain. Explicit ports.</text>
-    <text x="360" y="118" fill="#afb7ac" font-size="14" letter-spacing="1.4" text-anchor="middle">RESPONSIBILITY</text>
-    <rect x="118" y="156" width="484" height="258" rx="28" fill="#181c19" stroke="#b5f36c" stroke-width="3"/>
-    <rect x="210" y="214" width="300" height="138" rx="18" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
-    <text x="360" y="270" fill="#b5f36c" font-size="18" letter-spacing="2" text-anchor="middle">PURPOSE</text>
-    <text x="360" y="306" fill="#f0f3e9" font-size="20" text-anchor="middle">Why this domain exists</text>
+    <text x="20" y="34" fill="#b5f36c" font-size="16" letter-spacing="1.2">BOUNDED CONTEXT</text>
+    <text x="20" y="66" fill="#f0f3e9" font-size="22">One domain. Explicit ports.</text>
+    <text x="220" y="104" fill="#afb7ac" font-size="16" letter-spacing="1.1" text-anchor="middle">RESPONSIBILITY</text>
+    <rect x="70" y="150" width="300" height="268" rx="24" fill="#181c19" stroke="#b5f36c" stroke-width="3"/>
+    <rect x="148" y="196" width="144" height="128" rx="14" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
+    <text x="220" y="236" fill="#b5f36c" font-size="16" letter-spacing="1.2" text-anchor="middle">PURPOSE</text>
+    <text x="220" y="268" fill="#f0f3e9" font-size="16" text-anchor="middle">Why this domain</text>
+    <text x="220" y="292" fill="#f0f3e9" font-size="16" text-anchor="middle">exists</text>
     <g fill="#101211" stroke="#afb7ac" stroke-width="2">
-      <rect x="150" y="134" width="150" height="44" rx="10"/>
-      <rect x="420" y="134" width="150" height="44" rx="10"/>
+      <rect x="100" y="128" width="100" height="40" rx="10"/>
+      <rect x="240" y="128" width="110" height="40" rx="10"/>
     </g>
     <g fill="#101211" stroke="#c5d4b8" stroke-width="2">
-      <rect x="20" y="252" width="176" height="52" rx="10"/>
-      <rect x="524" y="252" width="176" height="52" rx="10"/>
-      <rect x="250" y="392" width="220" height="48" rx="10"/>
+      <rect x="8" y="236" width="128" height="48" rx="10"/>
+      <rect x="304" y="236" width="128" height="48" rx="10"/>
+      <rect x="130" y="392" width="180" height="48" rx="10"/>
     </g>
-    <g fill="#f0f3e9" font-size="20" text-anchor="middle">
-      <text x="225" y="163">owner</text>
-      <text x="495" y="163">contact</text>
-      <text x="108" y="284">interactions</text>
-      <text x="612" y="284">outcomes</text>
-      <text x="360" y="422">capabilities</text>
+    <g fill="#f0f3e9" font-size="16" text-anchor="middle">
+      <text x="150" y="154">owner</text>
+      <text x="295" y="154">contact</text>
+      <text x="72" y="266">interactions</text>
+      <text x="368" y="266">outcomes</text>
+      <text x="220" y="422">capabilities</text>
     </g>
-    <text x="360" y="468" fill="#c5d4b8" font-size="13" letter-spacing="1.2" text-anchor="middle">PUBLISHED BUSINESS INTERFACES</text>
-    <text x="48" y="500" fill="#f0f3e9" font-size="16">Owner and contact: responsibility and reachability.</text>
-    <text x="48" y="524" fill="#afb7ac" font-size="15">Outcomes, capabilities and interactions stay separately named.</text>
+    <text x="220" y="470" fill="#c5d4b8" font-size="16" letter-spacing="0.8" text-anchor="middle">PUBLISHED INTERFACES</text>
+    <text x="20" y="508" fill="#f0f3e9" font-size="16">Owner and contact: responsibility.</text>
+    <text x="20" y="534" fill="#afb7ac" font-size="16">Outcomes, capabilities and interactions</text>
+    <text x="20" y="560" fill="#afb7ac" font-size="16">stay separately named.</text>
   </g>
 </svg>

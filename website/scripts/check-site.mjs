@@ -175,7 +175,8 @@ if (!architecture) {
     errors.push('Architecture page must include the existing-it diagram');
   }
   const architectureText = architecture.replace(/\s+/g, ' ');
-  if (!architectureText.includes('platform integration tools') || !architectureText.includes('governance tools') || !architectureText.includes('other domains') || !architectureText.includes('AI agents')) {
+  const architecturePorts = architectureText.toLowerCase();
+  if (!architecturePorts.includes('platform integration tools') || !architecturePorts.includes('governance tools') || !architecturePorts.includes('other domains') || !architecturePorts.includes('ai agents')) {
     errors.push('Architecture page must name the consumers of domain ports');
   }
   if (!architecture.includes('anti-corruption layer')) {
@@ -184,8 +185,14 @@ if (!architecture) {
   if (!architecture.includes('adapter at the boundary')) {
     errors.push('Architecture page must describe an adapter at the boundary');
   }
-  if (!architecture.includes('what the domain can do') || !architecture.includes('visible outcomes it delivers')) {
-    errors.push('Architecture page must distinguish capabilities from visible outcomes');
+  if (!architecture.includes('what the domain can do') || !architecture.includes('business result')) {
+    errors.push('Architecture page must distinguish a capability from a business result');
+  }
+  if (!architectureText.includes('KPI observations') || !architectureText.includes('described by a Data Contract')) {
+    errors.push('Architecture page must show KPI observations described by a Data Contract');
+  }
+  if (!architectureText.includes('Capability call') && !architecture.includes('capability call')) {
+    errors.push('Architecture page must name the capability call');
   }
   if (architecture.includes('the business outcome a domain can deliver')) {
     errors.push('Capability Contract must not be described as the business outcome');
@@ -226,10 +233,25 @@ if (!example) {
       errors.push(`Example page must render Identity YAML token ${token}`);
     }
   }
-  for (const token of ['kycCheckResult', 'identity.verifyCustomerIdentity', 'identity.kycCheckCompleted']) {
+  for (const token of ['kycCheckResult', 'identity.verifyCustomerIdentity', 'identity.kycCheckCompleted', 'successful_outcome']) {
     if (!example.includes(token) || !dependencyYaml.includes(token)) {
       errors.push(`Example page must render dependency draft token ${token}`);
     }
+  }
+  if (!example.includes('Time to complete KYC check')) {
+    errors.push('Example page must use the display name Time to complete KYC check');
+  }
+  if (!example.includes('Customer Accounts evaluates the application under its account policy.')) {
+    errors.push('Example page must render the local account-evaluation step from the process YAML');
+  }
+  if (example.includes('accountOpened or application rejected')) {
+    errors.push('Example page must not describe accountOpened as the decision itself');
+  }
+  if (dependencyYaml.includes('decision: accountOpened')) {
+    errors.push('Dependency YAML must not name accountOpened as the decision');
+  }
+  if (!dependencyYaml.includes('successful_outcome: accountOpened')) {
+    errors.push('Dependency YAML must name accountOpened as the successful outcome');
   }
   if (!example.includes('How the domains connect') || !example.includes('Worked dependency example')) {
     errors.push('Example page must introduce the worked dependency after the story');

@@ -39,9 +39,9 @@ Semantic Mesh puts domain members in the lead. They focus on the
 domain's business and on overall efficiency. Teams often describe the
 same responsibilities in architecture, service, API and data tools.
 Semantic Mesh proposes a maintained domain description that those tools
-can reference or import. Existing platform capabilities can turn Domain
-Contracts into registration and infrastructure artefacts where the
-enterprise already runs them.<sup><a href="#fn-ea">1</a></sup>
+can reference or import. Implementations could provide adapters that reuse
+Domain Contract descriptions in existing registration and infrastructure
+workflows.<sup><a href="#fn-ea">1</a></sup>
 <sup><a href="#fn-itam">2</a></sup> <sup><a href="#fn-integrations">3</a></sup>
 
 <ol class="benefit-notes">
@@ -54,10 +54,8 @@ These studies describe integration and documentation workload.
 A pilot would measure the effect of reusing domain context in existing tools.
 
 Domains maintain the business context that other teams need to use
-their capabilities. Agreed adapters could reuse that description in
-existing catalogues and integration tools. A first pilot would test
-which entries can be reused and what work remains for mapping,
-review and maintenance.
+their capabilities. A first pilot would test which entries can be reused
+and what work remains for mapping, review and maintenance.
 
 ### One meaning at the handoff
 

@@ -29,10 +29,9 @@ definitions and help define interoperability checks.
 
 A first joint review would cover one domain dependency, the meaning
 of its result and a change scenario. The output would be a reviewed
-example and the open decisions for the first profile. The invitation
-describes that proposed scope.
+example and the open decisions for the first profile.
 
-The sequence of the work is the [roadmap](README.md#roadmap).
+See the [roadmap](README.md#roadmap) for the next milestones.
 
 ## Contact
 

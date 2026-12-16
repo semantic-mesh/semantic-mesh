@@ -1,44 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" role="img" aria-labelledby="how-domains-talk-title how-domains-talk-desc">
-  <title id="how-domains-talk-title">A contract can be read; a call and its result stay separate</title>
-  <desc id="how-domains-talk-desc">One bounded context publishes a single contract description: owner, contact, outcomes, capabilities and interactions. Tools and agents read that description as a whole. A consuming domain makes a business call and receives a result. Those two exchanges are directed and labelled. No single metadata field is tied to one kind of reader.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="940" viewBox="0 0 440 940" role="img" aria-labelledby="how-domains-talk-title how-domains-talk-desc">
+  <title id="how-domains-talk-title">Domain contracts, capability interactions and KPI reporting</title>
+  <desc id="how-domains-talk-desc">A publishing domain makes contract metadata available to tools and agents. A consuming domain sends a capability call to the provider and receives a business result. The publishing domain also makes its own KPI observations available to KPI consumers through a data product described by a Data Contract.</desc>
   <defs>
-    <marker id="talk-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#b5f36c"/></marker>
+    <marker id="talk-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#b5f36c"/></marker>
   </defs>
-  <rect width="720" height="560" rx="14" fill="#101211"/>
+  <rect width="440" height="940" rx="14" fill="#101211"/>
   <g font-family="Arial, Helvetica, sans-serif">
-    <text x="36" y="40" fill="#b5f36c" font-size="20" letter-spacing="2">HOW DOMAINS TALK</text>
-    <text x="36" y="74" fill="#f0f3e9" font-size="24">Read the contract. Call and result stay distinct.</text>
-    <rect x="28" y="104" width="292" height="332" rx="24" fill="#181c19" stroke="#b5f36c" stroke-width="3"/>
-    <text x="174" y="136" fill="#b5f36c" font-size="13" letter-spacing="1.4" text-anchor="middle">BOUNDED CONTEXT</text>
-    <text x="174" y="162" fill="#f0f3e9" font-size="16" text-anchor="middle">Published contract</text>
-    <g fill="#101211" stroke="#afb7ac" stroke-width="1.5">
-      <rect x="52" y="182" width="244" height="36" rx="8"/>
-      <rect x="52" y="226" width="244" height="36" rx="8"/>
-      <rect x="52" y="278" width="244" height="36" rx="8"/>
-      <rect x="52" y="322" width="244" height="36" rx="8"/>
-      <rect x="52" y="366" width="244" height="36" rx="8"/>
-    </g>
-    <g fill="#f0f3e9" font-size="16" text-anchor="middle">
-      <text x="174" y="206">owner</text>
-      <text x="174" y="250">contact</text>
-      <text x="174" y="302">outcomes</text>
-      <text x="174" y="346">capabilities</text>
-      <text x="174" y="390">interactions</text>
-    </g>
-    <rect x="456" y="118" width="232" height="96" rx="12" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
-    <text x="572" y="156" fill="#f0f3e9" font-size="16" text-anchor="middle">Tools and agents</text>
-    <text x="572" y="182" fill="#afb7ac" font-size="14" text-anchor="middle">read the whole contract</text>
-    <rect x="456" y="292" width="232" height="120" rx="12" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
-    <text x="572" y="338" fill="#f0f3e9" font-size="16" text-anchor="middle">Consuming domain</text>
-    <text x="572" y="366" fill="#afb7ac" font-size="14" text-anchor="middle">business participant</text>
-    <path d="M 328 166 H 448" fill="none" stroke="#b5f36c" stroke-width="2" marker-end="url(#talk-arrow)"/>
-    <text x="388" y="150" fill="#f0f3e9" font-size="16" text-anchor="middle">read</text>
-    <path d="M 328 332 H 448" fill="none" stroke="#b5f36c" stroke-width="2" marker-end="url(#talk-arrow)"/>
-    <text x="388" y="316" fill="#f0f3e9" font-size="16" text-anchor="middle">call</text>
-    <path d="M 448 384 H 328" fill="none" stroke="#b5f36c" stroke-width="2" marker-end="url(#talk-arrow)"/>
-    <text x="388" y="408" fill="#f0f3e9" font-size="16" text-anchor="middle">result</text>
-    <text x="36" y="478" fill="#f0f3e9" font-size="16">Tools and agents read one published description.</text>
-    <text x="36" y="506" fill="#afb7ac" font-size="15">A business call and its result are separate directed exchanges.</text>
-    <text x="36" y="534" fill="#afb7ac" font-size="15">Illustrative domain boundary.</text>
+    <text x="20" y="34" fill="#b5f36c" font-size="16" letter-spacing="1.2">HOW DOMAINS TALK</text>
+    <text x="20" y="64" fill="#f0f3e9" font-size="20">Contracts, calls, results, KPI values</text>
+    <text x="40" y="98" fill="#b5f36c" font-size="18">Publishing domain</text>
+    <rect x="18" y="112" width="10" height="80" rx="4" fill="#b5f36c"/>
+    <rect x="18" y="348" width="10" height="80" rx="4" fill="#b5f36c"/>
+    <rect x="18" y="628" width="10" height="118" rx="4" fill="#b5f36c"/>
+    <path d="M 23 192 V 348 M 23 428 V 628" fill="none" stroke="#b5f36c" stroke-width="2"/>
+    <rect x="40" y="112" width="380" height="80" rx="12" fill="#181c19" stroke="#b5f36c" stroke-width="2.5"/>
+    <text x="230" y="146" fill="#f0f3e9" font-size="18" text-anchor="middle">Contract description</text>
+    <text x="230" y="172" fill="#afb7ac" font-size="16" text-anchor="middle">Responsibility and modules</text>
+    <rect x="72" y="248" width="348" height="72" rx="12" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
+    <text x="246" y="290" fill="#f0f3e9" font-size="18" text-anchor="middle">Tools and agents</text>
+    <rect x="40" y="348" width="380" height="80" rx="12" fill="#181c19" stroke="#b5f36c" stroke-width="2.5"/>
+    <text x="230" y="382" fill="#f0f3e9" font-size="18" text-anchor="middle">Capability interface</text>
+    <text x="230" y="408" fill="#afb7ac" font-size="16" text-anchor="middle">Offered capability</text>
+    <rect x="72" y="524" width="348" height="72" rx="12" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
+    <text x="246" y="566" fill="#f0f3e9" font-size="18" text-anchor="middle">Consuming domain</text>
+    <rect x="40" y="628" width="380" height="118" rx="12" fill="#181c19" stroke="#b5f36c" stroke-width="2.5"/>
+    <text x="230" y="662" fill="#f0f3e9" font-size="18" text-anchor="middle">KPI data product</text>
+    <text x="230" y="690" fill="#f0f3e9" font-size="16" text-anchor="middle">Measured values</text>
+    <text x="230" y="716" fill="#afb7ac" font-size="16" text-anchor="middle">Described by a Data Contract</text>
+    <rect x="72" y="802" width="348" height="72" rx="12" fill="#101211" stroke="#afb7ac" stroke-width="2"/>
+    <text x="246" y="844" fill="#f0f3e9" font-size="18" text-anchor="middle">KPI consumers</text>
+    <path d="M 86 192 V 248" fill="none" stroke="#b5f36c" stroke-width="2.5" marker-end="url(#talk-arrow)"/>
+    <text x="102" y="228" fill="#f0f3e9" font-size="16">Contract metadata</text>
+    <path d="M 150 524 V 428" fill="none" stroke="#b5f36c" stroke-width="2.5" marker-end="url(#talk-arrow)"/>
+    <text x="166" y="468" fill="#f0f3e9" font-size="16">Capability call</text>
+    <path d="M 340 428 V 524" fill="none" stroke="#b5f36c" stroke-width="2.5" marker-end="url(#talk-arrow)"/>
+    <text x="324" y="500" fill="#f0f3e9" font-size="16" text-anchor="end">Business result</text>
+    <path d="M 86 746 V 802" fill="none" stroke="#b5f36c" stroke-width="2.5" marker-end="url(#talk-arrow)"/>
+    <text x="102" y="782" fill="#f0f3e9" font-size="16">KPI observations</text>
   </g>
 </svg>
